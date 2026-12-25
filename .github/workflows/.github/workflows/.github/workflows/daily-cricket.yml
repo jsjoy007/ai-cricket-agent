@@ -1,0 +1,35 @@
+
+name: AI Cricket Agent Daily Analysis
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  cricket-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run cricket agent
+        run: |
+          if [ -f main.py ]; then
+            python main.py
+          else
+            echo "main.py not found. Add the cricket analysis program first."
+          fi
