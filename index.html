@@ -1,81 +1,65 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Private AI Cricket Analyst</title>
+<title>AI Cricket Analyst</title>
 <style>
-:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--text:#edf4ff;--muted:#9fb0c7;--line:#26364d;--green:#36d399;--amber:#f5bd4f;--red:#ff7272}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,Arial,sans-serif}
-header{padding:22px 18px;background:linear-gradient(135deg,#14243b,#102c2a);border-bottom:1px solid var(--line)}
-h1{font-size:22px;margin:0 0 6px}header p{margin:0;color:var(--muted);font-size:13px}
-main{max-width:900px;margin:auto;padding:16px;display:grid;gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
-h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1726;color:var(--text);font:inherit}
-textarea{min-height:84px;resize:vertical}
-button{border:0;border-radius:10px;padding:12px 15px;background:var(--green);color:#06251c;font-weight:700;font-size:14px;cursor:pointer}
-button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{background:var(--panel2);padding:12px;border-radius:11px}.stat b{display:block;font-size:18px}.stat span{color:var(--muted);font-size:11px}
-.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#282316;color:#f8e6b9;border-radius:7px;font-size:13px}
-.output{white-space:pre-wrap;line-height:1.55;color:#dce8f8;background:#0d1726;border:1px solid var(--line);border-radius:10px;padding:13px;min-height:90px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 20px 28px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.statgrid{grid-template-columns:1fr 1fr}}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f30;--muted:#9fb0c7;--line:#29374c;--green:#40d6a0;--amber:#ffca70}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#101b2d,#080e18);color:#eef4ff;font:15px system-ui,Arial,sans-serif}
+main{max-width:850px;margin:auto;padding:20px 14px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:25px;margin:0}.sub{color:var(--muted);margin:7px 0 18px}.panel,.match{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#0e1726;border-radius:12px;padding:12px}.stat b{display:block;font-size:23px}.stat small{color:var(--muted)}
+button{border:0;border-radius:11px;padding:11px 15px;background:var(--green);color:#052018;font-weight:750;font-size:14px}
+h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:999px;padding:5px 9px;background:#45331a;color:var(--amber);font-size:12px;font-weight:700}
+.match h3{font-size:17px;margin:0 0 8px}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.reason{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;color:var(--muted);line-height:1.5}
+ul{padding-left:20px;color:var(--muted);line-height:1.65}.foot{font-size:12px;color:var(--muted);line-height:1.6}
+a{color:var(--green)}#status{color:var(--muted);font-size:13px;margin-top:9px}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
 </style>
 </head>
-<body>
-<header><h1>🏏 Private AI Cricket Analyst</h1><p>Your personal cricket research dashboard · Android friendly</p></header>
-<main>
-<section class="card">
-<h2>Match analysis</h2>
-<div class="grid">
-<div><label>Team 1</label><input id="team1" placeholder="e.g. Bangladesh"></div>
-<div><label>Team 2</label><input id="team2" placeholder="e.g. India"></div>
-<div><label>Format</label><select id="format"><option>T20</option><option>ODI</option><option>Test</option><option>T10</option><option>Other</option></select></div>
-<div><label>Match status</label><select id="status"><option>Upcoming</option><option>Live</option><option>Completed</option></select></div>
-</div>
-<div style="margin-top:10px"><label>Match details / score / pitch / toss / odds (if known)</label><textarea id="details" placeholder="Paste verified match information here. Do not share account passwords."></textarea></div>
-<div class="actions"><button onclick="analyze()">Analyze match</button><button class="secondary" onclick="clearForm()">Clear</button></div>
+<body><main>
+<div class="top"><div><h1>🏏 AI Cricket Analyst</h1><div class="sub">তথ্যভিত্তিক ম্যাচ ড্যাশবোর্ড · Android friendly</div></div><button id="refresh">রিপোর্ট রিফ্রেশ</button></div>
+<section class="panel">
+ <div class="stats">
+  <div class="stat"><b id="found">—</b><small>ম্যাচ পাওয়া গেছে</small></div>
+  <div class="stat"><b id="analysed">—</b><small>রিপোর্টে ম্যাচ</small></div>
+  <div class="stat"><b id="updated">—</b><small>সর্বশেষ আপডেট</small></div>
+ </div><div id="status">রিপোর্ট লোড হচ্ছে…</div>
 </section>
-<section class="card">
-<h2>Analysis workspace</h2>
-<div class="statgrid">
-<div class="stat"><b>—</b><span>Win probability</span></div>
-<div class="stat"><b>—</b><span>Data quality</span></div>
-<div class="stat"><b>NO BET</b><span>Default until verified</span></div>
-</div>
-<p class="muted">No live feed is connected yet. The dashboard will not invent odds, player statistics, or predictions.</p>
-<div id="result" class="output">Enter match information and select Analyze match. This starter version checks whether enough information was supplied; it does not generate a betting prediction.</div>
-</section>
-<section class="card">
-<h2>Markets to review</h2>
-<div class="grid">
-<div class="stat"><b>Team markets</b><span>Match winner · innings totals · run rate</span></div>
-<div class="stat"><b>Player markets</b><span>Top batter · top bowler · player runs</span></div>
-<div class="stat"><b>Other markets</b><span>Total sixes · wickets · boundaries</span></div>
-<div class="stat"><b>Context</b><span>Pitch · weather · toss · recent form</span></div>
-</div>
-</section>
-<section class="card">
-<h2>Connection status</h2>
-<p class="muted">Frontend: ready · Live scores: not connected · Odds providers: not connected · AI analysis API: not connected</p>
-<div class="notice">Important: No tool can guarantee a winning bet or 100% profit. Treat all analysis as uncertain research, and never stake money you cannot afford to lose.</div>
-</section>
+<section><h2>ম্যাচ বিশ্লেষণ</h2><div id="matches"><div class="panel muted">রিপোর্ট পাওয়া গেলে এখানে ম্যাচ দেখাবে।</div></div></section>
+<section class="panel"><h2>যে তথ্য এখনো যুক্ত হয়নি</h2>
+<ul><li>বুকমেকারভিত্তিক লাইভ odds তুলনা</li><li>খেলোয়াড়ের সাম্প্রতিক ফর্ম ও player markets</li><li>পিচ, আবহাওয়া ও toss-এর যাচাইকৃত তথ্য</li><li>লাইভ বল-টু-বল বিশ্লেষণ</li></ul>
+<p class="foot">এই সংস্করণে API থেকে পাওয়া ম্যাচের নাম, দল, ভেন্যু ও অবস্থা দেখানো হয়। পর্যাপ্ত যাচাইকৃত পরিসংখ্যান ও odds না থাকায় কোনো বাজির পরামর্শ দেওয়া হয় না। কোনো জেতার নিশ্চয়তা নেই।</p></section>
+<p class="foot">ডেটা ফাইল: <code>cricket_report.json</code> · API key কখনো এই ওয়েব পেজে রাখবে না।</p>
 </main>
-<footer>Private project starter · Keep API keys on the server, never in this webpage.</footer>
 <script>
-function analyze(){
- const a=document.getElementById('team1').value.trim(),b=document.getElementById('team2').value.trim();
- const f=document.getElementById('format').value,s=document.getElementById('status').value,d=document.getElementById('details').value.trim();
- const out=document.getElementById('result');
- if(!a||!b){out.textContent='Please enter both team names first.';return;}
- out.textContent='Match submitted for analysis\\n\\n'+a+' vs '+b+'\\nFormat: '+f+'\\nStatus: '+s+'\\n\\nProvided information: '+(d||'No extra details supplied.')+'\\n\\nCurrent result: NOT ENOUGH VERIFIED DATA. No win probability or betting recommendation is produced in this starter version. Next setup step: connect a trusted cricket-data API and a server-side analysis endpoint.';
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dateText(s){if(!s)return "—";const d=new Date(s);return isNaN(d)?"—":d.toLocaleString();}
+async function loadReport(){
+ $("status").textContent="রিপোর্ট লোড হচ্ছে…";
+ try{
+  const r=await fetch("./cricket_report.json?ts="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error("রিপোর্ট ফাইল পাওয়া যায়নি (HTTP "+r.status+")");
+  const data=await r.json();
+  $("found").textContent=data.matches_found??0;
+  $("analysed").textContent=data.matches_analyzed??0;
+  $("updated").textContent=dateText(data.generated_at);
+  $("status").textContent=data.api_configured?"API সংযুক্ত; রিপোর্ট আপডেট হয়েছে।":"API key সেট করা হয়নি—GitHub Secrets-এ CRICKET_API_KEY যোগ করো।";
+  const matches=Array.isArray(data.reports)?data.reports:[];
+  $("matches").innerHTML=matches.length?matches.map(m=>`
+   <article class="match">
+    <div class="row"><h3>${esc(m.match)}</h3><span class="pill">${esc(m.decision||"NO BET")}</span></div>
+    <div class="muted">দল: ${esc((m.teams||[]).join(" বনাম "))}</div>
+    <div class="muted">ভেন্যু: ${esc(m.venue)} · অবস্থা: ${esc(m.status)}</div>
+    <div class="reason">${esc(m.reason||"যথেষ্ট যাচাইকৃত তথ্য নেই।")}<br>ডেটা মান: ${esc(m.data_quality||"LOW")} · Confidence: ${esc(m.confidence??0)}%</div>
+   </article>`).join(""):'<div class="panel muted">এই রিপোর্টে কোনো ম্যাচ পাওয়া যায়নি। API key, API quota এবং workflow log পরীক্ষা করো।</div>';
+ }catch(e){
+  $("status").textContent=e.message;
+  $("matches").innerHTML='<div class="panel muted">রিপোর্ট এখনো তৈরি হয়নি। GitHub Actions workflow সফল হয়েছে কি না দেখো।</div>';
+ }
 }
-function clearForm(){['team1','team2','details'].forEach(id=>document.getElementById(id).value='');document.getElementById('result').textContent='Enter match information and select Analyze match.';}
-</script>
-</body></html>
+$("refresh").addEventListener("click",loadReport);loadReport();
+</script></body></html>

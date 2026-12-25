@@ -1,20 +1,23 @@
-# Private AI Cricket Analyst
+# AI Cricket Analyst
 
-Android-friendly static starter dashboard.
+Android-friendly cricket dashboard with a scheduled report generator.
 
-## Deploy with GitHub Pages
-1. Upload `index.html` to the root of your GitHub repository.
-2. Open repository Settings → Pages.
-3. Under Build and deployment, choose Deploy from a branch.
-4. Select `main` and `/ (root)`, then Save.
-5. Wait for the published URL shown in Settings → Pages.
+## What this version does
+- Fetches current match data from CricAPI `currentMatches`.
+- Produces a JSON report for up to three matches.
+- Runs manually from GitHub Actions or daily at 08:00 Bangladesh time.
+- Saves the report as a GitHub Actions artifact and commits `cricket_report.json` to the repository.
+- Shows the report in `index.html`.
 
-## Current status
-- Dashboard UI: included
-- Live cricket data: not connected
-- Bookmaker odds: not connected
-- AI analysis API: not connected
+## Important limitations
+This starter does **not** yet connect bookmaker odds, player markets, verified player form, pitch/weather/toss feeds, or ball-by-ball live analysis. It deliberately marks matches `NO BET` until those data sources and calculations are implemented. It cannot guarantee winnings or place bets.
 
-Do not put API keys in `index.html`. Connect data providers through a server-side API/worker and keep credentials in server-side secrets.
+## Setup
+1. In the repository, open **Settings → Secrets and variables → Actions**.
+2. Add a repository secret named `CRICKET_API_KEY` with your newly generated CricAPI key. Never paste the key into `index.html`, `main.py`, README, or chat.
+3. Open **Actions → AI Cricket Agent Daily Analysis → Run workflow** to test.
+4. When the run completes, check the run summary and the `cricket-analysis-report` artifact. A successful run should also add/update `cricket_report.json` in the repository.
+5. Ensure GitHub Pages is enabled from `main` and `/ (root)`. Open the Pages URL to see the dashboard.
 
-No prediction or betting outcome is guaranteed.
+## Security
+The repository source is public if the repository is public. The API key remains private only when stored in GitHub Actions Secrets. Do not commit secrets.
