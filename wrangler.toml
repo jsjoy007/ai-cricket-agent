@@ -1,0 +1,6 @@
+name = "joy-ai-agent-builder"
+main = "worker/index.js"
+compatibility_date = "2026-12-28"
+
+[vars]
+ALLOWED_ORIGIN = "https://jsjoy007.github.io"
