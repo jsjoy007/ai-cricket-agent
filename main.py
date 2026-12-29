@@ -16,15 +16,17 @@ def get(url,timeout=25,retries=2,headers=None):
     raise RuntimeError(err)
 def cric(path,params=None):
     key=os.getenv("CRICKET_API_KEY","").strip()
-    if not key:raise RuntimeError("CRICKET_API_KEY missing")
+    if len(key)<10:raise RuntimeError("CRICKET_API_KEY missing or invalid")
     q={"apikey":key,"offset":0};q.update(params or {})
     return get(API+"/"+path+"?"+urllib.parse.urlencode(q))
 def matches():
     try:
         p=cric("currentMatches")
         if p.get("status")!="success":raise RuntimeError(p.get("message","CricAPI error"))
+        if p.get("status")!="success":
+            return [],"CricAPI status="+str(p.get("status"))+"; message="+str(p.get("message"))+"; reason="+str(p.get("reason"))+"; response="+json.dumps(p,ensure_ascii=False)[:900]
         return p.get("data") or [],None
-    except Exception as e:return [],str(e)
+    except Exception as e:return [],type(e).__name__+": "+str(e)
 def live(m):
     s=str(m.get("status","")).lower()
     return any(x in s for x in ("live","innings","stumps","break","trail","need ","require "))
@@ -90,7 +92,7 @@ def scorecard(m):
     except Exception as e:return {"status":"ERROR","note":type(e).__name__}
 def odds(m):
     key=os.getenv("ODDS_API_KEY","").strip()
-    if not key:return {"status":"NOT_CONNECTED","events":[],"note":"Optional ODDS_API_KEY not configured"}
+    if len(key)<10:return {"status":"NOT_CONNECTED","events":[],"note":"Optional ODDS_API_KEY not configured"}
     try:
         sports=get("https://api.the-odds-api.com/v4/sports?"+urllib.parse.urlencode({"apiKey":key,"all":"true"}))
         teams=[str(x).lower() for x in m.get("teams",[])];out=[]
@@ -104,7 +106,7 @@ def odds(m):
     except Exception as e:return {"status":"ERROR","events":[],"note":type(e).__name__}
 def call_ai(prompt):
     key=os.getenv("GEMINI_API_KEY","").strip()
-    if not key:raise RuntimeError("GEMINI_API_KEY missing")
+    if len(key)<10:raise RuntimeError("GEMINI_API_KEY missing or invalid")
     models=[MODEL,"gemini-3.5-flash-lite"];last="Gemini unavailable"
     for model in dict.fromkeys(models):
         for attempt in range(2):
@@ -152,7 +154,7 @@ def analyse(m):
 def main():
     print("AI CRICKET AGENT STARTED")
     allm,error=matches();selected=choose(allm);reports=[analyse(m) for m in selected]
-    report={"generated_at":datetime.now(timezone.utc).isoformat(),"api_configured":bool(os.getenv("CRICKET_API_KEY")),"gemini_configured":bool(os.getenv("GEMINI_API_KEY")),"odds_configured":bool(os.getenv("ODDS_API_KEY")),"fantasy_scorecard_enabled":os.getenv("CRICKET_ENABLE_FANTASY_API","false").lower()=="true","matches_found":len(allm),"matches_selected":len(selected),"matches_analyzed":len(reports),"reports":reports,"sources":["CricAPI","Google Gemini Interactions API","Open-Meteo"],"limitations":["Fantasy scorecard is paid-plan and disabled by default","Player historical form and player props need suitable feed","Odds need optional ODDS_API_KEY and provider coverage","Official pitch report is not connected","Weather is venue-area forecast, not stadium sensor"],"error":error,"warning":"Evidence score is not win probability. No betting advice or guaranteed result. Missing evidence means NO BET."}
+    report={"generated_at":datetime.now(timezone.utc).isoformat(),"api_configured":len(os.getenv("CRICKET_API_KEY","").strip())>10,"gemini_configured":len(os.getenv("GEMINI_API_KEY","").strip())>10,"odds_configured":len(os.getenv("ODDS_API_KEY","").strip())>10,"fantasy_scorecard_enabled":os.getenv("CRICKET_ENABLE_FANTASY_API","false").lower()=="true","matches_found":len(allm),"matches_selected":len(selected),"matches_analyzed":len(reports),"reports":reports,"sources":["CricAPI","Google Gemini Interactions API","Open-Meteo"],"limitations":["Fantasy scorecard is paid-plan and disabled by default","Player historical form and player props need suitable feed","Odds need optional ODDS_API_KEY and provider coverage","Official pitch report is not connected","Weather is venue-area forecast, not stadium sensor"],"error":error,"warning":"Evidence score is not win probability. No betting advice or guaranteed result. Missing evidence means NO BET."}
     with open("cricket_report.json","w",encoding="utf-8") as f:json.dump(report,f,indent=2,ensure_ascii=False)
     print(json.dumps(report,indent=2,ensure_ascii=False))
 if __name__=="__main__":main()
