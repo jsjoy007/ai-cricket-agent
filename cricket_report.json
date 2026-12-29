@@ -1,18 +1,186 @@
 {
-  "generated_at": "2026-12-29T17:10:02.104083+00:00",
+  "generated_at": "2026-12-29T17:13:40.689690+00:00",
   "api_configured": true,
   "gemini_configured": true,
   "odds_configured": false,
   "fantasy_scorecard_enabled": false,
-  "matches_found": 0,
-  "matches_selected": 0,
-  "matches_analyzed": 0,
-  "reports": [],
+  "matches_found": 36,
+  "matches_selected": 3,
+  "matches_analyzed": 3,
+  "reports": [
+    {
+      "match": "Australia vs New Zealand",
+      "teams": [
+        "Australia",
+        "New Zealand"
+      ],
+      "status": "live",
+      "venue": "",
+      "date": null,
+      "score": [
+        {
+          "inning": "Home",
+          "r": 228,
+          "w": 10,
+          "o": "75.4"
+        },
+        {
+          "inning": "Home",
+          "r": 233,
+          "w": 4,
+          "o": "78"
+        },
+        {
+          "inning": "Away",
+          "r": 374,
+          "w": 10,
+          "o": "145.2"
+        }
+      ],
+      "toss": {
+        "winner": null,
+        "decision": null
+      },
+      "pitch_report": null,
+      "weather": {
+        "status": "MISSING"
+      },
+      "player_markets": {
+        "status": "DISABLED",
+        "note": "CricAPI Fantasy Scorecard is paid-plan; disabled by default to protect free-plan quota."
+      },
+      "odds": {
+        "status": "NOT_CONNECTED",
+        "events": [],
+        "note": "Optional ODDS_API_KEY not configured"
+      },
+      "decision": "NO BET",
+      "confidence": 0,
+      "data_quality": "LOW",
+      "analysis": "AI analysis unavailable",
+      "reason": "gemini-3.8-flash HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelangu",
+      "missing_data": [
+        "verified player scorecard/form",
+        "confirmed toss",
+        "official pitch report",
+        "venue weather",
+        "bookmaker odds"
+      ]
+    },
+    {
+      "match": "Rocks vs Western Province",
+      "teams": [
+        "Rocks",
+        "Western Province"
+      ],
+      "status": "live",
+      "venue": "",
+      "date": null,
+      "score": [
+        {
+          "inning": "Home",
+          "r": 173,
+          "w": 8,
+          "o": "57"
+        },
+        {
+          "inning": "Away",
+          "r": 426,
+          "w": 10,
+          "o": "131.2"
+        }
+      ],
+      "toss": {
+        "winner": null,
+        "decision": null
+      },
+      "pitch_report": null,
+      "weather": {
+        "status": "MISSING"
+      },
+      "player_markets": {
+        "status": "DISABLED",
+        "note": "CricAPI Fantasy Scorecard is paid-plan; disabled by default to protect free-plan quota."
+      },
+      "odds": {
+        "status": "NOT_CONNECTED",
+        "events": [],
+        "note": "Optional ODDS_API_KEY not configured"
+      },
+      "decision": "NO BET",
+      "confidence": 0,
+      "data_quality": "LOW",
+      "analysis": "AI analysis unavailable",
+      "reason": "gemini-3.8-flash HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelangu",
+      "missing_data": [
+        "verified player scorecard/form",
+        "confirmed toss",
+        "official pitch report",
+        "venue weather",
+        "bookmaker odds"
+      ]
+    },
+    {
+      "match": "Knights vs Titans",
+      "teams": [
+        "Knights",
+        "Titans"
+      ],
+      "status": "live",
+      "venue": "",
+      "date": null,
+      "score": [
+        {
+          "inning": "Home",
+          "r": 349,
+          "w": 10,
+          "o": "98.1"
+        },
+        {
+          "inning": "Away",
+          "r": 233,
+          "w": 6,
+          "o": "57"
+        }
+      ],
+      "toss": {
+        "winner": null,
+        "decision": null
+      },
+      "pitch_report": null,
+      "weather": {
+        "status": "MISSING"
+      },
+      "player_markets": {
+        "status": "DISABLED",
+        "note": "CricAPI Fantasy Scorecard is paid-plan; disabled by default to protect free-plan quota."
+      },
+      "odds": {
+        "status": "NOT_CONNECTED",
+        "events": [],
+        "note": "Optional ODDS_API_KEY not configured"
+      },
+      "decision": "NO BET",
+      "confidence": 0,
+      "data_quality": "LOW",
+      "analysis": "AI analysis unavailable",
+      "reason": "gemini-3.8-flash HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelangu",
+      "missing_data": [
+        "verified player scorecard/form",
+        "confirmed toss",
+        "official pitch report",
+        "venue weather",
+        "bookmaker odds"
+      ]
+    }
+  ],
   "sources": [
-    "CricAPI",
+    "CricAPI (primary)",
+    "SportScore (free fallback)",
     "Google Gemini GenerateContent API",
     "Open-Meteo"
   ],
+  "match_source": null,
   "limitations": [
     "Fantasy scorecard is paid-plan and disabled by default",
     "Player historical form and player props need suitable feed",
@@ -20,6 +188,6 @@
     "Official pitch report is not connected",
     "Weather is venue-area forecast, not stadium sensor"
   ],
-  "error": "CricAPI status=failure; message=None; reason=Invalid API Key; response={\"status\": \"failure\", \"reason\": \"Invalid API Key\"}",
+  "error": null,
   "warning": "Evidence score is not win probability. No betting advice or guaranteed result. Missing evidence means NO BET."
 }
