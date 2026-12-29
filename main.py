@@ -106,25 +106,37 @@ def odds(m):
 def call_ai(prompt):
     key=os.getenv("GEMINI_API_KEY","").strip()
     if len(key)<10:raise RuntimeError("GEMINI_API_KEY missing or invalid")
-    models=[MODEL,"gemini-3.5-flash-lite"];last="Gemini unavailable"
+    # Standard GenerateContent API is the stable API-key route for this workflow.
+    models=["gemini-3.5-flash-lite",MODEL]
+    last="Gemini unavailable"
     for model in dict.fromkeys(models):
         for attempt in range(2):
             try:
-                body=json.dumps({"model":model,"input":prompt,"store":False}).encode()
-                req=urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions",data=body,headers={"Content-Type":"application/json","x-goog-api-key":key,"Api-Revision":"2026-05-20"},method="POST")
-                with urllib.request.urlopen(req,timeout=90) as r:p=json.loads(r.read().decode())
-                raw=p.get("output_text","")
-                if not raw:raw="\n".join(b.get("text","") for s in p.get("steps",[]) if s.get("type")=="model_output" for b in s.get("content",[]) if b.get("type")=="text")
-                raw=raw.strip();fence=chr(96)*3
-                raw=raw.removeprefix(fence+"json").removesuffix(fence).strip()
-                if not raw:raise RuntimeError("Empty Gemini response")
+                url="https://generativelanguage.googleapis.com/v1beta/models/"+urllib.parse.quote(model,safe="")+":generateContent"
+                body=json.dumps({
+                    "contents":[{"role":"user","parts":[{"text":prompt}]}],
+                    "generationConfig":{"responseMimeType":"application/json","temperature":0.2,"maxOutputTokens":1800}
+                }).encode()
+                req=urllib.request.Request(url,data=body,headers={
+                    "Content-Type":"application/json","x-goog-api-key":key,
+                    "User-Agent":"AI-Cricket-Agent/2.1"
+                },method="POST")
+                with urllib.request.urlopen(req,timeout=75) as r:p=json.loads(r.read().decode())
+                candidates=p.get("candidates") or []
+                parts=(candidates[0].get("content") or {}).get("parts") or [] if candidates else []
+                raw="".join(x.get("text","") for x in parts if isinstance(x,dict)).strip()
+                if not raw:raise RuntimeError("Empty Gemini response: "+json.dumps(p,ensure_ascii=False)[:300])
+                if raw.startswith("```"):
+                    raw=raw.split("\n",1)[-1].rsplit("```",1)[0].strip()
                 return json.loads(raw),model
             except urllib.error.HTTPError as e:
-                last=model+" HTTP "+str(e.code)+": "+e.read().decode("utf-8","replace")[:250]
+                detail=e.read().decode("utf-8","replace")[:350]
+                last=model+" HTTP "+str(e.code)+": "+detail
                 if e.code not in (408,425,429,500,502,503,504):break
             except Exception as e:last=model+" "+type(e).__name__+": "+str(e)
-            if attempt==0:time.sleep(3)
+            if attempt==0:time.sleep(2)
     raise RuntimeError(last)
+
 def analyse(m):
     inf=info(m);w=weather(m);sc=scorecard(m);od=odds(m)
     toss={"winner":inf.get("tossWinner") or m.get("tossWinner"),"decision":inf.get("tossChoice") or m.get("tossChoice")}
