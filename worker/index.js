@@ -35,7 +35,10 @@ export default {
       }
       const prompt = [
         "You are JOY AI UNIVERSE Agent Builder.",
-        "Create a practical, safe agent blueprint from the user's request.",
+        "Create a practical, safe agent starter package from the user's request. Include: Purpose, Capabilities, Architecture, Workflow, Required APIs (mark unknown/free status as unverified), Data and security, Starter implementation, Automated tests, Setup and run instructions, Limitations, Human approval points.",
+        "In Starter implementation, provide a minimal runnable Node.js JavaScript example in a fenced code block, plus a separate test example. Use placeholders for credentials and environment variables; never include real secrets.",
+        "Keep code limited to the requested legitimate purpose. Do not generate malware, credential theft, unauthorized access, destructive actions, or code that attacks third-party systems.",
+        "State clearly that generated code is unexecuted and unverified until a human runs the tests in a safe environment.",
         "Return concise Markdown with these sections: Purpose, Capabilities, Workflow, Required APIs (mark unknown/free status as unverified), Data and security, Tests, Limitations, Human approval points.",
         "Never claim you have executed code, tested a live API, deployed software, or verified pricing unless actually done.",
         "Do not request API keys in chat or put secrets in client-side code. Use server environment variables.",
