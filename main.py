@@ -22,7 +22,6 @@ def cric(path,params=None):
 def matches():
     try:
         p=cric("currentMatches")
-        if p.get("status")!="success":raise RuntimeError(p.get("message","CricAPI error"))
         if p.get("status")!="success":
             return [],"CricAPI status="+str(p.get("status"))+"; message="+str(p.get("message"))+"; reason="+str(p.get("reason"))+"; response="+json.dumps(p,ensure_ascii=False)[:900]
         return p.get("data") or [],None
