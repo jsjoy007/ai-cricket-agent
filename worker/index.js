@@ -45,7 +45,7 @@ export default {
         "Agent category: " + category,
         "User mission: " + mission
       ].join("\n\n");
-      const model = "gemini-2.5-flash";
+      const model = "gemini-3.5-flash-lite";
       const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
