@@ -108,24 +108,65 @@ export default {
         Number(b.preferred_domain) - Number(a.preferred_domain) ||
         (b.score ?? 0) - (a.score ?? 0)
       );
-      const sources = candidates.slice(0, 8).map((item, i) => ({
-        id: i + 1,
-        title: item.title,
-        url: item.url,
-        domain: item.domain,
-        relevance_score: item.score,
-        preferred_domain: item.preferred_domain,
-        published_date: item.published_date,
-        content: item.content,
-        verification_status: "পৃষ্ঠা স্বাধীনভাবে যাচাই করা হয়নি; সার্চ-প্রাপ্ত কনটেন্ট"
-      }));
+
+      // Fetch the actual pages where possible; search snippets remain clearly labeled as fallback.
+      const selected = candidates.slice(0, 8);
+      let extractedByUrl = new Map();
+      let extractionFailures = [];
+      if (selected.length) {
+        try {
+          const extractResponse = await fetch("https://api.tavily.com/extract", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              api_key: env.TAVILY_API_KEY,
+              urls: selected.map(item => item.url),
+              include_images: false
+            })
+          });
+          const extractData = await extractResponse.json();
+          if (extractResponse.ok) {
+            for (const page of (extractData.results || [])) {
+              if (page.url && (page.raw_content || page.content)) {
+                extractedByUrl.set(page.url, String(page.raw_content || page.content).slice(0, 9000));
+              }
+            }
+            extractionFailures = (extractData.failed_results || []).map(item => ({
+              url: item.url || "",
+              error: String(item.error || "Page extraction failed").slice(0, 180)
+            }));
+          } else {
+            extractionFailures.push({ url: "", error: String(extractData.message || "Extract API failed").slice(0, 180) });
+          }
+        } catch (extractError) {
+          extractionFailures.push({ url: "", error: String(extractError.message || extractError).slice(0, 180) });
+        }
+      }
+
+      const sources = selected.map((item, i) => {
+        const extracted = extractedByUrl.get(item.url);
+        return {
+          id: i + 1,
+          title: item.title,
+          url: item.url,
+          domain: item.domain,
+          relevance_score: item.score,
+          preferred_domain: item.preferred_domain,
+          published_date: item.published_date,
+          content: extracted || item.content,
+          content_type: extracted ? "extracted_page_content" : "search_result_fallback",
+          verification_status: extracted
+            ? "পৃষ্ঠার কনটেন্ট Tavily Extract দিয়ে আনা হয়েছে; দাবির সত্যতা স্বাধীনভাবে নিশ্চিত নয়"
+            : "পূর্ণ পৃষ্ঠা পাওয়া যায়নি; কেবল সার্চ-প্রাপ্ত কনটেন্ট, দাবির সত্যতা নিশ্চিত নয়"
+        };
+      });
       if (!sources.length) return json({
         error: "প্রাসঙ্গিক উৎস পাওয়া যায়নি। প্রশ্নটি আরও নির্দিষ্ট করে আবার চেষ্টা করুন।"
       }, 404, headers);
 
       const researchPrompt = [
         "তুমি একজন কঠোর সতর্ক বাংলা গবেষণা সহকারী। কেবল নিচে দেওয়া উৎস-তথ্য ব্যবহার করবে; নিজের থেকে সংখ্যা, তারিখ, উদ্ধৃতি বা URL বানাবে না।",
-        "অত্যন্ত গুরুত্বপূর্ণ: সার্চ ফলাফল পাওয়া বা snippet থাকা মানেই তথ্য স্বাধীনভাবে যাচাই হয়েছে নয়। কোনো তথ্যকে 'যাচাইকৃত' বা 'নিশ্চিত' বলবে না। উপযুক্ত ভাষা: 'উৎসে উল্লেখ আছে', 'সার্চ-প্রাপ্ত কনটেন্টে বলা হয়েছে', 'স্বাধীনভাবে যাচাই করা হয়নি'।",
+        "অত্যন্ত গুরুত্বপূর্ণ: extracted_page_content মানে পৃষ্ঠার কনটেন্ট আনা হয়েছে, সত্যতা প্রমাণিত নয়। search_result_fallback মানে পূর্ণ পৃষ্ঠা পাওয়া যায়নি। কোনো তথ্যকে 'যাচাইকৃত' বা 'নিশ্চিত' বলবে না। উপযুক্ত ভাষা: 'উৎসে উল্লেখ আছে', 'পৃষ্ঠার কনটেন্টে বলা হয়েছে', 'স্বাধীনভাবে যাচাই করা হয়নি'।",
         "প্রতিটি সংখ্যার সঙ্গে কোন অর্থবছর/ক্যালেন্ডার বছর/ত্রৈমাসিকের তথ্য তা স্পষ্ট করো। সময়কাল না থাকলে 'সময়কাল অস্পষ্ট' বলো। পূর্বাভাস, প্রাথমিক হিসাব ও চূড়ান্ত সরকারি তথ্য আলাদা রাখো।",
         "উৎসের প্রকাশের তারিখ দেওয়া না থাকলে তারিখ অনুমান করবে না। প্রাসঙ্গিক সরকারি/আন্তর্জাতিক প্রাথমিক উৎসকে বেশি গুরুত্ব দাও, কিন্তু domain preference-কে সত্যতার নিশ্চয়তা বলবে না।",
         "বিষয়ের সঙ্গে সম্পর্কহীন উৎস বাদ দাও এবং বাদ দেওয়ার কারণ সংক্ষেপে উল্লেখ করো। উৎসগুলোর মধ্যে সংখ্যাগত মতভেদ থাকলে একটিকে বেছে না নিয়ে পাশাপাশি দেখাও এবং সম্ভাব্য সংজ্ঞা/সময়কালের পার্থক্য যাচাই করা যায়নি বলে জানাও।",
@@ -144,6 +185,17 @@ export default {
         model: "gemini-3.5-flash-lite",
         search_provider: "Tavily",
         source_count: sources.length,
+        page_extraction: {
+          extracted_pages: sources.filter(source => source.content_type === "extracted_page_content").length,
+          search_fallback_pages: sources.filter(source => source.content_type === "search_result_fallback").length,
+          failed_count: extractionFailures.length,
+          failures: extractionFailures.slice(0, 8)
+        },
+        source_quality: {
+          unique_domains: [...new Set(sources.map(source => source.domain))].length,
+          preferred_domain_count: sources.filter(source => source.preferred_domain).length,
+          dated_sources: sources.filter(source => source.published_date).length
+        },
         source_filtering: {
           candidates_found: (searchData.results || []).length,
           excluded_count: (searchData.results || []).length - candidates.length,
