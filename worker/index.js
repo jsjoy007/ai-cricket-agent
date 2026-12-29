@@ -46,19 +46,26 @@ export default {
         "User mission: " + mission
       ].join("\n\n");
       const model = "gemini-3.5-flash-lite";
-      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.35, maxOutputTokens: 1800 }
+          model,
+          input: prompt,
+          store: false,
+          generation_config: { thinking_level: "medium", max_output_tokens: 1800 }
         })
       });
       const data = await response.json();
       if (!response.ok) {
         return Response.json({ error: data.error?.message || "Gemini request failed." }, { status: 502, headers });
       }
-      const result = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim();
+      const result = (data.steps || [])
+        .filter(step => step.type === "model_output")
+        .flatMap(step => step.content || [])
+        .filter(item => item.type === "text")
+        .map(item => item.text || "")
+        .join("\\n").trim();
       if (!result) {
         return Response.json({ error: "Gemini returned no usable text." }, { status: 502, headers });
       }
