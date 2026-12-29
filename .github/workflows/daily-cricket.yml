@@ -28,10 +28,10 @@ jobs:
           python-version: "3.12"
       - name: Run cricket agent
         env:
-          CRICKET_API_KEY: \${{ secrets.CRICKET_API_KEY }}
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          ODDS_API_KEY: \${{ secrets.ODDS_API_KEY }}
-          CRICKET_ENABLE_FANTASY_API: \${{ vars.CRICKET_ENABLE_FANTASY_API }}
+          CRICKET_API_KEY: ${{ secrets.CRICKET_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          CRICKET_ENABLE_FANTASY_API: ${{ vars.CRICKET_ENABLE_FANTASY_API }}
           GEMINI_MODEL: gemini-3.8-flash
         run: python main.py
       - name: Publish report to GitHub Pages
