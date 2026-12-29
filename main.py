@@ -27,13 +27,65 @@ def cric(path,params=None):
         reason=str(result.get("reason","")+" "+result.get("message","")).lower()
         if "invalid api key" not in reason:return result
     return get(API+"/"+path+"?"+urllib.parse.urlencode(q))
+def sportscore_matches():
+    # Free public feed; attribution is shown on the dashboard.
+    today=datetime.now(timezone.utc).date()
+    candidates=[]
+    urls=[
+      "https://sportscore.com/api/v1/cricket/live/",
+      "https://sportscore.com/api/v1/fixtures/?"+urllib.parse.urlencode({"sport":"cricket","date":str(today)}),
+      "https://sportscore.com/api/v1/fixtures/?"+urllib.parse.urlencode({"sport":"cricket","date":str(today+timedelta(days=1))})
+    ]
+    def collect(obj):
+        found=[]
+        if isinstance(obj,dict):
+            if obj.get("home") and obj.get("away") and (obj.get("time") or obj.get("status") or obj.get("home_score") is not None):
+                found.append(obj)
+            for value in obj.values():found.extend(collect(value))
+        elif isinstance(obj,list):
+            for value in obj:found.extend(collect(value))
+        return found
+    errors=[]
+    for url in urls:
+        try:
+            payload=get(url,timeout=20,retries=1,headers={"User-Agent":"JOY-AI-Cricket-Analyst/1.0"})
+            candidates.extend(collect(payload))
+        except Exception as e:errors.append(type(e).__name__+": "+str(e))
+    unique={}
+    for x in candidates:
+        home=str(x.get("home") or "");away=str(x.get("away") or "")
+        when=str(x.get("time") or x.get("start_time") or "")
+        key=(home.lower(),away.lower(),when)
+        if not home or not away:continue
+        innings=[]
+        for side in ("home","away"):
+            for inn in x.get(side+"_innings",[]) or []:
+                innings.append({"inning":side.title(),"r":inn.get("runs"),"w":inn.get("wickets"),"o":inn.get("overs")})
+        if not innings:
+            for side in ("home","away"):
+                raw=x.get(side+"_score")
+                if raw:innings.append({"inning":side.title(),"score_text":raw})
+        status=str(x.get("status") or x.get("state") or "scheduled")
+        unique[key]={
+          "name":str(x.get("description") or (home+" vs "+away)),
+          "teams":[home,away],"status":status,
+          "venue":x.get("venue") or x.get("ground") or "",
+          "dateTimeGMT":when,"score":innings,
+          "series":x.get("competition") or x.get("series") or "",
+          "result":x.get("result_text") or "",
+          "_source":"SportScore"
+        }
+    return list(unique.values()),("; ".join(errors) if errors else None)
 def matches():
     try:
         p=cric("currentMatches")
-        if p.get("status")!="success":
-            return [],"CricAPI status="+str(p.get("status"))+"; message="+str(p.get("message"))+"; reason="+str(p.get("reason"))+"; response="+json.dumps(p,ensure_ascii=False)[:900]
-        return p.get("data") or [],None
-    except Exception as e:return [],type(e).__name__+": "+str(e)
+        if p.get("status")=="success":
+            return p.get("data") or [],None
+        cric_error="CricAPI status="+str(p.get("status"))+"; reason="+str(p.get("reason"))+"; response="+json.dumps(p,ensure_ascii=False)[:500]
+    except Exception as e:cric_error=type(e).__name__+": "+str(e)
+    fallback,feed_error=sportscore_matches()
+    if fallback:return fallback,None
+    return [],cric_error+"; SportScore fallback: "+str(feed_error or "no matches returned")
 def live(m):
     s=str(m.get("status","")).lower()
     return any(x in s for x in ("live","innings","stumps","break","trail","need ","require "))
@@ -167,13 +219,13 @@ def analyse(m):
         quality=a.get("data_quality","LOW")
         if quality not in ("LOW","MEDIUM","HIGH"):quality="LOW"
         if sc.get("status") not in ("AVAILABLE","PARTIAL"):decision="NO BET";c=min(c,25);quality="LOW"
-        return {"match":m.get("name"),"teams":m.get("teams",[]),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("dateTimeGMT") or m.get("date"),"score":m.get("score",[]),"toss":toss,"pitch_report":pitch,"weather":w,"player_markets":sc,"odds":od,"decision":decision,"confidence":c,"confidence_type":"evidence completeness, not win probability","data_quality":quality,"analysis":a.get("analysis","যথেষ্ট তথ্য নেই"),"missing_data":a.get("missing_data",missing),"key_factors":a.get("key_factors",[]),"player_views":{"top_batter":a.get("top_batter_view","তথ্য নেই"),"top_bowler":a.get("top_bowler_view","তথ্য নেই"),"sixes":a.get("sixes_view","তথ্য নেই")},"ai_model":model}
+        return {"match":m.get("name"),"teams":m.get("teams",[]),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("dateTimeGMT") or m.get("date"),"score":m.get("score",[]),"toss":toss,"data_source":m.get("_source","CricAPI"),"pitch_report":pitch,"weather":w,"player_markets":sc,"odds":od,"decision":decision,"confidence":c,"confidence_type":"evidence completeness, not win probability","data_quality":quality,"analysis":a.get("analysis","যথেষ্ট তথ্য নেই"),"missing_data":a.get("missing_data",missing),"key_factors":a.get("key_factors",[]),"player_views":{"top_batter":a.get("top_batter_view","তথ্য নেই"),"top_bowler":a.get("top_bowler_view","তথ্য নেই"),"sixes":a.get("sixes_view","তথ্য নেই")},"ai_model":model}
     except Exception as e:
         return {"match":m.get("name"),"teams":m.get("teams",[]),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("date"),"score":m.get("score",[]),"toss":toss,"pitch_report":pitch,"weather":w,"player_markets":sc,"odds":od,"decision":"NO BET","confidence":0,"data_quality":"LOW","analysis":"AI analysis unavailable","reason":str(e)[:400],"missing_data":missing}
 def main():
     print("AI CRICKET AGENT STARTED")
     allm,error=matches();selected=choose(allm);reports=[analyse(m) for m in selected]
-    report={"generated_at":datetime.now(timezone.utc).isoformat(),"api_configured":len(os.getenv("CRICKET_API_KEY","").strip())>10,"gemini_configured":len(os.getenv("GEMINI_API_KEY","").strip())>10,"odds_configured":len(os.getenv("ODDS_API_KEY","").strip())>10,"fantasy_scorecard_enabled":os.getenv("CRICKET_ENABLE_FANTASY_API","false").lower()=="true","matches_found":len(allm),"matches_selected":len(selected),"matches_analyzed":len(reports),"reports":reports,"sources":["CricAPI","Google Gemini GenerateContent API","Open-Meteo"],"limitations":["Fantasy scorecard is paid-plan and disabled by default","Player historical form and player props need suitable feed","Odds need optional ODDS_API_KEY and provider coverage","Official pitch report is not connected","Weather is venue-area forecast, not stadium sensor"],"error":error,"warning":"Evidence score is not win probability. No betting advice or guaranteed result. Missing evidence means NO BET."}
+    report={"generated_at":datetime.now(timezone.utc).isoformat(),"api_configured":len(os.getenv("CRICKET_API_KEY","").strip())>10,"gemini_configured":len(os.getenv("GEMINI_API_KEY","").strip())>10,"odds_configured":len(os.getenv("ODDS_API_KEY","").strip())>10,"fantasy_scorecard_enabled":os.getenv("CRICKET_ENABLE_FANTASY_API","false").lower()=="true","matches_found":len(allm),"matches_selected":len(selected),"matches_analyzed":len(reports),"reports":reports,"sources":["CricAPI (primary)","SportScore (free fallback)","Google Gemini GenerateContent API","Open-Meteo"],"match_source":(reports[0].get("_source") if reports else ("SportScore" if allm and allm[0].get("_source") else "CricAPI")) ,"limitations":["Fantasy scorecard is paid-plan and disabled by default","Player historical form and player props need suitable feed","Odds need optional ODDS_API_KEY and provider coverage","Official pitch report is not connected","Weather is venue-area forecast, not stadium sensor"],"error":error,"warning":"Evidence score is not win probability. No betting advice or guaranteed result. Missing evidence means NO BET."}
     with open("cricket_report.json","w",encoding="utf-8") as f:json.dump(report,f,indent=2,ensure_ascii=False)
     print(json.dumps(report,indent=2,ensure_ascii=False))
 if __name__=="__main__":main()
