@@ -1,6 +1,8 @@
 name: AI Cricket Agent Daily Analysis
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     # 02:00 UTC = 08:00 Bangladesh time
