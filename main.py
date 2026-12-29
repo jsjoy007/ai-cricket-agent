@@ -1,158 +1,158 @@
-import json
-import os
-import urllib.parse
-import urllib.request
-from datetime import datetime, timezone
-
-REPORT_FILE = "cricket_report.json"
-CRICKET_API_BASE = "https://api.cricapi.com/v1/currentMatches"
-GEMINI_MODEL = "gemini-3.8-flash"
-GEMINI_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
-
-
-def fetch_matches():
-    api_key = os.getenv("CRICKET_API_KEY", "").strip()
-    if not api_key:
-        return [], False, "CRICKET_API_KEY secret is missing."
-    query = urllib.parse.urlencode({"apikey": api_key, "offset": 0})
-    request = urllib.request.Request(
-        f"{CRICKET_API_BASE}?{query}",
-        headers={"User-Agent": "AI-Cricket-Analyst/1.0"}
-    )
+import os,json,time,re,urllib.request,urllib.parse,urllib.error
+from datetime import datetime,timezone,timedelta
+API="https://api.cricapi.com/v1"
+MODEL=os.getenv("GEMINI_MODEL","gemini-3.8-flash")
+def get(url,timeout=25,retries=2,headers=None):
+    err="request failed"
+    for n in range(retries+1):
+        try:
+            req=urllib.request.Request(url,headers={"User-Agent":"AI-Cricket-Agent/2.0",**(headers or {})})
+            with urllib.request.urlopen(req,timeout=timeout) as r:return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            err="HTTP "+str(e.code)+": "+e.read().decode("utf-8","replace")[:400]
+            if e.code not in (408,425,429,500,502,503,504):break
+        except Exception as e:err=type(e).__name__+": "+str(e)
+        if n<retries:time.sleep(2**n)
+    raise RuntimeError(err)
+def cric(path,params=None):
+    key=os.getenv("CRICKET_API_KEY","").strip()
+    if not key:raise RuntimeError("CRICKET_API_KEY missing")
+    q={"apikey":key,"offset":0};q.update(params or {})
+    return get(API+"/"+path+"?"+urllib.parse.urlencode(q))
+def matches():
     try:
-        with urllib.request.urlopen(request, timeout=25) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-        if payload.get("status") != "success":
-            return [], True, str(payload.get("message") or "Cricket API returned an unsuccessful status.")
-        return payload.get("data") or [], True, None
-    except Exception as exc:
-        return [], True, f"Cricket API request failed: {type(exc).__name__}: {exc}"
-
-
-def safe_no_bet(match, reason):
-    return {
-        "match": match.get("name") or "Unknown match",
-        "teams": match.get("teams") or [],
-        "status": match.get("status") or "Unknown",
-        "venue": match.get("venue") or "Not supplied",
-        "decision": "NO BET",
-        "confidence": 0,
-        "data_quality": "LOW",
-        "analysis": "AI analysis was not available.",
-        "reason": reason
-    }
-
-
-def gemini_analyze(match):
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        return safe_no_bet(match, "GEMINI_API_KEY secret পাওয়া যায়নি; AI analysis করা হয়নি।")
-
-    # Only send the match fields actually supplied by CricAPI.
-    match_data = {
-        "name": match.get("name"),
-        "teams": match.get("teams"),
-        "status": match.get("status"),
-        "venue": match.get("venue"),
-        "date": match.get("date"),
-        "matchType": match.get("matchType"),
-        "score": match.get("score"),
-        "series_id": match.get("series_id")
-    }
-    prompt = (
-        "You are a cautious cricket data analyst. Analyze ONLY the supplied match data. "
-        "Do not invent player statistics, form, injuries, pitch, weather, toss, odds, or live events. "
-        "The feed may be incomplete. If evidence is insufficient, decision MUST be NO BET, "
-        "confidence must be 0, and data_quality must be LOW. Do not claim guaranteed outcomes. "
-        "Only recommend a market if the required relevant evidence is explicitly present in the input. "
-        "Return one valid JSON object with keys: decision (NO BET or WATCH ONLY), confidence "
-        "(integer 0-100; use 0 when evidence is insufficient), data_quality (LOW/MEDIUM/HIGH), "
-        "analysis (short string), reason (short string), missing_data (array of strings), "
-        "markets (array; empty when no supported market). Never return BET.\n\n"
-        "MATCH DATA:\n" + json.dumps(match_data, ensure_ascii=False)
-    )
-    body = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.1,
-            "maxOutputTokens": 700,
-            "responseMimeType": "application/json"
-        }
-    }
-    request = urllib.request.Request(
-        GEMINI_URL,
-        data=json.dumps(body).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "x-goog-api-key": api_key
-        },
-        method="POST"
-    )
+        p=cric("currentMatches")
+        if p.get("status")!="success":raise RuntimeError(p.get("message","CricAPI error"))
+        return p.get("data") or [],None
+    except Exception as e:return [],str(e)
+def live(m):
+    s=str(m.get("status","")).lower()
+    return any(x in s for x in ("live","innings","stumps","break","trail","need ","require "))
+def finished(m):
+    return bool(re.search(r"\b(won by|lost by|drawn|abandoned|no result|match tied|cancelled|completed)\b",str(m.get("status","")).lower()))
+def choose(items):
+    now=datetime.now(timezone.utc);out=[]
+    for m in items:
+        if not isinstance(m,dict) or finished(m):continue
+        try:
+            d=datetime.fromisoformat(str(m.get("dateTimeGMT") or m.get("date")).replace("Z","+00:00"))
+            if d.tzinfo is None:d=d.replace(tzinfo=timezone.utc)
+            if d<now-timedelta(hours=8) and not live(m):continue
+        except Exception:d=now+timedelta(days=30)
+        out.append((0 if live(m) else 1,d,m))
+    out.sort(key=lambda x:(x[0],x[1]))
+    return [x[2] for x in out[:3]]
+def info(m):
+    try:return cric("match_info",{"id":m["id"]}).get("data") or {}
+    except Exception:return {}
+def weather(m):
+    venue=str(m.get("venue") or "")
+    if not venue:return {"status":"MISSING"}
     try:
-        with urllib.request.urlopen(request, timeout=50) as response:
-            result = json.loads(response.read().decode("utf-8"))
-        text = result["candidates"][0]["content"]["parts"][0]["text"]
-        parsed = json.loads(text)
-        decision = parsed.get("decision", "NO BET")
-        if decision not in ("NO BET", "WATCH ONLY"):
-            decision = "NO BET"
-        confidence = parsed.get("confidence", 0)
-        if not isinstance(confidence, int) or not 0 <= confidence <= 100:
-            confidence = 0
-        quality = parsed.get("data_quality", "LOW")
-        if quality not in ("LOW", "MEDIUM", "HIGH"):
-            quality = "LOW"
-        # With only current-match feed fields, do not allow unsupported betting advice.
-        if not match_data.get("score") or not match_data.get("teams"):
-            decision, confidence, quality = "NO BET", 0, "LOW"
-        return {
-            "match": match_data.get("name") or "Unknown match",
-            "teams": match_data.get("teams") or [],
-            "status": match_data.get("status") or "Unknown",
-            "venue": match_data.get("venue") or "Not supplied",
-            "decision": decision,
-            "confidence": confidence,
-            "data_quality": quality,
-            "analysis": str(parsed.get("analysis") or "No sufficient analysis."),
-            "reason": str(parsed.get("reason") or "Data is incomplete."),
-            "missing_data": parsed.get("missing_data") if isinstance(parsed.get("missing_data"), list) else [],
-            "markets": parsed.get("markets") if isinstance(parsed.get("markets"), list) else []
-        }
-    except Exception as exc:
-        return safe_no_bet(
-            match,
-            f"Gemini analysis failed ({type(exc).__name__}). Safe fallback: NO BET."
-        )
-
-
+        def geo(name):
+            q=urllib.parse.urlencode({"name":name,"count":1,"language":"en","format":"json"})
+            return get("https://geocoding-api.open-meteo.com/v1/search?"+q,15,1).get("results") or []
+        places=geo(venue)
+        if not places:places=geo(venue.split(",")[-1].strip())
+        if not places:return {"status":"NOT_FOUND"}
+        p=places[0]
+        q=urllib.parse.urlencode({"latitude":p["latitude"],"longitude":p["longitude"],"current":"temperature_2m,precipitation,wind_speed_10m,relative_humidity_2m","hourly":"precipitation_probability","forecast_days":2,"timezone":"auto"})
+        w=get("https://api.open-meteo.com/v1/forecast?"+q,20,1)
+        return {"status":"AVAILABLE","place":p.get("name"),"country":p.get("country"),"current":w.get("current"),"hourly":w.get("hourly"),"timezone":w.get("timezone"),"source":"Open-Meteo","note":"Venue-area forecast, not pitch data."}
+    except Exception as e:return {"status":"ERROR","note":type(e).__name__}
+def rows(x):
+    out=[]
+    if isinstance(x,dict):
+        if set(k.lower() for k in x).intersection({"batsman","batter","bowler","player"}):out.append(x)
+        for v in x.values():out+=rows(v)
+    elif isinstance(x,list):
+        for v in x:out+=rows(v)
+    return out
+def num(v):
+    try:return float(str(v).replace(",",""))
+    except Exception:return 0
+def scorecard(m):
+    if os.getenv("CRICKET_ENABLE_FANTASY_API","false").lower()!="true":
+        return {"status":"DISABLED","note":"CricAPI Fantasy Scorecard is paid-plan; disabled by default to protect free-plan quota."}
+    if not m.get("id") or not m.get("fantasyEnabled"):return {"status":"NOT_AVAILABLE"}
+    try:
+        p=cric("match_scorecard",{"id":m["id"]})
+        if p.get("status")!="success":raise RuntimeError("scorecard unavailable")
+        bat=[];bowl=[]
+        for r in rows(p.get("data") or {}):
+            d={str(k).lower():v for k,v in r.items()};name=d.get("batsman") or d.get("batter") or d.get("player")
+            if not name:continue
+            if {"4s","6s","sr","dismissal","out"}.intersection(d):bat.append({"player":str(name),"runs":int(num(d.get("r",d.get("runs",0)))),"sixes":int(num(d.get("6s",d.get("sixes",0))))})
+            if {"w","wkts","wickets","econ","overs"}.intersection(d):bowl.append({"player":str(name),"wickets":int(num(d.get("w",d.get("wkts",d.get("wickets",0)))))})
+        bat=sorted(bat,key=lambda x:x["runs"],reverse=True);bowl=sorted(bowl,key=lambda x:x["wickets"],reverse=True)
+        six=sorted(bat,key=lambda x:x["sixes"],reverse=True)
+        return {"status":"AVAILABLE" if bat or bowl else "PARTIAL","top_batter":bat[0] if bat else None,"top_bowler":bowl[0] if bowl else None,"most_sixes":six[0] if six and six[0]["sixes"] else None,"batting":bat[:10],"bowling":bowl[:10],"note":"Current scorecard leaders, not predictions."}
+    except Exception as e:return {"status":"ERROR","note":type(e).__name__}
+def odds(m):
+    key=os.getenv("ODDS_API_KEY","").strip()
+    if not key:return {"status":"NOT_CONNECTED","events":[],"note":"Optional ODDS_API_KEY not configured"}
+    try:
+        sports=get("https://api.the-odds-api.com/v4/sports?"+urllib.parse.urlencode({"apiKey":key,"all":"true"}))
+        teams=[str(x).lower() for x in m.get("teams",[])];out=[]
+        for s in [x for x in sports if "cricket" in str(x.get("key","")).lower() and x.get("active")][:8]:
+            u="https://api.the-odds-api.com/v4/sports/"+urllib.parse.quote(s["key"],safe="")+"/odds?"+urllib.parse.urlencode({"apiKey":key,"regions":"uk,au","markets":"h2h","oddsFormat":"decimal"})
+            for e in get(u,20,1):
+                names=[str(e.get("home_team","")).lower(),str(e.get("away_team","")).lower()]
+                if teams and all(any(t in z or z in t for z in names) for t in teams):
+                    out.append({"event":str(e.get("home_team",""))+" vs "+str(e.get("away_team","")),"bookmakers":e.get("bookmakers",[]),"commence_time":e.get("commence_time")})
+        return {"status":"AVAILABLE" if out else "NO_MATCHING_ODDS","events":out[:3],"note":"Provider-supported match winner odds only; not all bookmakers/player props."}
+    except Exception as e:return {"status":"ERROR","events":[],"note":type(e).__name__}
+def call_ai(prompt):
+    key=os.getenv("GEMINI_API_KEY","").strip()
+    if not key:raise RuntimeError("GEMINI_API_KEY missing")
+    models=[MODEL,"gemini-3.5-flash-lite"];last="Gemini unavailable"
+    for model in dict.fromkeys(models):
+        for attempt in range(2):
+            try:
+                body=json.dumps({"model":model,"input":prompt,"store":False}).encode()
+                req=urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions",data=body,headers={"Content-Type":"application/json","x-goog-api-key":key,"Api-Revision":"2026-05-20"},method="POST")
+                with urllib.request.urlopen(req,timeout=90) as r:p=json.loads(r.read().decode())
+                raw=p.get("output_text","")
+                if not raw:raw="\n".join(b.get("text","") for s in p.get("steps",[]) if s.get("type")=="model_output" for b in s.get("content",[]) if b.get("type")=="text")
+                raw=raw.strip();fence=chr(96)*3
+                raw=raw.removeprefix(fence+"json").removesuffix(fence).strip()
+                if not raw:raise RuntimeError("Empty Gemini response")
+                return json.loads(raw),model
+            except urllib.error.HTTPError as e:
+                last=model+" HTTP "+str(e.code)+": "+e.read().decode("utf-8","replace")[:250]
+                if e.code not in (408,425,429,500,502,503,504):break
+            except Exception as e:last=model+" "+type(e).__name__+": "+str(e)
+            if attempt==0:time.sleep(3)
+    raise RuntimeError(last)
+def analyse(m):
+    inf=info(m);w=weather(m);sc=scorecard(m);od=odds(m)
+    toss={"winner":inf.get("tossWinner") or m.get("tossWinner"),"decision":inf.get("tossChoice") or m.get("tossChoice")}
+    pitch=inf.get("pitchReport") or inf.get("pitch");missing=[]
+    if sc.get("status") not in ("AVAILABLE","PARTIAL"):missing.append("verified player scorecard/form")
+    if not toss["winner"]:missing.append("confirmed toss")
+    if not pitch:missing.append("official pitch report")
+    if w.get("status")!="AVAILABLE":missing.append("venue weather")
+    if od.get("status")!="AVAILABLE":missing.append("bookmaker odds")
+    data={"match":m.get("name"),"teams":m.get("teams"),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("dateTimeGMT") or m.get("date"),"score":m.get("score"),"toss":toss,"pitch":pitch,"weather":w,"scorecard":sc,"odds":od}
+    prompt=("তুমি সতর্ক ক্রিকেট বিশ্লেষক। শুধু দেওয়া ডেটা ব্যবহার করবে; কোনো player form, injury, pitch, toss, weather, odds বা stat বানাবে না। "
+      "Live scorecard leader-কে pre-match prediction বলবে না। Betting advice বা guarantee দেবে না। শুধু JSON দাও: analysis (বাংলা), decision (NO BET অথবা WATCH ONLY), "
+      "confidence (0-100 evidence completeness, win probability নয়), data_quality (LOW/MEDIUM/HIGH), missing_data (array), key_factors (array), "
+      "top_batter_view, top_bowler_view, sixes_view (string). Scorecard না থাকলে player view unavailable বলবে.\nDATA:\n"+json.dumps(data,ensure_ascii=False))
+    try:
+        a,model=call_ai(prompt);decision=a.get("decision","NO BET")
+        if decision not in ("NO BET","WATCH ONLY"):decision="NO BET"
+        c=a.get("confidence",0)
+        if not isinstance(c,int) or c<0 or c>100:c=0
+        quality=a.get("data_quality","LOW")
+        if quality not in ("LOW","MEDIUM","HIGH"):quality="LOW"
+        if sc.get("status") not in ("AVAILABLE","PARTIAL"):decision="NO BET";c=min(c,25);quality="LOW"
+        return {"match":m.get("name"),"teams":m.get("teams",[]),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("dateTimeGMT") or m.get("date"),"score":m.get("score",[]),"toss":toss,"pitch_report":pitch,"weather":w,"player_markets":sc,"odds":od,"decision":decision,"confidence":c,"confidence_type":"evidence completeness, not win probability","data_quality":quality,"analysis":a.get("analysis","যথেষ্ট তথ্য নেই"),"missing_data":a.get("missing_data",missing),"key_factors":a.get("key_factors",[]),"player_views":{"top_batter":a.get("top_batter_view","তথ্য নেই"),"top_bowler":a.get("top_bowler_view","তথ্য নেই"),"sixes":a.get("sixes_view","তথ্য নেই")},"ai_model":model}
+    except Exception as e:
+        return {"match":m.get("name"),"teams":m.get("teams",[]),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("date"),"score":m.get("score",[]),"toss":toss,"pitch_report":pitch,"weather":w,"player_markets":sc,"odds":od,"decision":"NO BET","confidence":0,"data_quality":"LOW","analysis":"AI analysis unavailable","reason":str(e)[:400],"missing_data":missing}
 def main():
     print("AI CRICKET AGENT STARTED")
-    matches, api_configured, error = fetch_matches()
-    selected = [match for match in matches if isinstance(match, dict)][:3]
-    reports = [gemini_analyze(match) for match in selected]
-    gemini_configured = bool(os.getenv("GEMINI_API_KEY", "").strip())
-    report = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "api_configured": api_configured,
-        "gemini_configured": gemini_configured,
-        "matches_found": len(matches),
-        "matches_analyzed": len(reports),
-        "reports": reports,
-        "sources": ["CricAPI currentMatches", f"Google Gemini {GEMINI_MODEL}"],
-        "limitations": [
-            "Bookmaker odds comparison is not connected",
-            "Verified player-market statistics are not connected",
-            "Pitch/weather/toss feeds are not connected",
-            "Ball-by-ball live analysis is not connected"
-        ],
-        "error": error,
-        "warning": "AI output is not a verified probability. No prediction or betting outcome is guaranteed. Incomplete data means NO BET."
-    }
-    with open(REPORT_FILE, "w", encoding="utf-8") as file:
-        json.dump(report, file, indent=2, ensure_ascii=False)
-    print(json.dumps(report, indent=2, ensure_ascii=False))
-    print(f"Saved {REPORT_FILE}")
-
-
-if __name__ == "__main__":
-    main()
+    allm,error=matches();selected=choose(allm);reports=[analyse(m) for m in selected]
+    report={"generated_at":datetime.now(timezone.utc).isoformat(),"api_configured":bool(os.getenv("CRICKET_API_KEY")),"gemini_configured":bool(os.getenv("GEMINI_API_KEY")),"odds_configured":bool(os.getenv("ODDS_API_KEY")),"fantasy_scorecard_enabled":os.getenv("CRICKET_ENABLE_FANTASY_API","false").lower()=="true","matches_found":len(allm),"matches_selected":len(selected),"matches_analyzed":len(reports),"reports":reports,"sources":["CricAPI","Google Gemini Interactions API","Open-Meteo"],"limitations":["Fantasy scorecard is paid-plan and disabled by default","Player historical form and player props need suitable feed","Odds need optional ODDS_API_KEY and provider coverage","Official pitch report is not connected","Weather is venue-area forecast, not stadium sensor"],"error":error,"warning":"Evidence score is not win probability. No betting advice or guaranteed result. Missing evidence means NO BET."}
+    with open("cricket_report.json","w",encoding="utf-8") as f:json.dump(report,f,indent=2,ensure_ascii=False)
+    print(json.dumps(report,indent=2,ensure_ascii=False))
+if __name__=="__main__":main()
