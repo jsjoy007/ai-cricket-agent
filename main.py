@@ -17,8 +17,15 @@ def get(url,timeout=25,retries=2,headers=None):
     raise RuntimeError(err)
 def cric(path,params=None):
     key=os.getenv("CRICKET_API_KEY","").strip()
-    if len(key)<10:raise RuntimeError("CRICKET_API_KEY missing or invalid")
-    q={"apikey":key,"offset":0};q.update(params or {})
+    q={"offset":0};q.update(params or {})
+    if len(key)>10:
+        authenticated=dict(q);authenticated["apikey"]=key
+        result=get(API+"/"+path+"?"+urllib.parse.urlencode(authenticated))
+        # CricketData terms allow most APIs without registration with a short data delay.
+        # If the saved key is rejected, retry only once without credentials.
+        if result.get("status")=="success":return result
+        reason=str(result.get("reason","")+" "+result.get("message","")).lower()
+        if "invalid api key" not in reason:return result
     return get(API+"/"+path+"?"+urllib.parse.urlencode(q))
 def matches():
     try:
