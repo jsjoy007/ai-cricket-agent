@@ -1,65 +1,22 @@
 <!doctype html>
-<html lang="bn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>AI Cricket Analyst</title>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>AI Cricket Analyst</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#151f30;--muted:#9fb0c7;--line:#29374c;--green:#40d6a0;--amber:#ffca70}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#101b2d,#080e18);color:#eef4ff;font:15px system-ui,Arial,sans-serif}
-main{max-width:850px;margin:auto;padding:20px 14px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-size:25px;margin:0}.sub{color:var(--muted);margin:7px 0 18px}.panel,.match{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#0e1726;border-radius:12px;padding:12px}.stat b{display:block;font-size:23px}.stat small{color:var(--muted)}
-button{border:0;border-radius:11px;padding:11px 15px;background:var(--green);color:#052018;font-weight:750;font-size:14px}
-h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:999px;padding:5px 9px;background:#45331a;color:var(--amber);font-size:12px;font-weight:700}
-.match h3{font-size:17px;margin:0 0 8px}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.reason{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;color:var(--muted);line-height:1.5}
-ul{padding-left:20px;color:var(--muted);line-height:1.65}.foot{font-size:12px;color:var(--muted);line-height:1.6}
-a{color:var(--green)}#status{color:var(--muted);font-size:13px;margin-top:9px}
-@media(max-width:430px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
-</style>
-</head>
-<body><main>
-<div class="top"><div><h1>🏏 AI Cricket Analyst</h1><div class="sub">তথ্যভিত্তিক ম্যাচ ড্যাশবোর্ড · Android friendly</div></div><button id="refresh">রিপোর্ট রিফ্রেশ</button></div>
-<section class="panel">
- <div class="stats">
-  <div class="stat"><b id="found">—</b><small>ম্যাচ পাওয়া গেছে</small></div>
-  <div class="stat"><b id="analysed">—</b><small>রিপোর্টে ম্যাচ</small></div>
-  <div class="stat"><b id="updated">—</b><small>সর্বশেষ আপডেট</small></div>
- </div><div id="status">রিপোর্ট লোড হচ্ছে…</div>
-</section>
-<section><h2>ম্যাচ বিশ্লেষণ</h2><div id="matches"><div class="panel muted">রিপোর্ট পাওয়া গেলে এখানে ম্যাচ দেখাবে।</div></div></section>
-<section class="panel"><h2>যে তথ্য এখনো যুক্ত হয়নি</h2>
-<ul><li>বুকমেকারভিত্তিক লাইভ odds তুলনা</li><li>খেলোয়াড়ের সাম্প্রতিক ফর্ম ও player markets</li><li>পিচ, আবহাওয়া ও toss-এর যাচাইকৃত তথ্য</li><li>লাইভ বল-টু-বল বিশ্লেষণ</li></ul>
-<p class="foot">এই সংস্করণে API থেকে পাওয়া ম্যাচের নাম, দল, ভেন্যু ও অবস্থা দেখানো হয়। পর্যাপ্ত যাচাইকৃত পরিসংখ্যান ও odds না থাকায় কোনো বাজির পরামর্শ দেওয়া হয় না। কোনো জেতার নিশ্চয়তা নেই।</p></section>
-<p class="foot">ডেটা ফাইল: <code>cricket_report.json</code> · API key কখনো এই ওয়েব পেজে রাখবে না।</p>
-</main>
-<script>
+:root{color-scheme:dark;--panel:#151f30;--muted:#9fb0c7;--line:#29374c;--green:#40d6a0;--amber:#ffca70}*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#101b2d,#080e18);color:#eef4ff;font:15px system-ui,Arial}main{max-width:900px;margin:auto;padding:20px 14px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:25px;margin:0}.sub,.muted{color:var(--muted);margin:7px 0 18px}.panel,.match{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat,.tile{background:#0e1726;border-radius:12px;padding:12px;min-width:0}.stat b{display:block;font-size:22px;overflow-wrap:anywhere}.stat small,.tile span{color:var(--muted)}button{border:0;border-radius:11px;padding:11px 15px;background:var(--green);color:#052018;font-weight:750}h2{font-size:18px;margin:0 0 12px}.pill{border-radius:99px;padding:5px 9px;background:#45331a;color:var(--amber);font-size:12px}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.tile b{display:block;margin-bottom:5px}.tile span{font-size:13px;line-height:1.5;overflow-wrap:anywhere}.reason{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;color:var(--muted);line-height:1.55}.foot{font-size:12px;color:var(--muted);line-height:1.6}#status{color:var(--muted);font-size:13px;margin-top:9px}@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="top"><div><h1>🏏 AI Cricket Analyst</h1><div class="sub">ম্যাচ, খেলোয়াড়, আবহাওয়া ও ডেটা-মান বিশ্লেষণ</div></div><button id="refresh">রিপোর্ট রিফ্রেশ</button></div>
+<section class="panel"><div class="stats"><div class="stat"><b id="found">—</b><small>ম্যাচ পাওয়া গেছে</small></div><div class="stat"><b id="analysed">—</b><small>বিশ্লেষিত ম্যাচ</small></div><div class="stat"><b id="updated">—</b><small>সর্বশেষ আপডেট</small></div></div><div id="status">রিপোর্ট লোড হচ্ছে…</div></section>
+<section><h2>ম্যাচ বিশ্লেষণ</h2><div id="matches"><div class="panel muted">রিপোর্ট লোড হচ্ছে…</div></div></section>
+<section class="panel"><h2>ডেটা ও API অবস্থা</h2><div id="limits">তথ্য লোড হচ্ছে…</div><p class="foot">আবহাওয়ার উৎস <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>—ভেন্যু এলাকার forecast, official pitch report নয়। CricAPI Fantasy scorecard paid-plan হতে পারে এবং ডিফল্টে বন্ধ।</p></section>
+<p class="foot">API key কখনো এই ওয়েবসাইটে রাখবে না। Confidence মানে evidence completeness—জেতার সম্ভাবনা নয়। কোনো betting advice বা guaranteed outcome দেওয়া হয় না।</p>
+</main><script>
 const $=id=>document.getElementById(id);
 function esc(s){return String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function dateText(s){if(!s)return "—";const d=new Date(s);return isNaN(d)?"—":d.toLocaleString();}
-async function loadReport(){
- $("status").textContent="রিপোর্ট লোড হচ্ছে…";
- try{
-  const r=await fetch("./cricket_report.json?ts="+Date.now(),{cache:"no-store"});
-  if(!r.ok)throw new Error("রিপোর্ট ফাইল পাওয়া যায়নি (HTTP "+r.status+")");
-  const data=await r.json();
-  $("found").textContent=data.matches_found??0;
-  $("analysed").textContent=data.matches_analyzed??0;
-  $("updated").textContent=dateText(data.generated_at);
-  $("status").textContent=data.api_configured?"API সংযুক্ত; রিপোর্ট আপডেট হয়েছে।":"API key সেট করা হয়নি—GitHub Secrets-এ CRICKET_API_KEY যোগ করো।";
-  const matches=Array.isArray(data.reports)?data.reports:[];
-  $("matches").innerHTML=matches.length?matches.map(m=>`
-   <article class="match">
-    <div class="row"><h3>${esc(m.match)}</h3><span class="pill">${esc(m.decision||"NO BET")}</span></div>
-    <div class="muted">দল: ${esc((m.teams||[]).join(" বনাম "))}</div>
-    <div class="muted">ভেন্যু: ${esc(m.venue)} · অবস্থা: ${esc(m.status)}</div>
-    <div class="reason">${esc(m.reason||"যথেষ্ট যাচাইকৃত তথ্য নেই।")}<br>ডেটা মান: ${esc(m.data_quality||"LOW")} · Confidence: ${esc(m.confidence??0)}%</div>
-   </article>`).join(""):'<div class="panel muted">এই রিপোর্টে কোনো ম্যাচ পাওয়া যায়নি। API key, API quota এবং workflow log পরীক্ষা করো।</div>';
- }catch(e){
-  $("status").textContent=e.message;
-  $("matches").innerHTML='<div class="panel muted">রিপোর্ট এখনো তৈরি হয়নি। GitHub Actions workflow সফল হয়েছে কি না দেখো।</div>';
- }
-}
-$("refresh").addEventListener("click",loadReport);loadReport();
+function dt(s){if(!s)return "—";const d=new Date(s);return isNaN(d)?"—":d.toLocaleString();}
+function score(a){if(!Array.isArray(a)||!a.length)return "স্কোর নেই";return a.map(x=>(x.inning||x.team||"Innings")+": "+(x.r??"—")+"/"+(x.w??"—")+" ("+(x.o??"—")+" ov)").join(" · ");}
+function player(p,k){return p?p.player+" — "+p[k]:"যাচাইকৃত scorecard নেই";}
+function weather(w){if(!w||w.status!=="AVAILABLE")return w?.note||"আবহাওয়ার তথ্য নেই";const c=w.current||{};return (w.place||"")+": "+(c.temperature_2m??"—")+"°C, বৃষ্টি "+(c.precipitation??"—")+" mm, বাতাস "+(c.wind_speed_10m??"—")+" km/h";}
+function card(m){const p=m.player_markets||{},w=m.weather||{},o=m.odds||{},v=m.player_views||{};const odds=o.status==="AVAILABLE"?(o.events||[]).map(e=>e.event+": "+(e.bookmakers||[]).map(b=>b.title).join(", ")).join(" · "):"সংযুক্ত নয় / ম্যাচ মেলেনি";
+return '<article class="match"><div class="row"><h3>'+esc(m.match)+'</h3><span class="pill">'+esc(m.decision||"NO BET")+'</span></div><div class="muted">'+esc((m.teams||[]).join(" বনাম "))+" · "+esc(m.status)+" · "+esc(m.venue)+'</div><div class="reason"><b>স্কোর:</b> '+esc(score(m.score))+'<br><b>AI বিশ্লেষণ:</b> '+esc(m.analysis||m.reason)+'<br><b>ডেটা মান:</b> '+esc(m.data_quality)+' · <b>Evidence:</b> '+esc(m.confidence??0)+'%</div><div class="grid"><div class="tile"><b>Top Batter (বর্তমান)</b><span>'+esc(player(p.top_batter,"runs"))+'<br>'+esc(v.top_batter||"")+'</span></div><div class="tile"><b>Top Bowler (বর্তমান)</b><span>'+esc(player(p.top_bowler,"wickets"))+'<br>'+esc(v.top_bowler||"")+'</span></div><div class="tile"><b>Most Sixes</b><span>'+esc(player(p.most_sixes,"sixes"))+'<br>'+esc(v.sixes||"")+'</span></div><div class="tile"><b>Toss / Pitch</b><span>'+esc(m.toss?.winner?m.toss.winner+" — "+(m.toss.decision||"decision unavailable"):"Toss পাওয়া যায়নি")+'<br>Pitch: '+esc(m.pitch_report||"যাচাইকৃত রিপোর্ট নেই")+'</span></div><div class="tile"><b>Weather</b><span>'+esc(weather(w))+'</span></div><div class="tile"><b>Bookmaker Odds</b><span>'+esc(odds)+'<br>'+esc(o.note||"")+'</span></div></div><div class="reason"><b>যে তথ্য বাকি:</b> '+esc((m.missing_data||[]).join(", ")||"কোনো অনুপস্থিত তথ্য রিপোর্ট হয়নি")+'</div></article>';}
+async function load(){ $("status").textContent="রিপোর্ট লোড হচ্ছে…";try{const r=await fetch("./cricket_report.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("রিপোর্ট ফাইল পাওয়া যায়নি (HTTP "+r.status+")");const d=await r.json();$("found").textContent=d.matches_found??0;$("analysed").textContent=d.matches_analyzed??0;$("updated").textContent=dt(d.generated_at);$("status").textContent=d.api_configured?"Cricket API সংযুক্ত":"Cricket API secret পাওয়া যায়নি";const a=d.reports||[];$("matches").innerHTML=a.length?a.map(card).join(""):'<div class="panel muted">এখন কোনো upcoming/live ম্যাচ পাওয়া যায়নি।</div>';$("limits").innerHTML="Gemini: "+(d.gemini_configured?"Configured":"Not configured")+" · Odds API: "+(d.odds_configured?"Configured":"Not configured")+" · Paid scorecard: "+(d.fantasy_scorecard_enabled?"Enabled":"Off")+'<ul>'+(d.limitations||[]).map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";}catch(e){$("status").textContent=e.message;$("matches").innerHTML='<div class="panel muted">রিপোর্ট এখনো প্রকাশ হয়নি। GitHub Actions পরীক্ষা করো।</div>';}}
+$("refresh").addEventListener("click",load);load();
 </script></body></html>
