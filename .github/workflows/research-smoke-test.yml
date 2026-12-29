@@ -1,0 +1,79 @@
+name: JOY AI Research Agent Live Smoke Test
+
+on:
+  push:
+    paths:
+      - ".github/workflows/research-smoke-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-research-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Call live Research Agent
+        env:
+          WORKER_URL: https://joy-ai-agent-builder.muhammadjoy648442.workers.dev
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const query = "Bangladesh latest inflation rate official Bangladesh Bureau of Statistics 2026";
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 180000);
+          (async () => {
+            try {
+              const response = await fetch(process.env.WORKER_URL + "/research", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ query }),
+                signal: controller.signal
+              });
+              const data = await response.json();
+              const result = {
+                http_status: response.status,
+                ok: data.ok === true,
+                query,
+                provider: data.search_provider || null,
+                model: data.model || null,
+                source_count: data.source_count || 0,
+                page_extraction: data.page_extraction || null,
+                source_quality: data.source_quality || null,
+                sources: (data.sources || []).map(s => ({
+                  title: s.title, domain: s.domain, content_type: s.content_type,
+                  verification_status: s.verification_status, published_date: s.published_date, url: s.url
+                })),
+                report_preview: String(data.report || data.error || "").slice(0, 1800)
+              };
+              fs.writeFileSync("research-smoke-test.json", JSON.stringify(result, null, 2));
+              coreSummary(result);
+              if (!response.ok || !data.ok || !data.source_count || !data.report) {
+                throw new Error(data.error || "Research API returned incomplete data");
+              }
+            } catch (error) {
+              console.error("Live research test failed:", error.message);
+              process.exitCode = 1;
+            } finally {
+              clearTimeout(timer);
+            }
+          })();
+          function coreSummary(r) {
+            console.log("HTTP:", r.http_status, "OK:", r.ok);
+            console.log("Provider/model:", r.provider, r.model);
+            console.log("Sources:", r.source_count);
+            console.log("Page extraction:", JSON.stringify(r.page_extraction));
+            console.log("Source quality:", JSON.stringify(r.source_quality));
+            console.log("Source domains:", r.sources.map(s => s.domain).join(", "));
+            console.log("Report preview:\n" + r.report_preview);
+          }
+          NODE
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-agent-live-smoke-test
+          path: research-smoke-test.json
+          if-no-files-found: ignore
+          retention-days: 7
