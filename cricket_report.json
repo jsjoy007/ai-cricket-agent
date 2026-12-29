@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T16:44:05.148472+00:00",
+  "generated_at": "2026-12-29T16:44:44.591839+00:00",
   "api_configured": true,
   "gemini_configured": true,
   "odds_configured": false,
@@ -20,6 +20,6 @@
     "Official pitch report is not connected",
     "Weather is venue-area forecast, not stadium sensor"
   ],
-  "error": "RuntimeError: CricAPI error",
+  "error": "CricAPI status=failure; message=None; reason=Invalid API Key; response={\"status\": \"failure\", \"reason\": \"Invalid API Key\"}",
   "warning": "Evidence score is not win probability. No betting advice or guaranteed result. Missing evidence means NO BET."
 }
