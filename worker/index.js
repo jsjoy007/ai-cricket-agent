@@ -273,8 +273,13 @@ async function runAutonomousResearch(env, query) {
       body: JSON.stringify({ api_key: env.TAVILY_API_KEY, urls: selected.map(x=>x.url), include_images: false })
     });
     const ed = await er.json();
-    if (er.ok) for (const p of (ed.results || [])) if (p.url && (p.raw_content || p.content)) extracted.set(p.url, String(p.raw_content || p.content).slice(0, 7500));
-    else extractError = String(ed.message || "Page extraction failed");
+    if (er.ok) {
+      for (const p of (ed.results || [])) {
+        if (p.url && (p.raw_content || p.content)) extracted.set(p.url, String(p.raw_content || p.content).slice(0, 7500));
+      }
+    } else {
+      extractError = String(ed.message || "Page extraction failed");
+    }
   } catch (e) { extractError = String(e.message || e).slice(0,180); }
   const sources = selected.map((s,i) => ({
     id:i+1, title:s.title, url:s.url, domain:s.domain, relevance_score:s.score,
