@@ -1,3 +1,4 @@
+// Redeploy marker: publish updated GitHub Actions secrets to the Worker.
 const corsHeaders = (origin) => ({
   "Access-Control-Allow-Origin": origin,
   "Access-Control-Allow-Methods": "POST, OPTIONS",
