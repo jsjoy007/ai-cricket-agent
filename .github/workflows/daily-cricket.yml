@@ -7,37 +7,46 @@ on:
     - cron: "0 2 * * *"
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: daily-cricket-report
+  cancel-in-progress: false
 
 jobs:
   cricket-analysis:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install dependencies
-        run: |
-          if [ -f requirements.txt ]; then
-            pip install -r requirements.txt
-          fi
-
       - name: Run cricket agent
         env:
-          CRICKET_API_KEY: ${{ secrets.CRICKET_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CRICKET_API_KEY: \${{ secrets.CRICKET_API_KEY }}
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          ODDS_API_KEY: \${{ secrets.ODDS_API_KEY }}
+          CRICKET_ENABLE_FANTASY_API: \${{ vars.CRICKET_ENABLE_FANTASY_API }}
+          GEMINI_MODEL: gemini-3.8-flash
         run: python main.py
-
-      - name: Upload latest cricket report
+      - name: Publish report to GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cricket_report.json
+          if git diff --cached --quiet; then
+            echo "Report unchanged."
+          else
+            git commit -m "Publish latest cricket analysis report"
+            git push
+          fi
+      - name: Upload latest report backup
         if: always() && hashFiles('cricket_report.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: cricket-report
           path: cricket_report.json
-          if-no-files-found: warn
-          retention-days: 1
+          retention-days: 7
