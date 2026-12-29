@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29T16:42:47.964221+00:00",
+  "generated_at": "2026-12-29T16:44:05.148472+00:00",
   "api_configured": true,
   "gemini_configured": true,
-  "odds_configured": true,
+  "odds_configured": false,
   "fantasy_scorecard_enabled": false,
   "matches_found": 0,
   "matches_selected": 0,
@@ -20,6 +20,6 @@
     "Official pitch report is not connected",
     "Weather is venue-area forecast, not stadium sensor"
   ],
-  "error": "CricAPI error",
+  "error": "RuntimeError: CricAPI error",
   "warning": "Evidence score is not win probability. No betting advice or guaranteed result. Missing evidence means NO BET."
 }
