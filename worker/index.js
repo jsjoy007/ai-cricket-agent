@@ -46,7 +46,7 @@ export default {
         if (!query) return json({ error: "গবেষণার বিষয় লিখুন।" }, 400, headers);
         if (!env.TAVILY_API_KEY) return json({ error: "TAVILY_API_KEY এখনো Worker-এ সেট করা হয়নি।" }, 503, headers);
         const result = await runAutonomousResearch(env, query);
-        return json({ ok: true, mode: "autonomous_research", query, model: "gemini-3.5-flash-lite", search_provider: "Tavily", ...result }, 200, headers);
+        return json({ ok: true, mode: "autonomous_research", query, model: "gemini-3.8-flash", search_provider: "Tavily", ...result }, 200, headers);
       }
 
       if (path === "/generate") {
@@ -66,7 +66,7 @@ export default {
           "Agent name: " + name, "Category: " + category, "Mission: " + mission
         ].join("\n\n");
         const result = await askGemini(env.GEMINI_API_KEY, prompt);
-        return json({ ok: true, model: "gemini-3.5-flash-lite", result }, 200, headers);
+        return json({ ok: true, model: "gemini-3.8-flash", result }, 200, headers);
       }
 
       const query = String(body.query || "").trim().slice(0, 700);
@@ -190,7 +190,7 @@ export default {
       return json({
         ok: true,
         query,
-        model: "gemini-3.5-flash-lite",
+        model: "gemini-3.8-flash",
         search_provider: "Tavily",
         source_count: sources.length,
         page_extraction: {
@@ -315,7 +315,7 @@ async function askGemini(apiKey, prompt) {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
     body: JSON.stringify({
-      model: "gemini-3.5-flash-lite",
+      model: "gemini-3.8-flash",
       input: prompt,
       store: false,
       generation_config: { thinking_level: "medium", max_output_tokens: 4500 }
