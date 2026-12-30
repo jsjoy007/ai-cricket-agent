@@ -1,1 +1,33 @@
-name: Deploy JOY AI Owner Console\non:\n  push:\n    branches: [main]\n    paths:\n      - "owner/**"\n      - ".github/workflows/deploy-owner-console.yml"\n  workflow_dispatch:\npermissions:\n  contents: read\n  pages: write\n  id-token: write\nconcurrency:\n  group: pages-owner-console\n  cancel-in-progress: true\njobs:\n  deploy:\n    environment:\n      name: github-pages\n      url: ${{ steps.deployment.outputs.page_url }}\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v4\n      - name: Configure Pages\n        uses: actions/configure-pages@v5\n      - name: Upload site\n        uses: actions/upload-pages-artifact@v4\n        with:\n          path: .\n      - name: Deploy site\n        id: deployment\n        uses: actions/deploy-pages@v4\n
+name: Deploy JOY AI Owner Console
+on:
+  push:
+    branches: [main]
+    paths:
+      - "owner/**"
+      - ".github/workflows/deploy-owner-console.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-owner-console
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4
