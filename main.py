@@ -11,7 +11,7 @@ def get(url,timeout=25,retries=2,headers=None):
             with urllib.request.urlopen(req,timeout=timeout) as r:return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
             err="HTTP "+str(e.code)+": "+e.read().decode("utf-8","replace")[:400]
-            if e.code not in (408,425,429,500,502,503,504):break
+            if e.code not in (408,425,500,502,503,504):break
         except Exception as e:err=type(e).__name__+": "+str(e)
         if n<retries:time.sleep(2**n)
     raise RuntimeError(err)
@@ -437,7 +437,7 @@ def call_ai(prompt):
     models=[MODEL]
     last="Gemini unavailable"
     for model in dict.fromkeys(models):
-        for attempt in range(4):
+        for attempt in range(2):
             try:
                 url="https://generativelanguage.googleapis.com/v1beta/models/"+urllib.parse.quote(model,safe="")+":generateContent"
                 body=json.dumps({
@@ -448,7 +448,7 @@ def call_ai(prompt):
                     "Content-Type":"application/json","x-goog-api-key":key,
                     "User-Agent":"AI-Cricket-Agent/2.1"
                 },method="POST")
-                with urllib.request.urlopen(req,timeout=75) as r:p=json.loads(r.read().decode())
+                with urllib.request.urlopen(req,timeout=45) as r:p=json.loads(r.read().decode())
                 candidates=p.get("candidates") or []
                 parts=(candidates[0].get("content") or {}).get("parts") or [] if candidates else []
                 raw="".join(x.get("text","") for x in parts if isinstance(x,dict)).strip()
@@ -461,7 +461,7 @@ def call_ai(prompt):
                 last=model+" HTTP "+str(e.code)+": "+detail
                 if e.code not in (408,425,429,500,502,503,504):break
             except Exception as e:last=model+" "+type(e).__name__+": "+str(e)
-            if attempt<3:time.sleep(min(2**(attempt+1),12))
+            if attempt<1:time.sleep(1)
     raise RuntimeError(last)
 
 def analyse(m):
