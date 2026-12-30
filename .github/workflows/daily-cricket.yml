@@ -3,6 +3,8 @@ name: AI Cricket Agent Daily Analysis
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'cricket_report.json'
   workflow_dispatch:
   schedule:
     # 02:00 UTC = 08:00 Bangladesh time
@@ -13,7 +15,7 @@ permissions:
 
 concurrency:
   group: daily-cricket-report
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   cricket-analysis:
@@ -43,6 +45,7 @@ jobs:
             echo "Report unchanged."
           else
             git commit -m "Publish latest cricket analysis report"
+            git pull --rebase origin main
             git push
           fi
       - name: Upload latest report backup
