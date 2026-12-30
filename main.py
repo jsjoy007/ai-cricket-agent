@@ -312,6 +312,123 @@ def powerplay_analysis(match):
     except Exception as e:
         return {"status":"ERROR","note":"Powerplay হিসাব: "+type(e).__name__+": "+str(e),"source":"Cricsheet"}
 
+def player_performance_analysis(match):
+    """Full-innings batting and bowling statistics from Cricsheet; historical evidence, not confirmed XI."""
+    import zipfile
+    teams=match.get("teams") or []
+    if len(teams)<2:
+        return {"status":"UNAVAILABLE","note":"দুই দলের নাম নেই; Full match player performance তুলনা করা যায়নি।","source":"Cricsheet"}
+    cache="/tmp/joy_cricsheet_all_json.zip"
+    try:
+        if not os.path.exists(cache) or os.path.getsize(cache)<1000000:
+            req=urllib.request.Request("https://cricsheet.org/downloads/all_json.zip",headers={"User-Agent":"JOY-AI-Cricket-Analyst/1.0"})
+            with urllib.request.urlopen(req,timeout=240) as response,open(cache+".part","wb") as out:
+                while True:
+                    chunk=response.read(1024*1024)
+                    if not chunk:break
+                    out.write(chunk)
+            os.replace(cache+".part",cache)
+        archive=zipfile.ZipFile(cache)
+    except Exception as e:
+        return {"status":"UNAVAILABLE","note":"Cricsheet ball-by-ball archive পাওয়া যায়নি: "+type(e).__name__,"source":"Cricsheet"}
+    def norm(s):
+        return re.sub(r"[^a-z0-9]","",str(s).lower())
+    target=[norm(x) for x in teams]
+    target_date=str(match.get("dateTimeGMT") or match.get("date") or "")[:10]
+    target_type=str(match.get("matchType") or match.get("format") or "t20").lower()
+    def fmt_ok(t):
+        if "t20" in target_type:return t in ("t20","it20")
+        if "odi" in target_type or "one day" in target_type:return t in ("odi","odm")
+        return False
+    team_matches={t:[] for t in target}
+    parsed=0
+    try:
+        for name in archive.namelist():
+            if not name.endswith(".json") or name.startswith("__"):continue
+            try:
+                obj=json.loads(archive.read(name));meta=obj.get("info") or {}
+                mtype=str(meta.get("match_type") or "").lower()
+                if not fmt_ok(mtype):continue
+                mteams=meta.get("teams") or [];nt=[norm(x) for x in mteams]
+                if not all(t in nt for t in target):continue
+                dates=meta.get("dates") or [];md=str(dates[0]) if dates else ""
+                if target_date and md and md>target_date:continue
+                per_team={t:{} for t in target};pairs={}
+                for inn in obj.get("innings") or []:
+                    batting_name=inn.get("team","");batting_key=norm(batting_name)
+                    if batting_key not in target:continue
+                    bowling_key=next((x for x in nt if x!=batting_key and x in target),None)
+                    if not bowling_key:continue
+                    for over in inn.get("overs") or []:
+                        
+                        for delivery in over.get("deliveries") or []:
+                            batter=delivery.get("batter","");bowler=delivery.get("bowler","")
+                            runs=delivery.get("runs") or {};extras=delivery.get("extras") or {}
+                            br=int(runs.get("batter",0) or 0);total=int(runs.get("total",0) or 0)
+                            wide=int(extras.get("wides",0) or 0);noball=int(extras.get("noballs",0) or 0)
+                            legal=1 if wide==0 and noball==0 else 0
+                            conceded=total-int(extras.get("byes",0) or 0)-int(extras.get("legbyes",0) or 0)-int(extras.get("penalty",0) or 0)
+                            bs=per_team[batting_key].setdefault(batter,{"runs":0,"balls":0,"fours":0,"sixes":0,"outs":0})
+                            bs["runs"]+=br;bs["balls"]+=legal;bs["fours"]+=int(br==4);bs["sixes"]+=int(br==6)
+                            ws=per_team[bowling_key].setdefault("::BOWL::"+bowler,{"runs":0,"balls":0,"wickets":0})
+                            ws["runs"]+=conceded;ws["balls"]+=legal
+                            pair=pairs.setdefault((batter,bowler),{"runs":0,"balls":0,"outs":0})
+                            pair["runs"]+=br;pair["balls"]+=legal
+                            for wicket in delivery.get("wickets") or []:
+                                kind=str(wicket.get("kind","")).lower();out_name=wicket.get("player_out")
+                                if kind not in ("run out","retired hurt","obstructing the field","retired out","hit the ball twice"):
+                                    ws["wickets"]+=1
+                                if out_name==batter:
+                                    bs["outs"]+=1
+                                    if kind not in ("run out","retired hurt","obstructing the field","retired out","hit the ball twice"):pair["outs"]+=1
+                for t in target:
+                    team_matches[t].append({"date":md,"teams":mteams,"stats":per_team[t],"pairs":pairs})
+                parsed+=1
+            except Exception:
+                continue
+        result={};all_pairs={}
+        for t in target:
+            hist=sorted(team_matches[t],key=lambda x:x.get("date") or "",reverse=True)[:5]
+            batter_tot={};bowler_tot={}
+            for game in hist:
+                for player,s in game["stats"].items():
+                    if player.startswith("::BOWL::"):
+                        name=player[8:];a=bowler_tot.setdefault(name,{"runs":0,"balls":0,"wickets":0,"matches":0,"last5_match_records":[]})
+                        a["runs"]+=s["runs"];a["balls"]+=s["balls"];a["wickets"]+=s["wickets"];a["matches"]+=1
+                        a["last5_match_records"].append({"date":game["date"],"runs_conceded":s["runs"],"balls":s["balls"],"overs":round(s["balls"]/6,1),"wickets":s["wickets"],"economy":round(s["runs"]*6/s["balls"],2) if s["balls"] else None})
+                    else:
+                        a=batter_tot.setdefault(player,{"runs":0,"balls":0,"fours":0,"sixes":0,"outs":0,"matches":0,"last5_match_records":[]})
+                        a["runs"]+=s["runs"];a["balls"]+=s["balls"];a["fours"]+=s["fours"];a["sixes"]+=s["sixes"];a["outs"]+=s["outs"];a["matches"]+=1
+                        a["last5_match_records"].append({"date":game["date"],"runs":s["runs"],"balls":s["balls"],"strike_rate":round(s["runs"]*100/s["balls"],1) if s["balls"] else None,"fours":s["fours"],"sixes":s["sixes"],"dismissals":s["outs"]})
+                for pair,s in game["pairs"].items():
+                    a=all_pairs.setdefault(pair,{"runs":0,"balls":0,"outs":0,"matches":0})
+                    a["runs"]+=s["runs"];a["balls"]+=s["balls"];a["outs"]+=s["outs"];a["matches"]+=1
+            batters=[]
+            for p,s in batter_tot.items():
+                if s["balls"]<3:continue
+                batters.append({"player":p,"matches":s["matches"],"runs":s["runs"],"balls":s["balls"],"strike_rate":round(s["runs"]*100/s["balls"],1),"fours":s["fours"],"sixes":s["sixes"],"dismissals":s["outs"],"average":round(s["runs"]/s["outs"],1) if s["outs"] else None,"last5_match_records":s["last5_match_records"]})
+            bowlers=[]
+            for p,s in bowler_tot.items():
+                if s["balls"]<3:continue
+                bowlers.append({"player":p,"matches":s["matches"],"runs_conceded":s["runs"],"balls":s["balls"],"overs":round(s["balls"]/6,1),"wickets":s["wickets"],"economy":round(s["runs"]*6/s["balls"],2),"last5_match_records":s["last5_match_records"]})
+            batters.sort(key=lambda x:(x["strike_rate"],x["runs"]),reverse=True)
+            bowlers.sort(key=lambda x:(x["wickets"],-x["economy"]),reverse=True)
+            result[t]={"team":next((x for x in teams if norm(x)==t),t),"sample_matches":len(hist),"sample_match_dates":[x["date"] for x in hist],"top_batters":batters[:3],"top_bowlers":bowlers[:3]}
+        matchups=[]
+        for t in target:
+            for batter in result[t]["top_batters"][:3]:
+                for other in target:
+                    for bowler in result[other]["top_bowlers"][:3]:
+                        h=all_pairs.get((batter["player"],bowler["player"]))
+                        if h and h["balls"]>=3:
+                            matchups.append({"batter":batter["player"],"bowler":bowler["player"],"runs":h["runs"],"balls":h["balls"],"strike_rate":round(h["runs"]*100/h["balls"],1),"dismissals":h["outs"],"matches":h["matches"],"sample":"Cricsheet historical deliveries; small sample"})
+        if not parsed:
+            return {"status":"NO_COVERAGE","note":"এই দুই দলের এই format-এর পূর্ণ ম্যাচ Cricsheet ball-by-ball পাওয়া যায়নি।","source":"Cricsheet"}
+        return {"status":"AVAILABLE","phase":"সম্পূর্ণ ইনিংস (Full match)","format":target_type,"teams":result,"historical_batter_vs_bowler":matchups[:12],"matches_scanned":parsed,"source":"Cricsheet open ball-by-ball data","sample_note":"প্রতি দলের সর্বশেষ ৫টি উপলব্ধ মুখোমুখি ম্যাচের পূর্ণ ইনিংস; নিশ্চিত Playing XI নয়।"}
+    except Exception as e:
+        return {"status":"ERROR","note":"পূর্ণ ম্যাচের খেলোয়াড় পরিসংখ্যান: "+type(e).__name__+": "+str(e),"source":"Cricsheet"}
+
+
 def call_ai(prompt):
     key=os.getenv("GEMINI_API_KEY","").strip()
     if len(key)<10:raise RuntimeError("GEMINI_API_KEY missing or invalid")
@@ -348,6 +465,7 @@ def call_ai(prompt):
 
 def analyse(m):
     pp=powerplay_analysis(m)
+    players=player_performance_analysis(m)
     inf=info(m)
     # Match-info responses often contain venue, teams and score omitted by compact live feeds.
     m=dict(m)
@@ -364,7 +482,7 @@ def analyse(m):
     if not pitch:missing.append("official pitch report")
     if w.get("status")!="AVAILABLE":missing.append("venue weather")
     if od.get("status")!="AVAILABLE":missing.append("bookmaker odds")
-    data={"powerplay_first_six_overs":pp,"match":m.get("name"),"teams":m.get("teams"),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("dateTimeGMT") or m.get("date"),"score":m.get("score"),"toss":toss,"pitch":pitch,"weather":w,"scorecard":sc,"odds":od}
+    data={"powerplay_first_six_overs":pp,"full_match_player_performance":players,"match":m.get("name"),"teams":m.get("teams"),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("dateTimeGMT") or m.get("date"),"score":m.get("score"),"toss":toss,"pitch":pitch,"weather":w,"scorecard":sc,"odds":od}
     prompt=("তুমি সতর্ক ক্রিকেট বিশ্লেষক। শুধু দেওয়া ডেটা ব্যবহার করবে; কোনো player form, injury, pitch, toss, weather, odds বা stat বানাবে না। "
       "Live scorecard leader-কে pre-match prediction বলবে না। Betting advice বা guarantee দেবে না। শুধু JSON দাও: analysis (বাংলা), decision (NO BET অথবা WATCH ONLY), "
       "confidence (0-100 evidence completeness, win probability নয়), data_quality (LOW/MEDIUM/HIGH), missing_data (array), key_factors (array), "
@@ -377,7 +495,7 @@ def analyse(m):
         quality=a.get("data_quality","LOW")
         if quality not in ("LOW","MEDIUM","HIGH"):quality="LOW"
         if sc.get("status") not in ("AVAILABLE","PARTIAL"):decision="NO BET";c=min(c,25);quality="LOW"
-        return {"match":m.get("name"),"teams":m.get("teams",[]),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("dateTimeGMT") or m.get("date"),"score":m.get("score",[]),"toss":toss,"data_source":m.get("_source","CricAPI"),"pitch_report":pitch,"weather":w,"player_markets":sc,"powerplay":pp,"odds":od,"decision":decision,"confidence":c,"confidence_type":"evidence completeness, not win probability","data_quality":quality,"analysis":a.get("analysis","যথেষ্ট তথ্য নেই"),"missing_data":a.get("missing_data",missing),"key_factors":a.get("key_factors",[]),"player_views":{"top_batter":a.get("top_batter_view","তথ্য নেই"),"top_bowler":a.get("top_bowler_view","তথ্য নেই"),"sixes":a.get("sixes_view","তথ্য নেই")},"ai_model":model}
+        return {"match":m.get("name"),"teams":m.get("teams",[]),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("dateTimeGMT") or m.get("date"),"score":m.get("score",[]),"toss":toss,"data_source":m.get("_source","CricAPI"),"pitch_report":pitch,"weather":w,"player_markets":sc,"powerplay":pp,"player_performance":players,"odds":od,"decision":decision,"confidence":c,"confidence_type":"evidence completeness, not win probability","data_quality":quality,"analysis":a.get("analysis","যথেষ্ট তথ্য নেই"),"missing_data":a.get("missing_data",missing),"key_factors":a.get("key_factors",[]),"player_views":{"top_batter":a.get("top_batter_view","তথ্য নেই"),"top_bowler":a.get("top_bowler_view","তথ্য নেই"),"sixes":a.get("sixes_view","তথ্য নেই")},"ai_model":model}
     except Exception as e:
         return {"match":m.get("name"),"teams":m.get("teams",[]),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("date"),"score":m.get("score",[]),"toss":toss,"pitch_report":pitch,"weather":w,"player_markets":sc,"powerplay":pp,"odds":od,"decision":"NO BET","confidence":0,"data_quality":"LOW","analysis":"AI analysis unavailable","reason":str(e)[:400],"missing_data":missing}
 def main():
