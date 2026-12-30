@@ -23,32 +23,21 @@ jobs:
           cat health.json
           node -e "const d=require('./health.json'); if(!d.ok || d.service!=='JOY AI UNIVERSE') process.exit(1)"
 
-      - name: Check Cloud Memory status
+      - name: Check Cloud Memory status without failing when optional D1 is not configured
         run: |
           set -euo pipefail
           curl --fail --silent --show-error \
             "https://joy-ai-agent-builder.muhammadjoy648442.workers.dev/memory/health" \
             -o memory.json
           cat memory.json
-          node -e "const d=require('./memory.json'); if(!d.ok) process.exit(1); console.log('Cloud memory configured:', d.cloud_memory)"
+          node -e "const d=require('./memory.json'); if(!d.ok) process.exit(1); if(!d.cloud_memory) console.log('WARNING: Cloud Memory is not configured yet.'); else console.log('Cloud Memory is active.')"
 
-      - name: Test specialist Agent task endpoint
-        run: |
-          set -euo pipefail
-          CODE=$(curl --silent --show-error -o task.json -w "%{http_code}" \
-            -X POST "https://joy-ai-agent-builder.muhammadjoy648442.workers.dev/task" \
-            -H "Content-Type: application/json" \
-            --data '{"category":"Personal Assistant","task":"একটি ছোট বাংলা শুভেচ্ছা লিখো।"}')
-          cat task.json
-          test "$CODE" = "200" || { echo "::error::Agent task endpoint returned HTTP $CODE"; exit 1; }
-          node -e "const d=require('./task.json'); if(!d.ok || !d.result) process.exit(1)"
-
-      - name: Confirm invalid input is rejected safely
+      - name: Verify Agent task validation without consuming Gemini quota
         run: |
           set -euo pipefail
           CODE=$(curl --silent --show-error -o invalid.json -w "%{http_code}" \
             -X POST "https://joy-ai-agent-builder.muhammadjoy648442.workers.dev/task" \
             -H "Content-Type: application/json" \
-            --data '{"category":"Unknown","task":"test"}')
+            --data '{"category":"Unknown","task":"smoke test"}')
           cat invalid.json
-          test "$CODE" = "400"
+          test "$CODE" = "400" || { echo "::error::Invalid task should return HTTP 400, got $CODE"; exit 1; }
