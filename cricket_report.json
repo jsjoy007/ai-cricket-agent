@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T01:28:13.236954+00:00",
+  "generated_at": "2026-12-30T01:34:34.436064+00:00",
   "api_configured": true,
   "gemini_configured": true,
   "odds_configured": false,
@@ -9,87 +9,18 @@
   "matches_analyzed": 3,
   "reports": [
     {
-      "match": null,
-      "teams": [],
-      "status": "Day 2: Stumps - Boland trail by 253 runs",
-      "venue": null,
-      "date": null,
+      "match": "Auckland vs Canterbury",
+      "teams": [
+        "Auckland",
+        "Canterbury"
+      ],
+      "status": "Match starts at Dec 30, 02:45 GMT",
+      "venue": "",
+      "date": "2026-12-30T02:45:00",
       "score": [],
       "toss": {
-        "winner": "western province",
-        "decision": "bat"
-      },
-      "pitch_report": null,
-      "weather": {
-        "status": "MISSING"
-      },
-      "player_markets": {
-        "status": "DISABLED",
-        "note": "CricAPI Fantasy Scorecard is paid-plan; disabled by default to protect free-plan quota."
-      },
-      "odds": {
-        "status": "NOT_CONNECTED",
-        "events": [],
-        "note": "Optional ODDS_API_KEY not configured"
-      },
-      "decision": "NO BET",
-      "confidence": 0,
-      "data_quality": "LOW",
-      "analysis": "AI analysis unavailable",
-      "reason": "gemini-3.8-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-      "missing_data": [
-        "verified player scorecard/form",
-        "official pitch report",
-        "venue weather",
-        "bookmaker odds"
-      ]
-    },
-    {
-      "match": null,
-      "teams": [],
-      "status": "Day 3: Stumps - Knights lead by 220 runs",
-      "venue": null,
-      "date": null,
-      "score": [],
-      "toss": {
-        "winner": "knights",
-        "decision": "bat"
-      },
-      "pitch_report": null,
-      "weather": {
-        "status": "MISSING"
-      },
-      "player_markets": {
-        "status": "DISABLED",
-        "note": "CricAPI Fantasy Scorecard is paid-plan; disabled by default to protect free-plan quota."
-      },
-      "odds": {
-        "status": "NOT_CONNECTED",
-        "events": [],
-        "note": "Optional ODDS_API_KEY not configured"
-      },
-      "decision": "NO BET",
-      "confidence": 0,
-      "data_quality": "LOW",
-      "analysis": "AI analysis unavailable",
-      "reason": "gemini-3.8-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-      "missing_data": [
-        "verified player scorecard/form",
-        "official pitch report",
-        "venue weather",
-        "bookmaker odds"
-      ]
-    },
-    {
-      "match": null,
-      "teams": [],
-      "status": "Day 3: Stumps - Dolphins lead by 14 runs",
-      "venue": null,
-      "date": "2026-12-27T08:00:00",
-      "score": [],
-      "toss": {
-        "winner": "dolphins",
-        "decision": "bowl"
+        "winner": null,
+        "decision": null
       },
       "data_source": "CricAPI",
       "pitch_report": null,
@@ -106,28 +37,136 @@
         "note": "Optional ODDS_API_KEY not configured"
       },
       "decision": "NO BET",
-      "confidence": 10,
+      "confidence": 5,
       "confidence_type": "evidence completeness, not win probability",
       "data_quality": "LOW",
-      "analysis": "প্রদত্ত তথ্য অত্যন্ত সীমিত। শুধুমাত্র জানা গেছে যে ডলফিন্স টসে জিতে বোলিংয়ের সিদ্ধান্ত নিয়েছিল এবং ৩য় দিনের খেলা শেষে তারা ১৪ রানে এগিয়ে রয়েছে। বিস্তারিত স্কোরকার্ড, প্রতিপক্ষ দল, পিচ, আবহাওয়া এবং অডস সংক্রান্ত কোনো তথ্য নেই। প্রয়োজনীয় প্রমাণের অভাবে কোনো সুনির্দিষ্ট বিশ্লেষণ দেওয়া সম্ভব নয়।",
+      "analysis": "ম্যাচটি এখনও শুরু হয়নি এবং ভেন্যু, পিচ, আবহাওয়া, টস কিংবা প্লেয়ারদের কোনো ডেটা পাওয়া যায়নি। পর্যাপ্ত তথ্যের অভাবে কোনো নির্দিষ্ট বিশ্লেষণ প্রদান করা সম্ভব নয়।",
       "missing_data": [
-        "teams",
         "venue",
         "pitch",
         "weather",
-        "score",
+        "toss",
         "scorecard",
         "odds"
       ],
       "key_factors": [
-        "ডলফিন্স টসে জিতে বোলিং বেছে নিয়েছিল",
-        "৩য় দিনের সমাপ্তিতে ডলফিন্স ১৪ রানে এগিয়ে",
-        "বিস্তারিত স্কোরকার্ড এবং খেলোয়াড়দের তথ্য অনুপস্থিত"
+        "ম্যাচটি প্রি-ম্যাচ পর্যায়ে রয়েছে",
+        "পিচ ও আবহাওয়ার তথ্য অনুপস্থিত",
+        "টসের কোনো আপডেট নেই"
       ],
       "player_views": {
-        "top_batter": "scorecard না থাকায় player view unavailable",
-        "top_bowler": "scorecard না থাকায় player view unavailable",
-        "sixes": "scorecard না থাকায় ছক্কার তথ্য unavailable"
+        "top_batter": "unavailable",
+        "top_bowler": "unavailable",
+        "sixes": "unavailable"
+      },
+      "ai_model": "gemini-3.8-flash"
+    },
+    {
+      "match": "Otago vs Wellington",
+      "teams": [
+        "Otago",
+        "Wellington"
+      ],
+      "status": "Match starts at Dec 30, 03:20 GMT",
+      "venue": "",
+      "date": "2026-12-30T03:20:00",
+      "score": [],
+      "toss": {
+        "winner": null,
+        "decision": null
+      },
+      "data_source": "CricAPI",
+      "pitch_report": null,
+      "weather": {
+        "status": "MISSING"
+      },
+      "player_markets": {
+        "status": "DISABLED",
+        "note": "CricAPI Fantasy Scorecard is paid-plan; disabled by default to protect free-plan quota."
+      },
+      "odds": {
+        "status": "NOT_CONNECTED",
+        "events": [],
+        "note": "Optional ODDS_API_KEY not configured"
+      },
+      "decision": "NO BET",
+      "confidence": 0,
+      "confidence_type": "evidence completeness, not win probability",
+      "data_quality": "LOW",
+      "analysis": "ম্যাচটি এখনো শুরু হয়নি এবং অত্যন্ত সীমিত তথ্য সরবরাহ করা হয়েছে। ভেন্যু, পিচ রিপোর্ট, আবহাওয়া, টস এবং খেলোয়াড়দের স্কোয়াড বা পরিসংখ্যান সংক্রান্ত কোনো ডেটা উপলব্ধ নেই। স্কোরকার্ড ও অডস তথ্য অনুপস্থিত থাকায় কোনো অর্থপূর্ণ বিশ্লেষণ বা পূর্বাভাস প্রদান করা সম্ভব নয়।",
+      "missing_data": [
+        "venue",
+        "pitch",
+        "weather",
+        "toss",
+        "scorecard",
+        "odds",
+        "player_stats"
+      ],
+      "key_factors": [
+        "ম্যাচটি এখনো শুরু হয়নি",
+        "ভেন্যু ও পিচের কোনো তথ্য নেই",
+        "টসের সিদ্ধান্ত অজানা",
+        "খেলোয়াড় ও স্কোরকার্ড ডেটা সম্পূর্ণ অনুপস্থিত"
+      ],
+      "player_views": {
+        "top_batter": "unavailable",
+        "top_bowler": "unavailable",
+        "sixes": "unavailable"
+      },
+      "ai_model": "gemini-3.8-flash"
+    },
+    {
+      "match": "Central Stags vs Northern Districts",
+      "teams": [
+        "Central Stags",
+        "Northern Districts"
+      ],
+      "status": "Match starts at Dec 30, 04:45 GMT",
+      "venue": "",
+      "date": "2026-12-30T04:45:00",
+      "score": [],
+      "toss": {
+        "winner": null,
+        "decision": null
+      },
+      "data_source": "CricAPI",
+      "pitch_report": null,
+      "weather": {
+        "status": "MISSING"
+      },
+      "player_markets": {
+        "status": "DISABLED",
+        "note": "CricAPI Fantasy Scorecard is paid-plan; disabled by default to protect free-plan quota."
+      },
+      "odds": {
+        "status": "NOT_CONNECTED",
+        "events": [],
+        "note": "Optional ODDS_API_KEY not configured"
+      },
+      "decision": "NO BET",
+      "confidence": 0,
+      "confidence_type": "evidence completeness, not win probability",
+      "data_quality": "LOW",
+      "analysis": "ম্যাচটি শুরু হওয়ার পূর্বাবস্থায় রয়েছে এবং প্রয়োজনীয় তথ্যের প্রচণ্ড ঘাটতি রয়েছে। ভেন্যু, টস, পিচ রিপোর্ট, আবহাওয়া, স্কোরকার্ড এবং অডসের কোনো তথ্য উপলব্ধ নেই। পর্যাপ্ত ডেটা না থাকায় কোনো বিশ্লেষণ বা পূর্বাভাস প্রদান করা সম্ভব নয়।",
+      "missing_data": [
+        "venue",
+        "pitch",
+        "toss",
+        "weather",
+        "scorecard",
+        "odds",
+        "playing_xi"
+      ],
+      "key_factors": [
+        "কোনো ভেন্যু বা পিচ কন্ডিশন তথ্য নেই",
+        "টসের ফলাফল এবং দলের একাদশ অজানা",
+        "আবহাওয়ার পূর্বাভাস অনুপস্থিত"
+      ],
+      "player_views": {
+        "top_batter": "Scorecard না থাকায় প্লেয়ার ভিউ পাওয়া সম্ভব নয় (Player view unavailable)।",
+        "top_bowler": "Scorecard না থাকায় প্লেয়ার ভিউ পাওয়া সম্ভব নয় (Player view unavailable)।",
+        "sixes": "উপাত্তের অভাবে ছক্কার পূর্বাভাসের তথ্য পাওয়া সম্ভব নয়।"
       },
       "ai_model": "gemini-3.8-flash"
     }
