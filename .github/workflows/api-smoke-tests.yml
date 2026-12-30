@@ -1,0 +1,54 @@
+name: JOY AI API Smoke Tests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/api-smoke-tests.yml"
+      - "worker/index.js"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Worker health
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error \
+            "https://joy-ai-agent-builder.muhammadjoy648442.workers.dev/health" \
+            -o health.json
+          cat health.json
+          node -e "const d=require('./health.json'); if(!d.ok || d.service!=='JOY AI UNIVERSE') process.exit(1)"
+
+      - name: Check Cloud Memory status
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error \
+            "https://joy-ai-agent-builder.muhammadjoy648442.workers.dev/memory/health" \
+            -o memory.json
+          cat memory.json
+          node -e "const d=require('./memory.json'); if(!d.ok) process.exit(1); console.log('Cloud memory configured:', d.cloud_memory)"
+
+      - name: Test specialist Agent task endpoint
+        run: |
+          set -euo pipefail
+          CODE=$(curl --silent --show-error -o task.json -w "%{http_code}" \
+            -X POST "https://joy-ai-agent-builder.muhammadjoy648442.workers.dev/task" \
+            -H "Content-Type: application/json" \
+            --data '{"category":"Personal Assistant","task":"একটি ছোট বাংলা শুভেচ্ছা লিখো।"}')
+          cat task.json
+          test "$CODE" = "200" || { echo "::error::Agent task endpoint returned HTTP $CODE"; exit 1; }
+          node -e "const d=require('./task.json'); if(!d.ok || !d.result) process.exit(1)"
+
+      - name: Confirm invalid input is rejected safely
+        run: |
+          set -euo pipefail
+          CODE=$(curl --silent --show-error -o invalid.json -w "%{http_code}" \
+            -X POST "https://joy-ai-agent-builder.muhammadjoy648442.workers.dev/task" \
+            -H "Content-Type: application/json" \
+            --data '{"category":"Unknown","task":"test"}')
+          cat invalid.json
+          test "$CODE" = "400"
