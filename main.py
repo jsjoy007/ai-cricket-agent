@@ -367,9 +367,10 @@ def player_performance_analysis(match):
                             br=int(runs.get("batter",0) or 0);total=int(runs.get("total",0) or 0)
                             wide=int(extras.get("wides",0) or 0);noball=int(extras.get("noballs",0) or 0)
                             legal=1 if wide==0 and noball==0 else 0
+                            batter_ball=1 if wide==0 else 0
                             conceded=total-int(extras.get("byes",0) or 0)-int(extras.get("legbyes",0) or 0)-int(extras.get("penalty",0) or 0)
                             bs=per_team[batting_key].setdefault(batter,{"runs":0,"balls":0,"fours":0,"sixes":0,"outs":0})
-                            bs["runs"]+=br;bs["balls"]+=legal;bs["fours"]+=int(br==4);bs["sixes"]+=int(br==6)
+                            bs["runs"]+=br;bs["balls"]+=batter_ball;bs["fours"]+=int(br==4);bs["sixes"]+=int(br==6)
                             ws=per_team[bowling_key].setdefault("::BOWL::"+bowler,{"runs":0,"balls":0,"wickets":0})
                             ws["runs"]+=conceded;ws["balls"]+=legal
                             pair=pairs.setdefault((batter,bowler),{"runs":0,"balls":0,"outs":0})
