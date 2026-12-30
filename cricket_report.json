@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-30T02:38:46.534948+00:00",
+  "generated_at": "2026-12-30T02:44:52.804336+00:00",
   "api_configured": true,
   "gemini_configured": true,
   "odds_configured": false,
   "fantasy_scorecard_enabled": false,
-  "matches_found": 19,
+  "matches_found": 18,
   "matches_selected": 3,
   "matches_analyzed": 3,
   "reports": [
