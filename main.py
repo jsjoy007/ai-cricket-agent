@@ -167,7 +167,7 @@ def call_ai(prompt):
     key=os.getenv("GEMINI_API_KEY","").strip()
     if len(key)<10:raise RuntimeError("GEMINI_API_KEY missing or invalid")
     # Standard GenerateContent API is the stable API-key route for this workflow.
-    models=["gemini-3.5-flash-lite",MODEL]
+    models=[MODEL]
     last="Gemini unavailable"
     for model in dict.fromkeys(models):
         for attempt in range(2):
