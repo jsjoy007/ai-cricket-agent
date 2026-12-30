@@ -46,7 +46,7 @@ export default {
         if (!query) return json({ error: "গবেষণার বিষয় লিখুন।" }, 400, headers);
         if (!env.TAVILY_API_KEY) return json({ error: "TAVILY_API_KEY এখনো Worker-এ সেট করা হয়নি।" }, 503, headers);
         const result = await runAutonomousResearch(env, query);
-        return json({ ok: true, mode: "autonomous_research", query, model: "gemini-3.8-flash", search_provider: "Tavily", ...result }, 200, headers);
+        return json({ ok: true, mode: "autonomous_research", query, model: "gemini-3.5-flash-lite (fallback: gemini-3.8-flash)", search_provider: "Tavily", ...result }, 200, headers);
       }
 
       if (path === "/generate") {
@@ -66,7 +66,7 @@ export default {
           "Agent name: " + name, "Category: " + category, "Mission: " + mission
         ].join("\n\n");
         const result = await askGemini(env.GEMINI_API_KEY, prompt);
-        return json({ ok: true, model: "gemini-3.8-flash", result }, 200, headers);
+        return json({ ok: true, model: "gemini-3.5-flash-lite (fallback: gemini-3.8-flash)", result }, 200, headers);
       }
 
       const query = String(body.query || "").trim().slice(0, 700);
@@ -190,7 +190,7 @@ export default {
       return json({
         ok: true,
         query,
-        model: "gemini-3.8-flash",
+        model: "gemini-3.5-flash-lite (fallback: gemini-3.8-flash)",
         search_provider: "Tavily",
         source_count: sources.length,
         page_extraction: {
@@ -317,24 +317,48 @@ async function runAutonomousResearch(env, query) {
 }
 
 async function askGemini(apiKey, prompt) {
-  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-    body: JSON.stringify({
-      model: "gemini-3.8-flash",
-      input: prompt,
-      store: false,
-      generation_config: { thinking_level: "medium", max_output_tokens: 4500 }
-    })
-  });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error?.message || "Gemini request failed.");
-  const result = (data.steps || [])
-    .filter(step => step.type === "model_output")
-    .flatMap(step => step.content || [])
-    .filter(item => item.type === "text")
-    .map(item => item.text || "")
-    .join("\n").trim();
-  if (!result) throw new Error("Gemini returned no usable text.");
-  return result;
+  // Use the high-throughput Flash-Lite model first; fall back if it is overloaded.
+  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  let lastError = null;
+  for (const model of models) {
+    try {
+      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          model,
+          input: prompt,
+          store: false,
+          generation_config: { thinking_level: "low", max_output_tokens: 4500 }
+        }),
+        signal: AbortSignal.timeout(55000)
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        const message = data.error?.message || "Gemini request failed.";
+        lastError = new Error(message);
+        // Retry on a second model only for temporary capacity/rate/server errors.
+        if (![408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
+        continue;
+      }
+      const result = (data.steps || [])
+        .filter(step => step.type === "model_output")
+        .flatMap(step => step.content || [])
+        .filter(item => item.type === "text")
+        .map(item => item.text || "")
+        .join("\n").trim();
+      if (!result) {
+        lastError = new Error("Gemini returned no usable text from " + model);
+        continue;
+      }
+      return result;
+    } catch (error) {
+      lastError = error;
+      if (error?.name !== "TimeoutError" && error?.name !== "AbortError" &&
+          !/temporar|overload|high demand|rate|capacity|503|429/i.test(String(error?.message || ""))) {
+        throw error;
+      }
+    }
+  }
+  throw new Error("Gemini-এর দুই মডেলেই সাময়িক চাপ বা সীমা পাওয়া গেছে। কিছুক্ষণ পর আবার চেষ্টা করুন। শেষ ত্রুটি: " + String(lastError?.message || "unknown").slice(0, 220));
 }
