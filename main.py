@@ -224,7 +224,26 @@ def analyse(m):
         return {"match":m.get("name"),"teams":m.get("teams",[]),"status":m.get("status"),"venue":m.get("venue"),"date":m.get("date"),"score":m.get("score",[]),"toss":toss,"pitch_report":pitch,"weather":w,"player_markets":sc,"odds":od,"decision":"NO BET","confidence":0,"data_quality":"LOW","analysis":"AI analysis unavailable","reason":str(e)[:400],"missing_data":missing}
 def main():
     print("AI CRICKET AGENT STARTED")
-    allm,error=matches();selected=choose(allm);reports=[analyse(m) for m in selected]
+    allm,error=matches();selected=choose(allm)
+    # currentMatches can contain only active/recent records. If none are upcoming/live,
+    # use CricAPI's official +/-7 day score feed as a low-cost fixture fallback.
+    if not selected:
+        try:
+            feed=cric("cricScore")
+            extra=feed.get("data") or [] if feed.get("status")=="success" else []
+            if isinstance(extra,dict):extra=extra.get("matches") or extra.get("data") or []
+            if isinstance(extra,list):
+                known={str(x.get("id") or (x.get("name"),x.get("dateTimeGMT") or x.get("date"))) for x in allm if isinstance(x,dict)}
+                for item in extra:
+                    if not isinstance(item,dict):continue
+                    key=str(item.get("id") or (item.get("name"),item.get("dateTimeGMT") or item.get("date")))
+                    if key not in known:
+                        allm.append(item);known.add(key)
+            selected=choose(allm)
+            if not selected and not error:error="CricAPI currentMatches/cricScore returned no upcoming or live fixtures."
+        except Exception as e:
+            if not error:error="CricAPI fixture fallback: "+type(e).__name__+": "+str(e)
+    reports=[analyse(m) for m in selected]
     report={"generated_at":datetime.now(timezone.utc).isoformat(),"api_configured":len(os.getenv("CRICKET_API_KEY","").strip())>10,"gemini_configured":len(os.getenv("GEMINI_API_KEY","").strip())>10,"odds_configured":len(os.getenv("ODDS_API_KEY","").strip())>10,"fantasy_scorecard_enabled":os.getenv("CRICKET_ENABLE_FANTASY_API","false").lower()=="true","matches_found":len(allm),"matches_selected":len(selected),"matches_analyzed":len(reports),"reports":reports,"sources":["CricAPI (primary)","SportScore (free fallback)","Google Gemini GenerateContent API","Open-Meteo"],"match_source":(reports[0].get("_source") if reports else ("SportScore" if allm and allm[0].get("_source") else "CricAPI")) ,"limitations":["Fantasy scorecard is paid-plan and disabled by default","Player historical form and player props need suitable feed","Odds need optional ODDS_API_KEY and provider coverage","Official pitch report is not connected","Weather is venue-area forecast, not stadium sensor"],"error":error,"warning":"Evidence score is not win probability. No betting advice or guaranteed result. Missing evidence means NO BET."}
     with open("cricket_report.json","w",encoding="utf-8") as f:json.dump(report,f,indent=2,ensure_ascii=False)
     print(json.dumps(report,indent=2,ensure_ascii=False))
