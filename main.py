@@ -278,7 +278,12 @@ def powerplay_analysis(match):
                             pair=pair_stats.setdefault((batter,bowler),{"runs":0,"balls":0,"outs":0})
                             pair["runs"]+=br;pair["balls"]+=legal
                             if any(w.get("player_out")==batter for w in delivery.get("wickets") or []):pair["outs"]+=1
-                    per_team[batting_key]=stats
+                    bowling_key=next((x for x in nt if x!=batting_key and x in target),None)
+                for player,stat in stats.items():
+                    if player.startswith("::BOWL::"):
+                        if bowling_key:per_team.setdefault(bowling_key,{})[player]=stat
+                    else:
+                        per_team.setdefault(batting_key,{})[player]=stat
                 for t in target:
                     if t in nt:
                         team_matches[t].append({"date":md,"teams":mteams,"stats":per_team.get(t,{}),"pairs":pair_stats,"match_type":mtype})
@@ -295,22 +300,24 @@ def powerplay_analysis(match):
             for game in hist:
                 for player,s in game["stats"].items():
                     if player.startswith("::BOWL::"):
-                        name=player[8:];a=bowler_tot.setdefault(name,{"runs":0,"balls":0,"wickets":0,"matches":0})
+                        name=player[8:];a=bowler_tot.setdefault(name,{"runs":0,"balls":0,"wickets":0,"matches":0,"last5_match_records":[]})
                         a["runs"]+=s["runs"];a["balls"]+=s["balls"];a["wickets"]+=s["wickets"];a["matches"]+=1
+                        a["last5_match_records"].append({"date":game["date"],"runs_conceded":s["runs"],"balls":s["balls"],"overs":round(s["balls"]/6,1),"wickets":s["wickets"]})
                     else:
-                        a=batter_tot.setdefault(player,{"runs":0,"balls":0,"fours":0,"sixes":0,"outs":0,"matches":0})
+                        a=batter_tot.setdefault(player,{"runs":0,"balls":0,"fours":0,"sixes":0,"outs":0,"matches":0,"last5_match_records":[]})
                         a["runs"]+=s["runs"];a["balls"]+=s["balls"];a["fours"]+=s["fours"];a["sixes"]+=s["sixes"];a["outs"]+=s["outs"];a["matches"]+=1
+                        a["last5_match_records"].append({"date":game["date"],"runs":s["runs"],"balls":s["balls"],"strike_rate":round(s["runs"]*100/s["balls"],1) if s["balls"] else None,"fours":s["fours"],"sixes":s["sixes"],"dismissals":s["outs"]})
                 for pair,s in game["pairs"].items():
                     all_pairs.setdefault(pair,{"runs":0,"balls":0,"outs":0,"matches":0})
                     a=all_pairs[pair];a["runs"]+=s["runs"];a["balls"]+=s["balls"];a["outs"]+=s["outs"];a["matches"]+=1
             batters=[]
             for p,s in batter_tot.items():
                 if s["balls"]<3:continue
-                batters.append({"player":p,"matches":s["matches"],"runs":s["runs"],"balls":s["balls"],"strike_rate":round(s["runs"]*100/s["balls"],1),"fours":s["fours"],"sixes":s["sixes"],"dismissals":s["outs"],"average":round(s["runs"]/s["outs"],1) if s["outs"] else None})
+                batters.append({"player":p,"matches":s["matches"],"runs":s["runs"],"balls":s["balls"],"strike_rate":round(s["runs"]*100/s["balls"],1),"fours":s["fours"],"sixes":s["sixes"],"dismissals":s["outs"],"average":round(s["runs"]/s["outs"],1) if s["outs"] else None,"last5_match_records":s["last5_match_records"]})
             bowlers=[]
             for p,s in bowler_tot.items():
                 if s["balls"]<3:continue
-                bowlers.append({"player":p,"matches":s["matches"],"runs_conceded":s["runs"],"balls":s["balls"],"overs":round(s["balls"]/6,1),"wickets":s["wickets"],"economy":round(s["runs"]*6/s["balls"],2)})
+                bowlers.append({"player":p,"matches":s["matches"],"runs_conceded":s["runs"],"balls":s["balls"],"overs":round(s["balls"]/6,1),"wickets":s["wickets"],"economy":round(s["runs"]*6/s["balls"],2),"last5_match_records":s["last5_match_records"]})
             batters.sort(key=lambda x:(x["strike_rate"],x["runs"]),reverse=True)
             bowlers.sort(key=lambda x:(x["wickets"],-x["economy"]),reverse=True)
             result[t]={"team":next((x for x in teams if norm(x)==t),t),"sample_matches":len(hist),"sample_match_dates":[x["date"] for x in hist],"top_powerplay_batters":batters[:3],"top_powerplay_bowlers":bowlers[:3]}
