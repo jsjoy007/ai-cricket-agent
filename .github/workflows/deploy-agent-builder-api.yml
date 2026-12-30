@@ -23,6 +23,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Validate Worker JavaScript syntax
+        run: node --check worker/index.js
+
       - name: Install Wrangler
         run: npm install --global wrangler@4
 
