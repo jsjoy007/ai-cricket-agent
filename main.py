@@ -110,15 +110,42 @@ def info(m):
     except Exception:return {}
 def weather(m):
     venue=str(m.get("venue") or "")
-    if not venue:return {"status":"MISSING"}
+    if not venue:return {"status":"MISSING","note":"Venue is not supplied by the match feed."}
     try:
         def geo(name):
-            q=urllib.parse.urlencode({"name":name,"count":1,"language":"en","format":"json"})
+            q=urllib.parse.urlencode({"name":name,"count":5,"language":"en","format":"json"})
             return get("https://geocoding-api.open-meteo.com/v1/search?"+q,15,1).get("results") or []
-        places=geo(venue)
-        if not places:places=geo(venue.split(",")[-1].strip())
-        if not places:return {"status":"NOT_FOUND"}
-        p=places[0]
+        teams=" ".join(str(x).lower() for x in (m.get("teams") or []))
+        series=str(m.get("series") or "").lower()
+        country_hints=[
+          (("auckland","canterbury","otago","wellington","central stags","northern districts","new zealand"),"New Zealand"),
+          (("brisbane","queensland","victoria","nsw","new south wales","tasmania","western australia","south australia","sydney sixers","melbourne stars"),"Australia"),
+          (("bangladesh","dhaka","chattogram","rangpur","khulna","sylhet","barishal","rajshahi"),"Bangladesh"),
+          (("india","mumbai","chennai","delhi","kolkata","punjab kings","rajasthan","gujarat titans","royal challengers"),"India"),
+          (("england","surrey","somerset","yorkshire","lancashire","essex","kent","middlesex","hampshire","nottinghamshire","warwickshire"),"United Kingdom"),
+          (("south africa","cape town","durban","johannesburg","pretoria","titans","dolphins","warriors","lions"),"South Africa"),
+          (("pakistan","lahore","karachi","multan","peshawar","quetta","islamabad"),"Pakistan"),
+          (("sri lanka","colombo","kandy","galle","jaffna"),"Sri Lanka"),
+          (("west indies","barbados","jamaica","trinidad","guyana","antigua"),"West Indies")
+        ]
+        hint=next((country for keys,country in country_hints if any(k in teams or k in series for k in keys)),None)
+        queries=[venue+", "+hint] if hint else [venue]
+        places=[]
+        for query in queries:
+            places=geo(query)
+            if places:break
+        if not places and hint:
+            places=geo(venue.split(",")[-1].strip()+", "+hint)
+        if not places:return {"status":"NOT_FOUND","note":"Venue could not be reliably geocoded."}
+        if hint:
+            matched=[p for p in places if hint.lower() in str(p.get("country","")).lower()]
+            if not matched:return {"status":"AMBIGUOUS","note":"Geocoding result did not match the match's likely country; weather withheld."}
+            p=matched[0]
+        else:
+            # Never guess a city-only result when the feed gives no country context.
+            p=places[0]
+            if len(venue.split())<=2 and not any(x in venue.lower() for x in ("stadium","oval","ground","park")):
+                return {"status":"AMBIGUOUS","note":"Short venue name has multiple possible locations; weather withheld."}
         q=urllib.parse.urlencode({"latitude":p["latitude"],"longitude":p["longitude"],"current":"temperature_2m,precipitation,wind_speed_10m,relative_humidity_2m","hourly":"precipitation_probability","forecast_days":2,"timezone":"auto"})
         w=get("https://api.open-meteo.com/v1/forecast?"+q,20,1)
         return {"status":"AVAILABLE","place":p.get("name"),"country":p.get("country"),"current":w.get("current"),"hourly":w.get("hourly"),"timezone":w.get("timezone"),"source":"Open-Meteo","note":"Venue-area forecast, not pitch data."}
