@@ -197,10 +197,8 @@ def odds(m):
         return {"status":"AVAILABLE" if out else "NO_MATCHING_ODDS","events":out[:3],"note":"Provider-supported match winner odds only; not all bookmakers/player props."}
     except Exception as e:return {"status":"ERROR","events":[],"note":type(e).__name__}
 def powerplay_analysis(match):
-    """First-six-over analysis from Cricsheet open ball-by-ball archives.
-    Candidate players are historical team performers, NOT confirmed playing XI.
-    """
-    import zipfile, tempfile, pathlib, statistics
+    """First-six-over statistics from Cricsheet. Historical candidates only, not confirmed XI."""
+    import zipfile
     teams=match.get("teams") or []
     if len(teams)<2:
         return {"status":"UNAVAILABLE","note":"দুই দলের নাম নেই; Powerplay তুলনা করা যায়নি।","source":"Cricsheet"}
@@ -220,96 +218,75 @@ def powerplay_analysis(match):
     def norm(s):
         return re.sub(r"[^a-z0-9]","",str(s).lower())
     target=[norm(x) for x in teams]
+    target_date=str(match.get("dateTimeGMT") or match.get("date") or "")[:10]
+    target_type=str(match.get("matchType") or match.get("format") or "t20").lower()
+    def fmt_ok(t):
+        if "t20" in target_type:return t in ("t20","it20")
+        if "odi" in target_type or "one day" in target_type:return t in ("odi","odm")
+        return False
+    team_matches={t:[] for t in target}
+    parsed=0
     try:
-        target_date=str(match.get("dateTimeGMT") or match.get("date") or "")[:10]
-        target_type=str(match.get("matchType") or "t20").lower()
-        def fmt_ok(t):
-            if "t20" in target_type:return t in ("t20","it20")
-            if "odi" in target_type or "one day" in target_type:return t in ("odi","odm")
-            return False
-        team_matches={t:[] for t in target}
-        baselines={"runs":0,"legal":0,"wickets":0,"innings":0}
-        parsed=0
         for name in archive.namelist():
             if not name.endswith(".json") or name.startswith("__"):continue
             try:
-                obj=json.loads(archive.read(name))
-                meta=obj.get("info") or {}
+                obj=json.loads(archive.read(name));meta=obj.get("info") or {}
                 mtype=str(meta.get("match_type") or "").lower()
                 if not fmt_ok(mtype):continue
-                mteams=meta.get("teams") or []
-                nt=[norm(x) for x in mteams]
-                if not any(x in nt for x in target):continue
-                dates=meta.get("dates") or []
-                md=str(dates[0]) if dates else ""
-                innings_data=obj.get("innings") or []
-                per_team={}
-                pair_stats={}
-                for inn in innings_data:
-                    batting=inn.get("team","")
-                    if norm(batting) not in target:continue
-                    batting_key=norm(batting)
-                    stats={}
+                mteams=meta.get("teams") or [];nt=[norm(x) for x in mteams]
+                if not all(t in nt for t in target):continue
+                dates=meta.get("dates") or [];md=str(dates[0]) if dates else ""
+                if target_date and md and md>target_date:continue
+                per_team={t:{} for t in target};pairs={}
+                for inn in obj.get("innings") or []:
+                    batting_name=inn.get("team","");batting_key=norm(batting_name)
+                    if batting_key not in target:continue
+                    bowling_key=next((x for x in nt if x!=batting_key and x in target),None)
+                    if not bowling_key:continue
                     for over in inn.get("overs") or []:
-                        ov=int(over.get("over",99))
-                        if ov>=6:continue
+                        if int(over.get("over",99))>=6:continue
                         for delivery in over.get("deliveries") or []:
                             batter=delivery.get("batter","");bowler=delivery.get("bowler","")
                             runs=delivery.get("runs") or {};extras=delivery.get("extras") or {}
                             br=int(runs.get("batter",0) or 0);total=int(runs.get("total",0) or 0)
-                            wide=int(extras.get("wides",0) or 0)
-                            noball=int(extras.get("noballs",0) or 0)
-                            bye=int(extras.get("byes",0) or 0);legbye=int(extras.get("legbyes",0) or 0)
+                            wide=int(extras.get("wides",0) or 0);noball=int(extras.get("noballs",0) or 0)
                             legal=1 if wide==0 and noball==0 else 0
-                            conceded=total-bye-legbye-int(extras.get("penalty",0) or 0)
-                            b=stats.setdefault(batter,{"runs":0,"balls":0,"fours":0,"sixes":0,"outs":0,"dismissals":[]})
-                            b["runs"]+=br;b["balls"]+=legal;b["fours"]+=1 if br==4 else 0;b["sixes"]+=1 if br==6 else 0
-                            bw=stats.setdefault("::BOWL::"+bowler,{"runs":0,"balls":0,"wickets":0})
-                            bw["runs"]+=conceded;bw["balls"]+=legal
-                            if legal:baselines["legal"]+=1
-                            baselines["runs"]+=total
-                            for wicket in delivery.get("wickets") or []:
-                                kind=str(wicket.get("kind","")).lower()
-                                player_out=wicket.get("player_out")
-                                if kind not in ("run out","retired hurt","obstructing the field","retired out","hit the ball twice"):
-                                    bw["wickets"]+=1
-                                if player_out in stats and not str(player_out).startswith("::BOWL::"):
-                                    stats[player_out]["outs"]+=1
-                            pair=pair_stats.setdefault((batter,bowler),{"runs":0,"balls":0,"outs":0})
+                            conceded=total-int(extras.get("byes",0) or 0)-int(extras.get("legbyes",0) or 0)-int(extras.get("penalty",0) or 0)
+                            bs=per_team[batting_key].setdefault(batter,{"runs":0,"balls":0,"fours":0,"sixes":0,"outs":0})
+                            bs["runs"]+=br;bs["balls"]+=legal;bs["fours"]+=int(br==4);bs["sixes"]+=int(br==6)
+                            ws=per_team[bowling_key].setdefault("::BOWL::"+bowler,{"runs":0,"balls":0,"wickets":0})
+                            ws["runs"]+=conceded;ws["balls"]+=legal
+                            pair=pairs.setdefault((batter,bowler),{"runs":0,"balls":0,"outs":0})
                             pair["runs"]+=br;pair["balls"]+=legal
-                            if any(w.get("player_out")==batter for w in delivery.get("wickets") or []):pair["outs"]+=1
-                    bowling_key=next((x for x in nt if x!=batting_key and x in target),None)
-                for player,stat in stats.items():
-                    if player.startswith("::BOWL::"):
-                        if bowling_key:per_team.setdefault(bowling_key,{})[player]=stat
-                    else:
-                        per_team.setdefault(batting_key,{})[player]=stat
+                            for wicket in delivery.get("wickets") or []:
+                                kind=str(wicket.get("kind","")).lower();out_name=wicket.get("player_out")
+                                if kind not in ("run out","retired hurt","obstructing the field","retired out","hit the ball twice"):
+                                    ws["wickets"]+=1
+                                if out_name==batter:
+                                    bs["outs"]+=1
+                                    if kind not in ("run out","retired hurt","obstructing the field","retired out","hit the ball twice"):pair["outs"]+=1
                 for t in target:
-                    if t in nt:
-                        team_matches[t].append({"date":md,"teams":mteams,"stats":per_team.get(t,{}),"pairs":pair_stats,"match_type":mtype})
+                    team_matches[t].append({"date":md,"teams":mteams,"stats":per_team[t],"pairs":pairs})
                 parsed+=1
             except Exception:
                 continue
-        def date_key(x):return x.get("date") or ""
-        result={}
-        all_pairs={}
+        result={};all_pairs={}
         for t in target:
-            hist=[x for x in team_matches[t] if not target_date or not x["date"] or x["date"]<=target_date]
-            hist.sort(key=date_key,reverse=True);hist=hist[:5]
+            hist=sorted(team_matches[t],key=lambda x:x.get("date") or "",reverse=True)[:5]
             batter_tot={};bowler_tot={}
             for game in hist:
                 for player,s in game["stats"].items():
                     if player.startswith("::BOWL::"):
                         name=player[8:];a=bowler_tot.setdefault(name,{"runs":0,"balls":0,"wickets":0,"matches":0,"last5_match_records":[]})
                         a["runs"]+=s["runs"];a["balls"]+=s["balls"];a["wickets"]+=s["wickets"];a["matches"]+=1
-                        a["last5_match_records"].append({"date":game["date"],"runs_conceded":s["runs"],"balls":s["balls"],"overs":round(s["balls"]/6,1),"wickets":s["wickets"]})
+                        a["last5_match_records"].append({"date":game["date"],"runs_conceded":s["runs"],"balls":s["balls"],"overs":round(s["balls"]/6,1),"wickets":s["wickets"],"economy":round(s["runs"]*6/s["balls"],2) if s["balls"] else None})
                     else:
                         a=batter_tot.setdefault(player,{"runs":0,"balls":0,"fours":0,"sixes":0,"outs":0,"matches":0,"last5_match_records":[]})
                         a["runs"]+=s["runs"];a["balls"]+=s["balls"];a["fours"]+=s["fours"];a["sixes"]+=s["sixes"];a["outs"]+=s["outs"];a["matches"]+=1
                         a["last5_match_records"].append({"date":game["date"],"runs":s["runs"],"balls":s["balls"],"strike_rate":round(s["runs"]*100/s["balls"],1) if s["balls"] else None,"fours":s["fours"],"sixes":s["sixes"],"dismissals":s["outs"]})
                 for pair,s in game["pairs"].items():
-                    all_pairs.setdefault(pair,{"runs":0,"balls":0,"outs":0,"matches":0})
-                    a=all_pairs[pair];a["runs"]+=s["runs"];a["balls"]+=s["balls"];a["outs"]+=s["outs"];a["matches"]+=1
+                    a=all_pairs.setdefault(pair,{"runs":0,"balls":0,"outs":0,"matches":0})
+                    a["runs"]+=s["runs"];a["balls"]+=s["balls"];a["outs"]+=s["outs"];a["matches"]+=1
             batters=[]
             for p,s in batter_tot.items():
                 if s["balls"]<3:continue
@@ -321,19 +298,17 @@ def powerplay_analysis(match):
             batters.sort(key=lambda x:(x["strike_rate"],x["runs"]),reverse=True)
             bowlers.sort(key=lambda x:(x["wickets"],-x["economy"]),reverse=True)
             result[t]={"team":next((x for x in teams if norm(x)==t),t),"sample_matches":len(hist),"sample_match_dates":[x["date"] for x in hist],"top_powerplay_batters":batters[:3],"top_powerplay_bowlers":bowlers[:3]}
-        # Compare the strongest historical opening batters and PP bowlers across both teams.
-        matchup=[]
+        matchups=[]
         for t in target:
-            for batter in result[t]["top_powerplay_batters"][:2]:
+            for batter in result[t]["top_powerplay_batters"][:3]:
                 for other in target:
-                    for bowler in result[other]["top_powerplay_bowlers"][:2]:
+                    for bowler in result[other]["top_powerplay_bowlers"][:3]:
                         h=all_pairs.get((batter["player"],bowler["player"]))
                         if h and h["balls"]>=3:
-                            matchup.append({"batter":batter["player"],"bowler":bowler["player"],"runs":h["runs"],"balls":h["balls"],"strike_rate":round(h["runs"]*100/h["balls"],1),"dismissals":h["outs"],"matches":h["matches"],"sample":"Cricsheet historical deliveries; limited sample may mislead"})
-        pp_run_rate=round(baselines["runs"]*6/baselines["legal"],2) if baselines["legal"] else None
+                            matchups.append({"batter":batter["player"],"bowler":bowler["player"],"runs":h["runs"],"balls":h["balls"],"strike_rate":round(h["runs"]*100/h["balls"],1),"dismissals":h["outs"],"matches":h["matches"],"sample":"Cricsheet historical deliveries; small sample"})
         if not parsed:
-            return {"status":"NO_COVERAGE","note":"এই format/দলগুলোর Cricsheet historical ball-by-ball পাওয়া যায়নি।","source":"Cricsheet"}
-        return {"status":"AVAILABLE","phase":"প্রথম ৬ ওভার (Powerplay)","format":target_type,"teams":result,"historical_batter_vs_bowler":matchup[:8],"reference_powerplay_run_rate":pp_run_rate,"matches_scanned":parsed,"source":"Cricsheet open ball-by-ball data","sample_note":"প্রতি দলের সর্বশেষ ৫টি উপলব্ধ Cricsheet ম্যাচ; এটি নিশ্চিত Playing XI নয়।"}
+            return {"status":"NO_COVERAGE","note":"এই দুই দলের এই format-এর Cricsheet historical ball-by-ball পাওয়া যায়নি।","source":"Cricsheet"}
+        return {"status":"AVAILABLE","phase":"প্রথম ৬ ওভার (Powerplay)","format":target_type,"teams":result,"historical_batter_vs_bowler":matchups[:12],"matches_scanned":parsed,"source":"Cricsheet open ball-by-ball data","sample_note":"প্রতি দলের সর্বশেষ ৫টি উপলব্ধ মুখোমুখি ম্যাচ; নিশ্চিত Playing XI নয়।"}
     except Exception as e:
         return {"status":"ERROR","note":"Powerplay হিসাব: "+type(e).__name__+": "+str(e),"source":"Cricsheet"}
 
