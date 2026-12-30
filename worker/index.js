@@ -1,7 +1,7 @@
 // JOY AI UNIVERSE Research API
 const corsHeaders = (origin) => ({
   "Access-Control-Allow-Origin": origin,
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
   "Vary": "Origin"
 });
@@ -37,6 +37,25 @@ export default {
     const path = new URL(request.url).pathname;
     if (path === "/health" && request.method === "GET") {
       return json({ ok: true, service: "JOY AI UNIVERSE", routes: ["/generate", "/research", "/agent", "/task"], checked_at: new Date().toISOString() }, 200, headers);
+    }
+    if (path === "/memory/health" && request.method === "GET") {
+      return json({ ok: true, cloud_memory: Boolean(env.MEMORY_DB), provider: env.MEMORY_DB ? "Cloudflare D1" : "not_configured" }, 200, headers);
+    }
+    if (path === "/memory/list" && request.method === "GET") {
+      if (!env.MEMORY_DB) return json({ error: "Cloudflare D1 binding MEMORY_DB is not configured." }, 503, headers);
+      const rows = await env.MEMORY_DB.prepare("SELECT id, kind, title, content, created_at FROM memories ORDER BY created_at DESC LIMIT 100").all();
+      return json({ ok: true, memories: rows.results || [] }, 200, headers);
+    }
+    if (path === "/memory/save" && request.method === "POST") {
+      if (!env.MEMORY_DB) return json({ error: "Cloudflare D1 binding MEMORY_DB is not configured." }, 503, headers);
+      const body = await request.json();
+      const id = String(body.id || "").slice(0, 100);
+      const kind = String(body.kind || "note").slice(0, 80);
+      const title = String(body.title || "").trim().slice(0, 200);
+      const content = String(body.content || "").slice(0, 12000);
+      if (!id || !title || !content) return json({ error: "id, title and content are required." }, 400, headers);
+      await env.MEMORY_DB.prepare("INSERT INTO memories (id, kind, title, content, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET kind=excluded.kind, title=excluded.title, content=excluded.content").bind(id, kind, title, content, new Date().toISOString()).run();
+      return json({ ok: true, saved: true, id }, 200, headers);
     }
     if (request.method !== "POST") return json({ error: "Use POST; GET is available only for /health." }, 405, headers);
     if (!["/generate", "/research", "/agent", "/task"].includes(path)) return json({ error: "Not found" }, 404, headers);
