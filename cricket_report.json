@@ -1,13 +1,536 @@
 {
-  "generated_at": "2026-12-30T02:53:51.891958+00:00",
+  "generated_at": "2026-12-30T03:26:38.834419+00:00",
   "api_configured": true,
   "gemini_configured": true,
   "odds_configured": false,
   "fantasy_scorecard_enabled": false,
-  "matches_found": 18,
+  "matches_found": 19,
   "matches_selected": 3,
   "matches_analyzed": 3,
   "reports": [
+    {
+      "match": "Australia vs New Zealand",
+      "teams": [
+        "Australia",
+        "New Zealand"
+      ],
+      "status": "live",
+      "venue": "",
+      "date": null,
+      "score": [
+        {
+          "inning": "Home",
+          "r": 228,
+          "w": 10,
+          "o": "75.4"
+        },
+        {
+          "inning": "Home",
+          "r": 335,
+          "w": 8,
+          "o": "114.1"
+        },
+        {
+          "inning": "Away",
+          "r": 374,
+          "w": 10,
+          "o": "145.2"
+        }
+      ],
+      "toss": {
+        "winner": null,
+        "decision": null
+      },
+      "pitch_report": null,
+      "weather": {
+        "status": "MISSING",
+        "note": "Venue is not supplied by the match feed."
+      },
+      "player_markets": {
+        "status": "NOT_AVAILABLE",
+        "note": "No provider match ID; scorecard lookup skipped."
+      },
+      "powerplay": {
+        "status": "AVAILABLE",
+        "phase": "প্রথম ৬ ওভার (Powerplay)",
+        "format": "t20",
+        "teams": {
+          "australia": {
+            "team": "Australia",
+            "sample_matches": 5,
+            "sample_match_dates": [
+              "2026-10-22",
+              "2026-10-20",
+              "2026-10-18",
+              "2025-10-04",
+              "2025-10-03"
+            ],
+            "top_powerplay_batters": [
+              {
+                "player": "MR Marsh",
+                "matches": 2,
+                "runs": 50,
+                "balls": 24,
+                "strike_rate": 208.3,
+                "fours": 4,
+                "sixes": 4,
+                "dismissals": 0,
+                "average": null,
+                "last5_match_records": [
+                  {
+                    "date": "2025-10-04",
+                    "runs": 41,
+                    "balls": 16,
+                    "strike_rate": 256.2,
+                    "fours": 4,
+                    "sixes": 3,
+                    "dismissals": 0
+                  },
+                  {
+                    "date": "2025-10-03",
+                    "runs": 9,
+                    "balls": 8,
+                    "strike_rate": 112.5,
+                    "fours": 0,
+                    "sixes": 1,
+                    "dismissals": 0
+                  }
+                ]
+              },
+              {
+                "player": "BL Mooney",
+                "matches": 2,
+                "runs": 47,
+                "balls": 32,
+                "strike_rate": 146.9,
+                "fours": 7,
+                "sixes": 0,
+                "dismissals": 0,
+                "average": null,
+                "last5_match_records": [
+                  {
+                    "date": "2026-10-20",
+                    "runs": 20,
+                    "balls": 14,
+                    "strike_rate": 142.9,
+                    "fours": 3,
+                    "sixes": 0,
+                    "dismissals": 0
+                  },
+                  {
+                    "date": "2026-10-18",
+                    "runs": 27,
+                    "balls": 18,
+                    "strike_rate": 150.0,
+                    "fours": 4,
+                    "sixes": 0,
+                    "dismissals": 0
+                  }
+                ]
+              },
+              {
+                "player": "EA Perry",
+                "matches": 2,
+                "runs": 38,
+                "balls": 26,
+                "strike_rate": 146.2,
+                "fours": 7,
+                "sixes": 0,
+                "dismissals": 0,
+                "average": null,
+                "last5_match_records": [
+                  {
+                    "date": "2026-10-20",
+                    "runs": 10,
+                    "balls": 10,
+                    "strike_rate": 100.0,
+                    "fours": 2,
+                    "sixes": 0,
+                    "dismissals": 0
+                  },
+                  {
+                    "date": "2026-10-18",
+                    "runs": 28,
+                    "balls": 16,
+                    "strike_rate": 175.0,
+                    "fours": 5,
+                    "sixes": 0,
+                    "dismissals": 0
+                  }
+                ]
+              }
+            ],
+            "top_powerplay_bowlers": [
+              {
+                "player": "KJ Garth",
+                "matches": 3,
+                "runs_conceded": 22,
+                "balls": 40,
+                "overs": 6.7,
+                "wickets": 3,
+                "economy": 3.3,
+                "last5_match_records": [
+                  {
+                    "date": "2026-10-22",
+                    "runs_conceded": 1,
+                    "balls": 10,
+                    "overs": 1.7,
+                    "wickets": 1,
+                    "economy": 0.6
+                  },
+                  {
+                    "date": "2026-10-20",
+                    "runs_conceded": 14,
+                    "balls": 18,
+                    "overs": 3.0,
+                    "wickets": 1,
+                    "economy": 4.67
+                  },
+                  {
+                    "date": "2026-10-18",
+                    "runs_conceded": 7,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 1,
+                    "economy": 3.5
+                  }
+                ]
+              },
+              {
+                "player": "JR Hazlewood",
+                "matches": 1,
+                "runs_conceded": 17,
+                "balls": 18,
+                "overs": 3.0,
+                "wickets": 2,
+                "economy": 5.67,
+                "last5_match_records": [
+                  {
+                    "date": "2025-10-04",
+                    "runs_conceded": 17,
+                    "balls": 18,
+                    "overs": 3.0,
+                    "wickets": 2,
+                    "economy": 5.67
+                  }
+                ]
+              },
+              {
+                "player": "SA Abbott",
+                "matches": 1,
+                "runs_conceded": 5,
+                "balls": 6,
+                "overs": 1.0,
+                "wickets": 1,
+                "economy": 5.0,
+                "last5_match_records": [
+                  {
+                    "date": "2025-10-04",
+                    "runs_conceded": 5,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 1,
+                    "economy": 5.0
+                  }
+                ]
+              }
+            ]
+          },
+          "newzealand": {
+            "team": "New Zealand",
+            "sample_matches": 5,
+            "sample_match_dates": [
+              "2026-10-22",
+              "2026-10-20",
+              "2026-10-18",
+              "2025-10-04",
+              "2025-10-03"
+            ],
+            "top_powerplay_batters": [
+              {
+                "player": "TL Seifert",
+                "matches": 1,
+                "runs": 23,
+                "balls": 17,
+                "strike_rate": 135.3,
+                "fours": 2,
+                "sixes": 2,
+                "dismissals": 0,
+                "average": null,
+                "last5_match_records": [
+                  {
+                    "date": "2025-10-04",
+                    "runs": 23,
+                    "balls": 17,
+                    "strike_rate": 135.3,
+                    "fours": 2,
+                    "sixes": 2,
+                    "dismissals": 0
+                  }
+                ]
+              },
+              {
+                "player": "TB Robinson",
+                "matches": 1,
+                "runs": 13,
+                "balls": 10,
+                "strike_rate": 130.0,
+                "fours": 1,
+                "sixes": 1,
+                "dismissals": 1,
+                "average": 13.0,
+                "last5_match_records": [
+                  {
+                    "date": "2025-10-04",
+                    "runs": 13,
+                    "balls": 10,
+                    "strike_rate": 130.0,
+                    "fours": 1,
+                    "sixes": 1,
+                    "dismissals": 1
+                  }
+                ]
+              },
+              {
+                "player": "AC Kerr",
+                "matches": 3,
+                "runs": 23,
+                "balls": 23,
+                "strike_rate": 100.0,
+                "fours": 3,
+                "sixes": 0,
+                "dismissals": 1,
+                "average": 23.0,
+                "last5_match_records": [
+                  {
+                    "date": "2026-10-22",
+                    "runs": 4,
+                    "balls": 2,
+                    "strike_rate": 200.0,
+                    "fours": 1,
+                    "sixes": 0,
+                    "dismissals": 1
+                  },
+                  {
+                    "date": "2026-10-20",
+                    "runs": 14,
+                    "balls": 13,
+                    "strike_rate": 107.7,
+                    "fours": 2,
+                    "sixes": 0,
+                    "dismissals": 0
+                  },
+                  {
+                    "date": "2026-10-18",
+                    "runs": 5,
+                    "balls": 8,
+                    "strike_rate": 62.5,
+                    "fours": 0,
+                    "sixes": 0,
+                    "dismissals": 0
+                  }
+                ]
+              }
+            ],
+            "top_powerplay_bowlers": [
+              {
+                "player": "BG Illing",
+                "matches": 2,
+                "runs_conceded": 33,
+                "balls": 30,
+                "overs": 5.0,
+                "wickets": 2,
+                "economy": 6.6,
+                "last5_match_records": [
+                  {
+                    "date": "2026-10-20",
+                    "runs_conceded": 18,
+                    "balls": 18,
+                    "overs": 3.0,
+                    "wickets": 1,
+                    "economy": 6.0
+                  },
+                  {
+                    "date": "2026-10-18",
+                    "runs_conceded": 15,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 1,
+                    "economy": 7.5
+                  }
+                ]
+              },
+              {
+                "player": "JA Duffy",
+                "matches": 2,
+                "runs_conceded": 30,
+                "balls": 18,
+                "overs": 3.0,
+                "wickets": 2,
+                "economy": 10.0,
+                "last5_match_records": [
+                  {
+                    "date": "2025-10-04",
+                    "runs_conceded": 17,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 1,
+                    "economy": 8.5
+                  },
+                  {
+                    "date": "2025-10-03",
+                    "runs_conceded": 13,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 1,
+                    "economy": 13.0
+                  }
+                ]
+              },
+              {
+                "player": "JM Kerr",
+                "matches": 2,
+                "runs_conceded": 27,
+                "balls": 24,
+                "overs": 4.0,
+                "wickets": 1,
+                "economy": 6.75,
+                "last5_match_records": [
+                  {
+                    "date": "2026-10-20",
+                    "runs_conceded": 8,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 1,
+                    "economy": 4.0
+                  },
+                  {
+                    "date": "2026-10-18",
+                    "runs_conceded": 19,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 0,
+                    "economy": 9.5
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "historical_batter_vs_bowler": [
+          {
+            "batter": "MR Marsh",
+            "bowler": "JA Duffy",
+            "runs": 20,
+            "balls": 12,
+            "strike_rate": 166.7,
+            "dismissals": 0,
+            "matches": 4,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "BL Mooney",
+            "bowler": "BG Illing",
+            "runs": 32,
+            "balls": 22,
+            "strike_rate": 145.5,
+            "dismissals": 0,
+            "matches": 4,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "BL Mooney",
+            "bowler": "JM Kerr",
+            "runs": 26,
+            "balls": 24,
+            "strike_rate": 108.3,
+            "dismissals": 0,
+            "matches": 4,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "EA Perry",
+            "bowler": "BG Illing",
+            "runs": 26,
+            "balls": 20,
+            "strike_rate": 130.0,
+            "dismissals": 0,
+            "matches": 4,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "EA Perry",
+            "bowler": "JM Kerr",
+            "runs": 18,
+            "balls": 14,
+            "strike_rate": 128.6,
+            "dismissals": 0,
+            "matches": 4,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "TL Seifert",
+            "bowler": "JR Hazlewood",
+            "runs": 14,
+            "balls": 12,
+            "strike_rate": 116.7,
+            "dismissals": 0,
+            "matches": 2,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "TL Seifert",
+            "bowler": "SA Abbott",
+            "runs": 2,
+            "balls": 4,
+            "strike_rate": 50.0,
+            "dismissals": 0,
+            "matches": 2,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "TB Robinson",
+            "bowler": "JR Hazlewood",
+            "runs": 20,
+            "balls": 14,
+            "strike_rate": 142.9,
+            "dismissals": 2,
+            "matches": 2,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "AC Kerr",
+            "bowler": "KJ Garth",
+            "runs": 10,
+            "balls": 18,
+            "strike_rate": 55.6,
+            "dismissals": 0,
+            "matches": 4,
+            "sample": "Cricsheet historical deliveries; small sample"
+          }
+        ],
+        "matches_scanned": 52,
+        "source": "Cricsheet open ball-by-ball data",
+        "sample_note": "প্রতি দলের সর্বশেষ ৫টি উপলব্ধ মুখোমুখি ম্যাচ; নিশ্চিত Playing XI নয়।"
+      },
+      "odds": {
+        "status": "NOT_CONNECTED",
+        "events": [],
+        "note": "Optional ODDS_API_KEY not configured"
+      },
+      "decision": "NO BET",
+      "confidence": 0,
+      "data_quality": "LOW",
+      "analysis": "AI analysis unavailable",
+      "reason": "gemini-3.8-flash HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.goog",
+      "missing_data": [
+        "verified player scorecard/form",
+        "confirmed toss",
+        "official pitch report",
+        "venue weather",
+        "bookmaker odds"
+      ]
+    },
     {
       "match": "Rocks vs Western Province",
       "teams": [
@@ -566,470 +1089,6 @@
           }
         ],
         "matches_scanned": 18,
-        "source": "Cricsheet open ball-by-ball data",
-        "sample_note": "প্রতি দলের সর্বশেষ ৫টি উপলব্ধ মুখোমুখি ম্যাচ; নিশ্চিত Playing XI নয়।"
-      },
-      "odds": {
-        "status": "NOT_CONNECTED",
-        "events": [],
-        "note": "Optional ODDS_API_KEY not configured"
-      },
-      "decision": "NO BET",
-      "confidence": 0,
-      "data_quality": "LOW",
-      "analysis": "AI analysis unavailable",
-      "reason": "gemini-3.8-flash HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.goog",
-      "missing_data": [
-        "verified player scorecard/form",
-        "confirmed toss",
-        "official pitch report",
-        "venue weather",
-        "bookmaker odds"
-      ]
-    },
-    {
-      "match": "North West vs Dolphins",
-      "teams": [
-        "North West",
-        "Dolphins"
-      ],
-      "status": "live",
-      "venue": "",
-      "date": null,
-      "score": [
-        {
-          "inning": "Home",
-          "r": 442,
-          "w": 10,
-          "o": "118.5"
-        },
-        {
-          "inning": "Away",
-          "r": 206,
-          "w": 10,
-          "o": "53.3"
-        },
-        {
-          "inning": "Away",
-          "r": 250,
-          "w": 6,
-          "o": "73"
-        }
-      ],
-      "toss": {
-        "winner": null,
-        "decision": null
-      },
-      "pitch_report": null,
-      "weather": {
-        "status": "MISSING",
-        "note": "Venue is not supplied by the match feed."
-      },
-      "player_markets": {
-        "status": "NOT_AVAILABLE",
-        "note": "No provider match ID; scorecard lookup skipped."
-      },
-      "powerplay": {
-        "status": "AVAILABLE",
-        "phase": "প্রথম ৬ ওভার (Powerplay)",
-        "format": "t20",
-        "teams": {
-          "northwest": {
-            "team": "North West",
-            "sample_matches": 3,
-            "sample_match_dates": [
-              "2024-10-09",
-              "2022-10-19",
-              "2022-02-18"
-            ],
-            "top_powerplay_batters": [
-              {
-                "player": "L Senokwane",
-                "matches": 1,
-                "runs": 9,
-                "balls": 7,
-                "strike_rate": 128.6,
-                "fours": 2,
-                "sixes": 0,
-                "dismissals": 1,
-                "average": 9.0,
-                "last5_match_records": [
-                  {
-                    "date": "2022-10-19",
-                    "runs": 9,
-                    "balls": 7,
-                    "strike_rate": 128.6,
-                    "fours": 2,
-                    "sixes": 0,
-                    "dismissals": 1
-                  }
-                ]
-              },
-              {
-                "player": "WB Marshall",
-                "matches": 2,
-                "runs": 32,
-                "balls": 27,
-                "strike_rate": 118.5,
-                "fours": 2,
-                "sixes": 2,
-                "dismissals": 1,
-                "average": 32.0,
-                "last5_match_records": [
-                  {
-                    "date": "2022-10-19",
-                    "runs": 18,
-                    "balls": 13,
-                    "strike_rate": 138.5,
-                    "fours": 0,
-                    "sixes": 2,
-                    "dismissals": 0
-                  },
-                  {
-                    "date": "2022-02-18",
-                    "runs": 14,
-                    "balls": 14,
-                    "strike_rate": 100.0,
-                    "fours": 2,
-                    "sixes": 0,
-                    "dismissals": 1
-                  }
-                ]
-              },
-              {
-                "player": "JN Malan",
-                "matches": 1,
-                "runs": 21,
-                "balls": 18,
-                "strike_rate": 116.7,
-                "fours": 4,
-                "sixes": 0,
-                "dismissals": 1,
-                "average": 21.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs": 21,
-                    "balls": 18,
-                    "strike_rate": 116.7,
-                    "fours": 4,
-                    "sixes": 0,
-                    "dismissals": 1
-                  }
-                ]
-              }
-            ],
-            "top_powerplay_bowlers": [
-              {
-                "player": "K Mungroo",
-                "matches": 2,
-                "runs_conceded": 25,
-                "balls": 30,
-                "overs": 5.0,
-                "wickets": 4,
-                "economy": 5.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs_conceded": 17,
-                    "balls": 18,
-                    "overs": 3.0,
-                    "wickets": 3,
-                    "economy": 5.67
-                  },
-                  {
-                    "date": "2022-10-19",
-                    "runs_conceded": 8,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 1,
-                    "economy": 4.0
-                  }
-                ]
-              },
-              {
-                "player": "M Pretorius",
-                "matches": 1,
-                "runs_conceded": 6,
-                "balls": 18,
-                "overs": 3.0,
-                "wickets": 1,
-                "economy": 2.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs_conceded": 6,
-                    "balls": 18,
-                    "overs": 3.0,
-                    "wickets": 1,
-                    "economy": 2.0
-                  }
-                ]
-              },
-              {
-                "player": "EL Hawken",
-                "matches": 2,
-                "runs_conceded": 19,
-                "balls": 18,
-                "overs": 3.0,
-                "wickets": 0,
-                "economy": 6.33,
-                "last5_match_records": [
-                  {
-                    "date": "2022-10-19",
-                    "runs_conceded": 13,
-                    "balls": 6,
-                    "overs": 1.0,
-                    "wickets": 0,
-                    "economy": 13.0
-                  },
-                  {
-                    "date": "2022-02-18",
-                    "runs_conceded": 6,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 0,
-                    "economy": 3.0
-                  }
-                ]
-              }
-            ]
-          },
-          "dolphins": {
-            "team": "Dolphins",
-            "sample_matches": 3,
-            "sample_match_dates": [
-              "2024-10-09",
-              "2022-10-19",
-              "2022-02-18"
-            ],
-            "top_powerplay_batters": [
-              {
-                "player": "TA Dithole",
-                "matches": 1,
-                "runs": 8,
-                "balls": 5,
-                "strike_rate": 160.0,
-                "fours": 2,
-                "sixes": 0,
-                "dismissals": 1,
-                "average": 8.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs": 8,
-                    "balls": 5,
-                    "strike_rate": 160.0,
-                    "fours": 2,
-                    "sixes": 0,
-                    "dismissals": 1
-                  }
-                ]
-              },
-              {
-                "player": "JT Smuts",
-                "matches": 2,
-                "runs": 21,
-                "balls": 15,
-                "strike_rate": 140.0,
-                "fours": 4,
-                "sixes": 0,
-                "dismissals": 1,
-                "average": 21.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs": 0,
-                    "balls": 1,
-                    "strike_rate": 0.0,
-                    "fours": 0,
-                    "sixes": 0,
-                    "dismissals": 1
-                  },
-                  {
-                    "date": "2022-10-19",
-                    "runs": 21,
-                    "balls": 14,
-                    "strike_rate": 150.0,
-                    "fours": 4,
-                    "sixes": 0,
-                    "dismissals": 0
-                  }
-                ]
-              },
-              {
-                "player": "KD Petersen",
-                "matches": 1,
-                "runs": 21,
-                "balls": 21,
-                "strike_rate": 100.0,
-                "fours": 2,
-                "sixes": 0,
-                "dismissals": 0,
-                "average": null,
-                "last5_match_records": [
-                  {
-                    "date": "2022-02-18",
-                    "runs": 21,
-                    "balls": 21,
-                    "strike_rate": 100.0,
-                    "fours": 2,
-                    "sixes": 0,
-                    "dismissals": 0
-                  }
-                ]
-              }
-            ],
-            "top_powerplay_bowlers": [
-              {
-                "player": "OEG Baartman",
-                "matches": 2,
-                "runs_conceded": 13,
-                "balls": 24,
-                "overs": 4.0,
-                "wickets": 2,
-                "economy": 3.25,
-                "last5_match_records": [
-                  {
-                    "date": "2022-10-19",
-                    "runs_conceded": 11,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 1,
-                    "economy": 5.5
-                  },
-                  {
-                    "date": "2022-02-18",
-                    "runs_conceded": 2,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 1,
-                    "economy": 1.0
-                  }
-                ]
-              },
-              {
-                "player": "AL Phehlukwayo",
-                "matches": 1,
-                "runs_conceded": 4,
-                "balls": 6,
-                "overs": 1.0,
-                "wickets": 1,
-                "economy": 4.0,
-                "last5_match_records": [
-                  {
-                    "date": "2022-02-18",
-                    "runs_conceded": 4,
-                    "balls": 6,
-                    "overs": 1.0,
-                    "wickets": 1,
-                    "economy": 4.0
-                  }
-                ]
-              },
-              {
-                "player": "JT Smuts",
-                "matches": 2,
-                "runs_conceded": 17,
-                "balls": 18,
-                "overs": 3.0,
-                "wickets": 1,
-                "economy": 5.67,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs_conceded": 9,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 1,
-                    "economy": 4.5
-                  },
-                  {
-                    "date": "2022-10-19",
-                    "runs_conceded": 8,
-                    "balls": 6,
-                    "overs": 1.0,
-                    "wickets": 0,
-                    "economy": 8.0
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        "historical_batter_vs_bowler": [
-          {
-            "batter": "L Senokwane",
-            "bowler": "OEG Baartman",
-            "runs": 2,
-            "balls": 4,
-            "strike_rate": 50.0,
-            "dismissals": 2,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "WB Marshall",
-            "bowler": "OEG Baartman",
-            "runs": 18,
-            "balls": 20,
-            "strike_rate": 90.0,
-            "dismissals": 2,
-            "matches": 4,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "JN Malan",
-            "bowler": "JT Smuts",
-            "runs": 4,
-            "balls": 8,
-            "strike_rate": 50.0,
-            "dismissals": 2,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "TA Dithole",
-            "bowler": "K Mungroo",
-            "runs": 16,
-            "balls": 10,
-            "strike_rate": 160.0,
-            "dismissals": 2,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "JT Smuts",
-            "bowler": "K Mungroo",
-            "runs": 0,
-            "balls": 4,
-            "strike_rate": 0.0,
-            "dismissals": 2,
-            "matches": 4,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "JT Smuts",
-            "bowler": "EL Hawken",
-            "runs": 18,
-            "balls": 8,
-            "strike_rate": 225.0,
-            "dismissals": 0,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "KD Petersen",
-            "bowler": "EL Hawken",
-            "runs": 4,
-            "balls": 10,
-            "strike_rate": 40.0,
-            "dismissals": 0,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          }
-        ],
-        "matches_scanned": 3,
         "source": "Cricsheet open ball-by-ball data",
         "sample_note": "প্রতি দলের সর্বশেষ ৫টি উপলব্ধ মুখোমুখি ম্যাচ; নিশ্চিত Playing XI নয়।"
       },
