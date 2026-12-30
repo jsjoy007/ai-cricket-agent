@@ -263,7 +263,21 @@ async function runAutonomousResearch(env, query) {
     });
   }
   candidates.sort((a,b) => Number(b.preferred_domain)-Number(a.preferred_domain) || (b.score ?? 0)-(a.score ?? 0));
-  const selected = candidates.filter(x => x.content).slice(0, 8);
+  // Prefer independent domains so one website cannot dominate the evidence set.
+  const eligible = candidates.filter(x => x.content);
+  const selected = [];
+  const usedDomains = new Set();
+  for (const item of eligible) {
+    if (selected.length >= 8) break;
+    if (usedDomains.has(item.domain)) continue;
+    selected.push(item);
+    usedDomains.add(item.domain);
+  }
+  // If fewer than eight independent domains exist, fill remaining slots by relevance.
+  for (const item of eligible) {
+    if (selected.length >= 8) break;
+    if (!selected.includes(item)) selected.push(item);
+  }
   if (!selected.length) throw new Error("প্রাসঙ্গিক উৎস পাওয়া যায়নি; প্রশ্নটি আরও নির্দিষ্ট করুন।");
   let extracted = new Map();
   let extractError = null;
@@ -305,7 +319,15 @@ async function runAutonomousResearch(env, query) {
     report: reviewed, plan: { goal: String(plan.goal || query), search_queries: queries },
     source_count: sources.length,
     page_extraction: { extracted_pages: sources.filter(s=>s.content_type==="extracted_page_content").length, search_fallback_pages: sources.filter(s=>s.content_type==="search_result_fallback").length, error: extractError },
-    source_quality: { unique_domains: [...new Set(sources.map(s=>s.domain))].length, preferred_domain_count: sources.filter(s=>s.preferred_domain).length, dated_sources: sources.filter(s=>s.published_date).length },
+    source_quality: {
+      unique_domains: [...new Set(sources.map(s=>s.domain))].length,
+      preferred_domain_count: sources.filter(s=>s.preferred_domain).length,
+      dated_sources: sources.filter(s=>s.published_date).length,
+      undated_sources: sources.filter(s=>!s.published_date).length,
+      extracted_pages: sources.filter(s=>s.content_type==="extracted_page_content").length,
+      search_fallback_pages: sources.filter(s=>s.content_type==="search_result_fallback").length,
+      note: "Domain diversity and page extraction improve evidence coverage but do not prove factual accuracy."
+    },
     sources
   };
 }
