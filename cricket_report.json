@@ -1,20 +1,144 @@
 {
-  "generated_at": "2026-12-30T01:10:32.374243+00:00",
+  "generated_at": "2026-12-30T01:28:13.236954+00:00",
   "api_configured": true,
   "gemini_configured": true,
   "odds_configured": false,
   "fantasy_scorecard_enabled": false,
-  "matches_found": 25,
-  "matches_selected": 0,
-  "matches_analyzed": 0,
-  "reports": [],
+  "matches_found": 120,
+  "matches_selected": 3,
+  "matches_analyzed": 3,
+  "reports": [
+    {
+      "match": null,
+      "teams": [],
+      "status": "Day 2: Stumps - Boland trail by 253 runs",
+      "venue": null,
+      "date": null,
+      "score": [],
+      "toss": {
+        "winner": "western province",
+        "decision": "bat"
+      },
+      "pitch_report": null,
+      "weather": {
+        "status": "MISSING"
+      },
+      "player_markets": {
+        "status": "DISABLED",
+        "note": "CricAPI Fantasy Scorecard is paid-plan; disabled by default to protect free-plan quota."
+      },
+      "odds": {
+        "status": "NOT_CONNECTED",
+        "events": [],
+        "note": "Optional ODDS_API_KEY not configured"
+      },
+      "decision": "NO BET",
+      "confidence": 0,
+      "data_quality": "LOW",
+      "analysis": "AI analysis unavailable",
+      "reason": "gemini-3.8-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "missing_data": [
+        "verified player scorecard/form",
+        "official pitch report",
+        "venue weather",
+        "bookmaker odds"
+      ]
+    },
+    {
+      "match": null,
+      "teams": [],
+      "status": "Day 3: Stumps - Knights lead by 220 runs",
+      "venue": null,
+      "date": null,
+      "score": [],
+      "toss": {
+        "winner": "knights",
+        "decision": "bat"
+      },
+      "pitch_report": null,
+      "weather": {
+        "status": "MISSING"
+      },
+      "player_markets": {
+        "status": "DISABLED",
+        "note": "CricAPI Fantasy Scorecard is paid-plan; disabled by default to protect free-plan quota."
+      },
+      "odds": {
+        "status": "NOT_CONNECTED",
+        "events": [],
+        "note": "Optional ODDS_API_KEY not configured"
+      },
+      "decision": "NO BET",
+      "confidence": 0,
+      "data_quality": "LOW",
+      "analysis": "AI analysis unavailable",
+      "reason": "gemini-3.8-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "missing_data": [
+        "verified player scorecard/form",
+        "official pitch report",
+        "venue weather",
+        "bookmaker odds"
+      ]
+    },
+    {
+      "match": null,
+      "teams": [],
+      "status": "Day 3: Stumps - Dolphins lead by 14 runs",
+      "venue": null,
+      "date": "2026-12-27T08:00:00",
+      "score": [],
+      "toss": {
+        "winner": "dolphins",
+        "decision": "bowl"
+      },
+      "data_source": "CricAPI",
+      "pitch_report": null,
+      "weather": {
+        "status": "MISSING"
+      },
+      "player_markets": {
+        "status": "DISABLED",
+        "note": "CricAPI Fantasy Scorecard is paid-plan; disabled by default to protect free-plan quota."
+      },
+      "odds": {
+        "status": "NOT_CONNECTED",
+        "events": [],
+        "note": "Optional ODDS_API_KEY not configured"
+      },
+      "decision": "NO BET",
+      "confidence": 10,
+      "confidence_type": "evidence completeness, not win probability",
+      "data_quality": "LOW",
+      "analysis": "প্রদত্ত তথ্য অত্যন্ত সীমিত। শুধুমাত্র জানা গেছে যে ডলফিন্স টসে জিতে বোলিংয়ের সিদ্ধান্ত নিয়েছিল এবং ৩য় দিনের খেলা শেষে তারা ১৪ রানে এগিয়ে রয়েছে। বিস্তারিত স্কোরকার্ড, প্রতিপক্ষ দল, পিচ, আবহাওয়া এবং অডস সংক্রান্ত কোনো তথ্য নেই। প্রয়োজনীয় প্রমাণের অভাবে কোনো সুনির্দিষ্ট বিশ্লেষণ দেওয়া সম্ভব নয়।",
+      "missing_data": [
+        "teams",
+        "venue",
+        "pitch",
+        "weather",
+        "score",
+        "scorecard",
+        "odds"
+      ],
+      "key_factors": [
+        "ডলফিন্স টসে জিতে বোলিং বেছে নিয়েছিল",
+        "৩য় দিনের সমাপ্তিতে ডলফিন্স ১৪ রানে এগিয়ে",
+        "বিস্তারিত স্কোরকার্ড এবং খেলোয়াড়দের তথ্য অনুপস্থিত"
+      ],
+      "player_views": {
+        "top_batter": "scorecard না থাকায় player view unavailable",
+        "top_bowler": "scorecard না থাকায় player view unavailable",
+        "sixes": "scorecard না থাকায় ছক্কার তথ্য unavailable"
+      },
+      "ai_model": "gemini-3.8-flash"
+    }
+  ],
   "sources": [
     "CricAPI (primary)",
     "SportScore (free fallback)",
     "Google Gemini GenerateContent API",
     "Open-Meteo"
   ],
-  "match_source": "CricAPI",
+  "match_source": null,
   "limitations": [
     "Fantasy scorecard is paid-plan and disabled by default",
     "Player historical form and player props need suitable feed",
