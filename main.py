@@ -88,9 +88,11 @@ def matches():
     return [],cric_error+"; SportScore fallback: "+str(feed_error or "no matches returned")
 def live(m):
     s=str(m.get("status","")).lower()
-    return any(x in s for x in ("live","innings","stumps","break","trail","need ","require "))
+    if any(x in s for x in ("stumps","result","won by","lost by","completed","abandoned","no result","cancelled","match tied")):return False
+    return any(x in s for x in ("live","innings break","in progress","need ","require ","trail by","lead by")) and "day " not in s
 def finished(m):
-    return bool(re.search(r"\b(won by|lost by|drawn|abandoned|no result|match tied|cancelled|completed)\b",str(m.get("status","")).lower()))
+    s=str(m.get("status","")).lower()
+    return bool(re.search(r"\b(won by|lost by|drawn|abandoned|no result|match tied|cancelled|completed|stumps)\b",s))
 def choose(items):
     now=datetime.now(timezone.utc);out=[]
     for m in items:
@@ -170,7 +172,7 @@ def call_ai(prompt):
     models=[MODEL]
     last="Gemini unavailable"
     for model in dict.fromkeys(models):
-        for attempt in range(2):
+        for attempt in range(4):
             try:
                 url="https://generativelanguage.googleapis.com/v1beta/models/"+urllib.parse.quote(model,safe="")+":generateContent"
                 body=json.dumps({
@@ -194,7 +196,7 @@ def call_ai(prompt):
                 last=model+" HTTP "+str(e.code)+": "+detail
                 if e.code not in (408,425,429,500,502,503,504):break
             except Exception as e:last=model+" "+type(e).__name__+": "+str(e)
-            if attempt==0:time.sleep(2)
+            if attempt<3:time.sleep(min(2**(attempt+1),12))
     raise RuntimeError(last)
 
 def analyse(m):
@@ -238,6 +240,18 @@ def main():
                     if not isinstance(item,dict):continue
                     key=str(item.get("id") or (item.get("name"),item.get("dateTimeGMT") or item.get("date")))
                     if key not in known:
+                        # Normalize CricAPI cricScore's compact live-feed fields.
+                        if item.get("t1") or item.get("t2"):
+                            item=dict(item)
+                            team1=str(item.get("t1") or "").split(" [")[0].strip()
+                            team2=str(item.get("t2") or "").split(" [")[0].strip()
+                            item["teams"]=[x for x in (team1,team2) if x]
+                            item["name"]=str(item.get("name") or (team1+" vs "+team2)).strip()
+                            item["venue"]=item.get("venue") or item.get("ground") or ""
+                            item["score"]=[{"inning":team1,"score_text":item.get("t1s")} for _ in [0] if item.get("t1s")]
+                            if item.get("t2s"):item["score"].append({"inning":team2,"score_text":item.get("t2s")})
+                            item["dateTimeGMT"]=item.get("dateTimeGMT") or item.get("date")
+                            item["status"]=item.get("status") or "scheduled"
                         allm.append(item);known.add(key)
             selected=choose(allm)
             if not selected and not error:error="CricAPI currentMatches/cricScore returned no upcoming or live fixtures."
