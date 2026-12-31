@@ -1,805 +1,228 @@
 {
-  "generated_at": "2026-12-30T09:15:28.557053+00:00",
+  "generated_at": "2026-12-31T02:41:15.317296+00:00",
   "api_configured": true,
   "gemini_configured": true,
   "odds_configured": false,
   "fantasy_scorecard_enabled": false,
-  "matches_found": 17,
+  "matches_found": 120,
   "matches_selected": 3,
   "matches_analyzed": 3,
   "reports": [
     {
-      "match": "Rocks vs Western Province",
+      "match": "Indonesia Women vs Philippines Women",
       "teams": [
-        "Rocks",
-        "Western Province"
+        "Indonesia Women",
+        "Philippines Women"
       ],
-      "status": "live",
-      "venue": "",
-      "date": "2026-12-27T08:00:00+00:00",
-      "score": [
-        {
-          "inning": "Home",
-          "r": 173,
-          "w": 8,
-          "o": "57"
-        },
-        {
-          "inning": "Away",
-          "r": 426,
-          "w": 10,
-          "o": "131.2"
-        }
-      ],
+      "status": "Match starts at Dec 31, 01:30 GMT",
+      "venue": "Udayana Cricket Ground, Bali",
+      "date": "2026-12-31",
+      "score": [],
       "toss": {
         "winner": null,
         "decision": null
       },
-      "data_source": "SportScore",
       "pitch_report": null,
       "weather": {
-        "status": "MISSING",
-        "note": "Venue is not supplied by the match feed."
+        "status": "NOT_FOUND",
+        "note": "Venue could not be reliably geocoded."
       },
       "player_markets": {
-        "status": "NOT_AVAILABLE",
-        "note": "No provider match ID; scorecard lookup skipped."
+        "status": "UNAVAILABLE",
+        "note": "ERR: Scorecard 3422b63c-c85f-4a73-81c3-b387940fbd29 not found"
       },
       "powerplay": {
         "status": "NO_COVERAGE",
         "note": "এই দুই দলের এই format-এর Cricsheet historical ball-by-ball পাওয়া যায়নি।",
         "source": "Cricsheet"
       },
-      "player_performance": {
-        "status": "NO_COVERAGE",
-        "note": "এই দুই দলের এই format-এর পূর্ণ ম্যাচ Cricsheet ball-by-ball পাওয়া যায়নি।",
-        "source": "Cricsheet"
-      },
       "odds": {
         "status": "NOT_CONNECTED",
         "events": [],
         "note": "Optional ODDS_API_KEY not configured"
       },
       "decision": "NO BET",
-      "confidence": 15,
-      "confidence_type": "evidence completeness, not win probability",
+      "confidence": 0,
       "data_quality": "LOW",
-      "analysis": "ম্যাচটি বর্তমানে লাইভ রয়েছে। প্রাপ্ত সীমিত স্কোর অনুযায়ী অ্যাওয়ে দল প্রথম ইনিংসে ১৩১.২ ওভারে ৪২৬ রানে অলআউট হয়েছে এবং হোম দল ৫৭ ওভারে ১৭৩ রানে ৮ উইকেট হারিয়েছে। তবে ভেন্যু, আবহাওয়া, টস, পিচ রিপোর্ট এবং বিস্তারিত প্লেয়ার স্কোরকার্ডের মতো গুরুত্বপূর্ণ তথ্য সম্পূর্ণ অনুপস্থিত। এছাড়া কোনো ঐতিহাসিক বল-বাই-বল ডেটা নেই। পর্যাপ্ত প্রমাণের অভাবে কোনো নির্দিষ্ট বিশ্লেষণ বা পূর্বাভাস দেওয়া সম্ভব নয়।",
+      "analysis": "AI analysis unavailable",
+      "reason": "gemini-3.8-flash TimeoutError: The read operation timed out",
       "missing_data": [
-        "ভেন্যু সংক্রান্ত তথ্য",
-        "পিচ রিপোর্ট",
-        "টসের ফলাফল ও সিদ্ধান্ত",
-        "আবহাওয়ার পরিস্থিতি",
-        "বিস্তারিত স্কোরকার্ড ও খেলোয়াড়দের পারফরম্যান্স",
-        "ঐতিহাসিক বল-বাই-বল ডেটা",
-        "বেটিং অডস"
-      ],
-      "key_factors": [
-        "অ্যাওয়ে দল ৪২৬ রান সংগ্রহ করেছে (১৩১.২ ওভার)",
-        "হোম দল ১৭৩ রানে ৮ উইকেট হারিয়েছে (৫৭ ওভার)",
-        "গুরুত্বপূর্ণ ম্যাচ ডেটা ও স্কোরকার্ড অনুপস্থিত"
-      ],
-      "player_views": {
-        "top_batter": "স্কোরকার্ড না থাকায় ব্যাটার সংক্রান্ত তথ্য পাওয়া যায়নি।",
-        "top_bowler": "স্কোরকার্ড না থাকায় বোলার সংক্রান্ত তথ্য পাওয়া যায়নি।",
-        "sixes": "ছক্কার কোনো পরিসংখ্যান বা বল-বাই-বল ডেটা সরবরাহ করা হয়নি।"
-      },
-      "ai_model": "gemini-3.8-flash"
+        "verified player scorecard/form",
+        "confirmed toss",
+        "official pitch report",
+        "venue weather",
+        "bookmaker odds"
+      ]
     },
     {
-      "match": "Knights vs Titans",
+      "match": "Adelaide Strikers vs Melbourne Stars",
       "teams": [
-        "Knights",
-        "Titans"
+        "Adelaide Strikers",
+        "Melbourne Stars"
       ],
-      "status": "live",
-      "venue": "",
-      "date": "2026-12-27T08:00:00+00:00",
-      "score": [
-        {
-          "inning": "Home",
-          "r": 349,
-          "w": 10,
-          "o": "98.1"
-        },
-        {
-          "inning": "Home",
-          "r": 214,
-          "w": 7,
-          "o": "60"
-        },
-        {
-          "inning": "Away",
-          "r": 343,
-          "w": 10,
-          "o": "85.5"
-        }
-      ],
+      "status": "Match starts at Dec 31, 08:15 GMT",
+      "venue": "Adelaide Oval, Adelaide",
+      "date": "2026-12-31",
+      "score": [],
       "toss": {
         "winner": null,
         "decision": null
       },
-      "data_source": "SportScore",
       "pitch_report": null,
       "weather": {
-        "status": "MISSING",
-        "note": "Venue is not supplied by the match feed."
+        "status": "AVAILABLE",
+        "place": "Adelaide",
+        "country": "Australia",
+        "current": {
+          "time": "2026-12-31T13:00",
+          "interval": 900,
+          "temperature_2m": 18.2,
+          "precipitation": 0.0,
+          "wind_speed_10m": 19.5,
+          "relative_humidity_2m": 47
+        },
+        "hourly": {
+          "time": [
+            "2026-12-31T00:00",
+            "2026-12-31T01:00",
+            "2026-12-31T02:00",
+            "2026-12-31T03:00",
+            "2026-12-31T04:00",
+            "2026-12-31T05:00",
+            "2026-12-31T06:00",
+            "2026-12-31T07:00",
+            "2026-12-31T08:00",
+            "2026-12-31T09:00",
+            "2026-12-31T10:00",
+            "2026-12-31T11:00",
+            "2026-12-31T12:00",
+            "2026-12-31T13:00",
+            "2026-12-31T14:00",
+            "2026-12-31T15:00",
+            "2026-12-31T16:00",
+            "2026-12-31T17:00",
+            "2026-12-31T18:00",
+            "2026-12-31T19:00",
+            "2026-12-31T20:00",
+            "2026-12-31T21:00",
+            "2026-12-31T22:00",
+            "2026-12-31T23:00",
+            "2027-01-01T00:00",
+            "2027-01-01T01:00",
+            "2027-01-01T02:00",
+            "2027-01-01T03:00",
+            "2027-01-01T04:00",
+            "2027-01-01T05:00",
+            "2027-01-01T06:00",
+            "2027-01-01T07:00",
+            "2027-01-01T08:00",
+            "2027-01-01T09:00",
+            "2027-01-01T10:00",
+            "2027-01-01T11:00",
+            "2027-01-01T12:00",
+            "2027-01-01T13:00",
+            "2027-01-01T14:00",
+            "2027-01-01T15:00",
+            "2027-01-01T16:00",
+            "2027-01-01T17:00",
+            "2027-01-01T18:00",
+            "2027-01-01T19:00",
+            "2027-01-01T20:00",
+            "2027-01-01T21:00",
+            "2027-01-01T22:00",
+            "2027-01-01T23:00"
+          ],
+          "precipitation_probability": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            0,
+            0,
+            0,
+            10,
+            24,
+            35,
+            39,
+            39,
+            39,
+            42,
+            45,
+            43,
+            31,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            7,
+            10,
+            12,
+            13,
+            12,
+            9,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "timezone": "Australia/Adelaide",
+        "source": "Open-Meteo",
+        "note": "Venue-area forecast, not pitch data."
       },
       "player_markets": {
-        "status": "NOT_AVAILABLE",
-        "note": "No provider match ID; scorecard lookup skipped."
+        "status": "UNAVAILABLE",
+        "note": "ERR: Scorecard 880a7f9c-6325-41c3-ad82-24244526a560 not found"
       },
       "powerplay": {
         "status": "AVAILABLE",
         "phase": "প্রথম ৬ ওভার (Powerplay)",
         "format": "t20",
         "teams": {
-          "knights": {
-            "team": "Knights",
+          "adelaidestrikers": {
+            "team": "Adelaide Strikers",
             "sample_matches": 5,
             "sample_match_dates": [
-              "2024-10-13",
-              "2022-11-02",
-              "2022-10-31",
-              "2022-02-12",
-              "2021-02-19"
+              "2026-12-18",
+              "2026-10-31",
+              "2026-01-13",
+              "2025-12-23",
+              "2025-11-10"
             ],
             "top_powerplay_batters": [
               {
-                "player": "RR Rossouw",
+                "player": "M Penna",
                 "matches": 1,
-                "runs": 12,
-                "balls": 6,
-                "strike_rate": 200.0,
-                "fours": 1,
+                "runs": 22,
+                "balls": 12,
+                "strike_rate": 183.3,
+                "fours": 3,
                 "sixes": 1,
                 "dismissals": 0,
                 "average": null,
                 "last5_match_records": [
                   {
-                    "date": "2024-10-13",
-                    "runs": 12,
-                    "balls": 6,
-                    "strike_rate": 200.0,
-                    "fours": 1,
-                    "sixes": 1,
-                    "dismissals": 0
-                  }
-                ]
-              },
-              {
-                "player": "AGS Gous",
-                "matches": 1,
-                "runs": 23,
-                "balls": 12,
-                "strike_rate": 191.7,
-                "fours": 1,
-                "sixes": 3,
-                "dismissals": 0,
-                "average": null,
-                "last5_match_records": [
-                  {
-                    "date": "2021-02-19",
-                    "runs": 23,
-                    "balls": 12,
-                    "strike_rate": 191.7,
-                    "fours": 1,
-                    "sixes": 3,
-                    "dismissals": 0
-                  }
-                ]
-              },
-              {
-                "player": "GJ Snyman",
-                "matches": 5,
-                "runs": 102,
-                "balls": 61,
-                "strike_rate": 167.2,
-                "fours": 10,
-                "sixes": 6,
-                "dismissals": 3,
-                "average": 34.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-13",
-                    "runs": 44,
-                    "balls": 18,
-                    "strike_rate": 244.4,
-                    "fours": 6,
-                    "sixes": 3,
-                    "dismissals": 1
-                  },
-                  {
-                    "date": "2022-11-02",
-                    "runs": 21,
-                    "balls": 14,
-                    "strike_rate": 150.0,
-                    "fours": 2,
-                    "sixes": 1,
-                    "dismissals": 0
-                  },
-                  {
-                    "date": "2022-10-31",
+                    "date": "2025-11-10",
                     "runs": 22,
                     "balls": 12,
                     "strike_rate": 183.3,
-                    "fours": 0,
-                    "sixes": 2,
-                    "dismissals": 0
-                  },
-                  {
-                    "date": "2022-02-12",
-                    "runs": 12,
-                    "balls": 10,
-                    "strike_rate": 120.0,
-                    "fours": 2,
-                    "sixes": 0,
-                    "dismissals": 1
-                  },
-                  {
-                    "date": "2021-02-19",
-                    "runs": 3,
-                    "balls": 7,
-                    "strike_rate": 42.9,
-                    "fours": 0,
-                    "sixes": 0,
-                    "dismissals": 1
-                  }
-                ]
-              }
-            ],
-            "top_powerplay_bowlers": [
-              {
-                "player": "M Pretorius",
-                "matches": 4,
-                "runs_conceded": 57,
-                "balls": 48,
-                "overs": 8.0,
-                "wickets": 4,
-                "economy": 7.12,
-                "last5_match_records": [
-                  {
-                    "date": "2022-11-02",
-                    "runs_conceded": 17,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 1,
-                    "economy": 8.5
-                  },
-                  {
-                    "date": "2022-10-31",
-                    "runs_conceded": 12,
-                    "balls": 6,
-                    "overs": 1.0,
-                    "wickets": 0,
-                    "economy": 12.0
-                  },
-                  {
-                    "date": "2022-02-12",
-                    "runs_conceded": 18,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 0,
-                    "economy": 9.0
-                  },
-                  {
-                    "date": "2021-02-19",
-                    "runs_conceded": 10,
-                    "balls": 18,
-                    "overs": 3.0,
-                    "wickets": 3,
-                    "economy": 3.33
-                  }
-                ]
-              },
-              {
-                "player": "N van Heerden",
-                "matches": 1,
-                "runs_conceded": 15,
-                "balls": 12,
-                "overs": 2.0,
-                "wickets": 2,
-                "economy": 7.5,
-                "last5_match_records": [
-                  {
-                    "date": "2022-02-12",
-                    "runs_conceded": 15,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 2,
-                    "economy": 7.5
-                  }
-                ]
-              },
-              {
-                "player": "T van Vuuren",
-                "matches": 1,
-                "runs_conceded": 16,
-                "balls": 12,
-                "overs": 2.0,
-                "wickets": 1,
-                "economy": 8.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-13",
-                    "runs_conceded": 16,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 1,
-                    "economy": 8.0
-                  }
-                ]
-              }
-            ]
-          },
-          "titans": {
-            "team": "Titans",
-            "sample_matches": 5,
-            "sample_match_dates": [
-              "2024-10-13",
-              "2022-11-02",
-              "2022-10-31",
-              "2022-02-12",
-              "2021-02-19"
-            ],
-            "top_powerplay_batters": [
-              {
-                "player": "LG Pretorius",
-                "matches": 1,
-                "runs": 21,
-                "balls": 10,
-                "strike_rate": 210.0,
-                "fours": 1,
-                "sixes": 2,
-                "dismissals": 1,
-                "average": 21.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-13",
-                    "runs": 21,
-                    "balls": 10,
-                    "strike_rate": 210.0,
-                    "fours": 1,
-                    "sixes": 2,
-                    "dismissals": 1
-                  }
-                ]
-              },
-              {
-                "player": "D Brevis",
-                "matches": 3,
-                "runs": 68,
-                "balls": 47,
-                "strike_rate": 144.7,
-                "fours": 9,
-                "sixes": 2,
-                "dismissals": 1,
-                "average": 68.0,
-                "last5_match_records": [
-                  {
-                    "date": "2022-11-02",
-                    "runs": 9,
-                    "balls": 10,
-                    "strike_rate": 90.0,
-                    "fours": 1,
-                    "sixes": 0,
-                    "dismissals": 1
-                  },
-                  {
-                    "date": "2022-10-31",
-                    "runs": 36,
-                    "balls": 14,
-                    "strike_rate": 257.1,
-                    "fours": 6,
-                    "sixes": 1,
-                    "dismissals": 0
-                  },
-                  {
-                    "date": "2022-02-12",
-                    "runs": 23,
-                    "balls": 23,
-                    "strike_rate": 100.0,
-                    "fours": 2,
-                    "sixes": 1,
-                    "dismissals": 0
-                  }
-                ]
-              },
-              {
-                "player": "KD Petersen",
-                "matches": 1,
-                "runs": 8,
-                "balls": 6,
-                "strike_rate": 133.3,
-                "fours": 1,
-                "sixes": 0,
-                "dismissals": 0,
-                "average": null,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-13",
-                    "runs": 8,
-                    "balls": 6,
-                    "strike_rate": 133.3,
-                    "fours": 1,
-                    "sixes": 0,
-                    "dismissals": 0
-                  }
-                ]
-              }
-            ],
-            "top_powerplay_bowlers": [
-              {
-                "player": "Dayyaan Galiem",
-                "matches": 4,
-                "runs_conceded": 78,
-                "balls": 30,
-                "overs": 5.0,
-                "wickets": 2,
-                "economy": 15.6,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-13",
-                    "runs_conceded": 32,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 1,
-                    "economy": 16.0
-                  },
-                  {
-                    "date": "2022-11-02",
-                    "runs_conceded": 14,
-                    "balls": 6,
-                    "overs": 1.0,
-                    "wickets": 0,
-                    "economy": 14.0
-                  },
-                  {
-                    "date": "2022-10-31",
-                    "runs_conceded": 14,
-                    "balls": 6,
-                    "overs": 1.0,
-                    "wickets": 0,
-                    "economy": 14.0
-                  },
-                  {
-                    "date": "2021-02-19",
-                    "runs_conceded": 18,
-                    "balls": 6,
-                    "overs": 1.0,
-                    "wickets": 1,
-                    "economy": 18.0
-                  }
-                ]
-              },
-              {
-                "player": "C Bosch",
-                "matches": 1,
-                "runs_conceded": 2,
-                "balls": 6,
-                "overs": 1.0,
-                "wickets": 1,
-                "economy": 2.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-13",
-                    "runs_conceded": 2,
-                    "balls": 6,
-                    "overs": 1.0,
-                    "wickets": 1,
-                    "economy": 2.0
-                  }
-                ]
-              },
-              {
-                "player": "L Ngidi",
-                "matches": 1,
-                "runs_conceded": 2,
-                "balls": 6,
-                "overs": 1.0,
-                "wickets": 1,
-                "economy": 2.0,
-                "last5_match_records": [
-                  {
-                    "date": "2021-02-19",
-                    "runs_conceded": 2,
-                    "balls": 6,
-                    "overs": 1.0,
-                    "wickets": 1,
-                    "economy": 2.0
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        "historical_batter_vs_bowler": [
-          {
-            "batter": "RR Rossouw",
-            "bowler": "Dayyaan Galiem",
-            "runs": 22,
-            "balls": 8,
-            "strike_rate": 275.0,
-            "dismissals": 0,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "RR Rossouw",
-            "bowler": "C Bosch",
-            "runs": 2,
-            "balls": 4,
-            "strike_rate": 50.0,
-            "dismissals": 0,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "GJ Snyman",
-            "bowler": "Dayyaan Galiem",
-            "runs": 72,
-            "balls": 30,
-            "strike_rate": 240.0,
-            "dismissals": 2,
-            "matches": 6,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "GJ Snyman",
-            "bowler": "L Ngidi",
-            "runs": 2,
-            "balls": 6,
-            "strike_rate": 33.3,
-            "dismissals": 2,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "LG Pretorius",
-            "bowler": "T van Vuuren",
-            "runs": 16,
-            "balls": 10,
-            "strike_rate": 160.0,
-            "dismissals": 2,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "D Brevis",
-            "bowler": "M Pretorius",
-            "runs": 52,
-            "balls": 30,
-            "strike_rate": 173.3,
-            "dismissals": 2,
-            "matches": 6,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "D Brevis",
-            "bowler": "N van Heerden",
-            "runs": 6,
-            "balls": 8,
-            "strike_rate": 75.0,
-            "dismissals": 0,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          }
-        ],
-        "matches_scanned": 18,
-        "source": "Cricsheet open ball-by-ball data",
-        "sample_note": "প্রতি দলের সর্বশেষ ৫টি উপলব্ধ মুখোমুখি ম্যাচ; নিশ্চিত Playing XI নয়।"
-      },
-      "player_performance": {
-        "status": "AVAILABLE",
-        "phase": "সম্পূর্ণ ইনিংস (Full match)",
-        "format": "t20",
-        "teams": {
-          "knights": {
-            "team": "Knights",
-            "sample_matches": 5,
-            "sample_match_dates": [
-              "2024-10-13",
-              "2022-11-02",
-              "2022-10-31",
-              "2022-02-12",
-              "2021-02-19"
-            ],
-            "top_batters": [
-              {
-                "player": "G Coetzee",
-                "matches": 2,
-                "runs": 37,
-                "balls": 13,
-                "strike_rate": 284.6,
-                "fours": 1,
-                "sixes": 5,
-                "dismissals": 2,
-                "average": 18.5,
-                "last5_match_records": [
-                  {
-                    "date": "2022-11-02",
-                    "runs": 0,
-                    "balls": 2,
-                    "strike_rate": 0.0,
-                    "fours": 0,
-                    "sixes": 0,
-                    "dismissals": 1
-                  },
-                  {
-                    "date": "2022-10-31",
-                    "runs": 37,
-                    "balls": 11,
-                    "strike_rate": 336.4,
-                    "fours": 1,
-                    "sixes": 5,
-                    "dismissals": 1
-                  }
-                ]
-              },
-              {
-                "player": "AM Phangiso",
-                "matches": 1,
-                "runs": 15,
-                "balls": 6,
-                "strike_rate": 250.0,
-                "fours": 3,
-                "sixes": 0,
-                "dismissals": 0,
-                "average": null,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-13",
-                    "runs": 15,
-                    "balls": 6,
-                    "strike_rate": 250.0,
-                    "fours": 3,
-                    "sixes": 0,
-                    "dismissals": 0
-                  }
-                ]
-              },
-              {
-                "player": "RR Rossouw",
-                "matches": 1,
-                "runs": 66,
-                "balls": 32,
-                "strike_rate": 206.2,
-                "fours": 4,
-                "sixes": 6,
-                "dismissals": 1,
-                "average": 66.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-13",
-                    "runs": 66,
-                    "balls": 32,
-                    "strike_rate": 206.2,
-                    "fours": 4,
-                    "sixes": 6,
-                    "dismissals": 1
-                  }
-                ]
-              }
-            ],
-            "top_bowlers": [
-              {
-                "player": "M Pretorius",
-                "matches": 4,
-                "runs_conceded": 148,
-                "balls": 96,
-                "overs": 16.0,
-                "wickets": 6,
-                "economy": 9.25,
-                "last5_match_records": [
-                  {
-                    "date": "2022-11-02",
-                    "runs_conceded": 42,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 1,
-                    "economy": 10.5
-                  },
-                  {
-                    "date": "2022-10-31",
-                    "runs_conceded": 41,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 1,
-                    "economy": 10.25
-                  },
-                  {
-                    "date": "2022-02-12",
-                    "runs_conceded": 39,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 1,
-                    "economy": 9.75
-                  },
-                  {
-                    "date": "2021-02-19",
-                    "runs_conceded": 26,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 3,
-                    "economy": 6.5
-                  }
-                ]
-              },
-              {
-                "player": "G Coetzee",
-                "matches": 2,
-                "runs_conceded": 70,
-                "balls": 45,
-                "overs": 7.5,
-                "wickets": 3,
-                "economy": 9.33,
-                "last5_match_records": [
-                  {
-                    "date": "2022-11-02",
-                    "runs_conceded": 28,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 2,
-                    "economy": 7.0
-                  },
-                  {
-                    "date": "2022-10-31",
-                    "runs_conceded": 42,
-                    "balls": 21,
-                    "overs": 3.5,
-                    "wickets": 1,
-                    "economy": 12.0
-                  }
-                ]
-              },
-              {
-                "player": "AM Phangiso",
-                "matches": 1,
-                "runs_conceded": 22,
-                "balls": 18,
-                "overs": 3.0,
-                "wickets": 2,
-                "economy": 7.33,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-13",
-                    "runs_conceded": 22,
-                    "balls": 18,
-                    "overs": 3.0,
-                    "wickets": 2,
-                    "economy": 7.33
-                  }
-                ]
-              }
-            ]
-          },
-          "titans": {
-            "team": "Titans",
-            "sample_matches": 5,
-            "sample_match_dates": [
-              "2024-10-13",
-              "2022-11-02",
-              "2022-10-31",
-              "2022-02-12",
-              "2021-02-19"
-            ],
-            "top_batters": [
-              {
-                "player": "CH Morris",
-                "matches": 1,
-                "runs": 21,
-                "balls": 8,
-                "strike_rate": 262.5,
-                "fours": 3,
-                "sixes": 1,
-                "dismissals": 0,
-                "average": null,
-                "last5_match_records": [
-                  {
-                    "date": "2021-02-19",
-                    "runs": 21,
-                    "balls": 8,
-                    "strike_rate": 262.5,
                     "fours": 3,
                     "sixes": 1,
                     "dismissals": 0
@@ -807,552 +230,53 @@
                 ]
               },
               {
-                "player": "C Bosch",
+                "player": "ME Bouchier",
                 "matches": 1,
-                "runs": 16,
-                "balls": 7,
-                "strike_rate": 228.6,
-                "fours": 1,
-                "sixes": 1,
+                "runs": 30,
+                "balls": 20,
+                "strike_rate": 150.0,
+                "fours": 5,
+                "sixes": 0,
                 "dismissals": 0,
                 "average": null,
                 "last5_match_records": [
                   {
-                    "date": "2024-10-13",
-                    "runs": 16,
-                    "balls": 7,
-                    "strike_rate": 228.6,
-                    "fours": 1,
-                    "sixes": 1,
-                    "dismissals": 0
-                  }
-                ]
-              },
-              {
-                "player": "D Brevis",
-                "matches": 3,
-                "runs": 194,
-                "balls": 92,
-                "strike_rate": 210.9,
-                "fours": 16,
-                "sixes": 14,
-                "dismissals": 3,
-                "average": 64.7,
-                "last5_match_records": [
-                  {
-                    "date": "2022-11-02",
-                    "runs": 9,
-                    "balls": 10,
-                    "strike_rate": 90.0,
-                    "fours": 1,
-                    "sixes": 0,
-                    "dismissals": 1
-                  },
-                  {
-                    "date": "2022-10-31",
-                    "runs": 162,
-                    "balls": 57,
-                    "strike_rate": 284.2,
-                    "fours": 13,
-                    "sixes": 13,
-                    "dismissals": 1
-                  },
-                  {
-                    "date": "2022-02-12",
-                    "runs": 23,
-                    "balls": 25,
-                    "strike_rate": 92.0,
-                    "fours": 2,
-                    "sixes": 1,
-                    "dismissals": 1
-                  }
-                ]
-              }
-            ],
-            "top_bowlers": [
-              {
-                "player": "N Brand",
-                "matches": 2,
-                "runs_conceded": 52,
-                "balls": 48,
-                "overs": 8.0,
-                "wickets": 6,
-                "economy": 6.5,
-                "last5_match_records": [
-                  {
-                    "date": "2022-11-02",
-                    "runs_conceded": 24,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 3,
-                    "economy": 6.0
-                  },
-                  {
-                    "date": "2022-10-31",
-                    "runs_conceded": 28,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 3,
-                    "economy": 7.0
-                  }
-                ]
-              },
-              {
-                "player": "T Shamsi",
-                "matches": 2,
-                "runs_conceded": 49,
-                "balls": 48,
-                "overs": 8.0,
-                "wickets": 5,
-                "economy": 6.12,
-                "last5_match_records": [
-                  {
-                    "date": "2022-02-12",
-                    "runs_conceded": 29,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 2,
-                    "economy": 7.25
-                  },
-                  {
-                    "date": "2021-02-19",
-                    "runs_conceded": 20,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 3,
-                    "economy": 5.0
-                  }
-                ]
-              },
-              {
-                "player": "AM Phangiso",
-                "matches": 3,
-                "runs_conceded": 80,
-                "balls": 66,
-                "overs": 11.0,
-                "wickets": 5,
-                "economy": 7.27,
-                "last5_match_records": [
-                  {
-                    "date": "2022-11-02",
-                    "runs_conceded": 16,
-                    "balls": 18,
-                    "overs": 3.0,
-                    "wickets": 1,
-                    "economy": 5.33
-                  },
-                  {
-                    "date": "2022-10-31",
-                    "runs_conceded": 44,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 2,
-                    "economy": 11.0
-                  },
-                  {
-                    "date": "2022-02-12",
-                    "runs_conceded": 20,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 2,
-                    "economy": 5.0
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        "historical_batter_vs_bowler": [
-          {
-            "batter": "CH Morris",
-            "bowler": "M Pretorius",
-            "runs": 18,
-            "balls": 6,
-            "strike_rate": 300.0,
-            "dismissals": 0,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "D Brevis",
-            "bowler": "M Pretorius",
-            "runs": 70,
-            "balls": 38,
-            "strike_rate": 184.2,
-            "dismissals": 2,
-            "matches": 6,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "D Brevis",
-            "bowler": "G Coetzee",
-            "runs": 68,
-            "balls": 36,
-            "strike_rate": 188.9,
-            "dismissals": 2,
-            "matches": 4,
-            "sample": "Cricsheet historical deliveries; small sample"
-          }
-        ],
-        "matches_scanned": 18,
-        "source": "Cricsheet open ball-by-ball data",
-        "sample_note": "প্রতি দলের সর্বশেষ ৫টি উপলব্ধ মুখোমুখি ম্যাচের পূর্ণ ইনিংস; নিশ্চিত Playing XI নয়।"
-      },
-      "odds": {
-        "status": "NOT_CONNECTED",
-        "events": [],
-        "note": "Optional ODDS_API_KEY not configured"
-      },
-      "decision": "NO BET",
-      "confidence": 15,
-      "confidence_type": "evidence completeness, not win probability",
-      "data_quality": "LOW",
-      "analysis": "সরবরাহকৃত ডেটায় লাইভ স্কোরকার্ড অনুপস্থিত রয়েছে। এছাড়া ভেন্যু, পিচ পরিস্থিতি, আবহাওয়া এবং টসের তথ্য পাওয়া যায়নি। প্রদত্ত ঐতিহাসিক হেড-টু-হেড ডেটা টি-টোয়েন্টি ফরম্যাটের হলেও লাইভ স্কোরের ওভার সংখ্যা (৯৮.১, ৬০, ৮৫.৫) দীর্ঘ ফরম্যাটের ইঙ্গিত দেয়, যা তথ্যগত অসামঞ্জস্য তৈরি করেছে। পর্যাপ্ত ও নির্ভরযোগ্য তথ্যের ঘাটতি থাকায় কোনো নির্দিষ্ট ফলাফল নির্ধারণ করা ঝুঁকিপূর্ণ।",
-      "missing_data": [
-        "scorecard",
-        "venue",
-        "pitch",
-        "weather",
-        "toss",
-        "confirmed_playing_xi",
-        "odds"
-      ],
-      "key_factors": [
-        "লাইভ স্কোরকার্ড সম্পূর্ণ অনুপস্থিত",
-        "ম্যাচ ফরম্যাট এবং ঐতিহাসিক ডেটার ফরম্যাটের মধ্যে অসঙ্গতি",
-        "পিচ ও টসের কোনো তথ্য না থাকা"
-      ],
-      "player_views": {
-        "top_batter": "unavailable",
-        "top_bowler": "unavailable",
-        "sixes": "unavailable"
-      },
-      "ai_model": "gemini-3.8-flash"
-    },
-    {
-      "match": "North West vs Dolphins",
-      "teams": [
-        "North West",
-        "Dolphins"
-      ],
-      "status": "live",
-      "venue": "",
-      "date": "2026-12-27T08:00:00+00:00",
-      "score": [
-        {
-          "inning": "Home",
-          "r": 442,
-          "w": 10,
-          "o": "118.5"
-        },
-        {
-          "inning": "Away",
-          "r": 206,
-          "w": 10,
-          "o": "53.3"
-        },
-        {
-          "inning": "Away",
-          "r": 250,
-          "w": 6,
-          "o": "73"
-        }
-      ],
-      "toss": {
-        "winner": null,
-        "decision": null
-      },
-      "data_source": "SportScore",
-      "pitch_report": null,
-      "weather": {
-        "status": "MISSING",
-        "note": "Venue is not supplied by the match feed."
-      },
-      "player_markets": {
-        "status": "NOT_AVAILABLE",
-        "note": "No provider match ID; scorecard lookup skipped."
-      },
-      "powerplay": {
-        "status": "AVAILABLE",
-        "phase": "প্রথম ৬ ওভার (Powerplay)",
-        "format": "t20",
-        "teams": {
-          "northwest": {
-            "team": "North West",
-            "sample_matches": 3,
-            "sample_match_dates": [
-              "2024-10-09",
-              "2022-10-19",
-              "2022-02-18"
-            ],
-            "top_powerplay_batters": [
-              {
-                "player": "L Senokwane",
-                "matches": 1,
-                "runs": 9,
-                "balls": 7,
-                "strike_rate": 128.6,
-                "fours": 2,
-                "sixes": 0,
-                "dismissals": 1,
-                "average": 9.0,
-                "last5_match_records": [
-                  {
-                    "date": "2022-10-19",
-                    "runs": 9,
-                    "balls": 7,
-                    "strike_rate": 128.6,
-                    "fours": 2,
-                    "sixes": 0,
-                    "dismissals": 1
-                  }
-                ]
-              },
-              {
-                "player": "WB Marshall",
-                "matches": 2,
-                "runs": 32,
-                "balls": 27,
-                "strike_rate": 118.5,
-                "fours": 2,
-                "sixes": 2,
-                "dismissals": 1,
-                "average": 32.0,
-                "last5_match_records": [
-                  {
-                    "date": "2022-10-19",
-                    "runs": 18,
-                    "balls": 13,
-                    "strike_rate": 138.5,
-                    "fours": 0,
-                    "sixes": 2,
-                    "dismissals": 0
-                  },
-                  {
-                    "date": "2022-02-18",
-                    "runs": 14,
-                    "balls": 14,
-                    "strike_rate": 100.0,
-                    "fours": 2,
-                    "sixes": 0,
-                    "dismissals": 1
-                  }
-                ]
-              },
-              {
-                "player": "JN Malan",
-                "matches": 1,
-                "runs": 21,
-                "balls": 18,
-                "strike_rate": 116.7,
-                "fours": 4,
-                "sixes": 0,
-                "dismissals": 1,
-                "average": 21.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs": 21,
-                    "balls": 18,
-                    "strike_rate": 116.7,
-                    "fours": 4,
-                    "sixes": 0,
-                    "dismissals": 1
-                  }
-                ]
-              }
-            ],
-            "top_powerplay_bowlers": [
-              {
-                "player": "K Mungroo",
-                "matches": 2,
-                "runs_conceded": 25,
-                "balls": 30,
-                "overs": 5.0,
-                "wickets": 4,
-                "economy": 5.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs_conceded": 17,
-                    "balls": 18,
-                    "overs": 3.0,
-                    "wickets": 3,
-                    "economy": 5.67
-                  },
-                  {
-                    "date": "2022-10-19",
-                    "runs_conceded": 8,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 1,
-                    "economy": 4.0
-                  }
-                ]
-              },
-              {
-                "player": "M Pretorius",
-                "matches": 1,
-                "runs_conceded": 6,
-                "balls": 18,
-                "overs": 3.0,
-                "wickets": 1,
-                "economy": 2.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs_conceded": 6,
-                    "balls": 18,
-                    "overs": 3.0,
-                    "wickets": 1,
-                    "economy": 2.0
-                  }
-                ]
-              },
-              {
-                "player": "EL Hawken",
-                "matches": 2,
-                "runs_conceded": 19,
-                "balls": 18,
-                "overs": 3.0,
-                "wickets": 0,
-                "economy": 6.33,
-                "last5_match_records": [
-                  {
-                    "date": "2022-10-19",
-                    "runs_conceded": 13,
-                    "balls": 6,
-                    "overs": 1.0,
-                    "wickets": 0,
-                    "economy": 13.0
-                  },
-                  {
-                    "date": "2022-02-18",
-                    "runs_conceded": 6,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 0,
-                    "economy": 3.0
-                  }
-                ]
-              }
-            ]
-          },
-          "dolphins": {
-            "team": "Dolphins",
-            "sample_matches": 3,
-            "sample_match_dates": [
-              "2024-10-09",
-              "2022-10-19",
-              "2022-02-18"
-            ],
-            "top_powerplay_batters": [
-              {
-                "player": "TA Dithole",
-                "matches": 1,
-                "runs": 8,
-                "balls": 5,
-                "strike_rate": 160.0,
-                "fours": 2,
-                "sixes": 0,
-                "dismissals": 1,
-                "average": 8.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs": 8,
-                    "balls": 5,
-                    "strike_rate": 160.0,
-                    "fours": 2,
-                    "sixes": 0,
-                    "dismissals": 1
-                  }
-                ]
-              },
-              {
-                "player": "JT Smuts",
-                "matches": 2,
-                "runs": 21,
-                "balls": 15,
-                "strike_rate": 140.0,
-                "fours": 4,
-                "sixes": 0,
-                "dismissals": 1,
-                "average": 21.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs": 0,
-                    "balls": 1,
-                    "strike_rate": 0.0,
-                    "fours": 0,
-                    "sixes": 0,
-                    "dismissals": 1
-                  },
-                  {
-                    "date": "2022-10-19",
-                    "runs": 21,
-                    "balls": 14,
+                    "date": "2026-10-31",
+                    "runs": 30,
+                    "balls": 20,
                     "strike_rate": 150.0,
-                    "fours": 4,
+                    "fours": 5,
                     "sixes": 0,
                     "dismissals": 0
                   }
                 ]
               },
               {
-                "player": "KD Petersen",
+                "player": "BA Stokes",
                 "matches": 1,
-                "runs": 21,
-                "balls": 21,
-                "strike_rate": 100.0,
+                "runs": 19,
+                "balls": 16,
+                "strike_rate": 118.8,
                 "fours": 2,
                 "sixes": 0,
-                "dismissals": 0,
-                "average": null,
+                "dismissals": 1,
+                "average": 19.0,
                 "last5_match_records": [
                   {
-                    "date": "2022-02-18",
-                    "runs": 21,
-                    "balls": 21,
-                    "strike_rate": 100.0,
+                    "date": "2026-12-18",
+                    "runs": 19,
+                    "balls": 16,
+                    "strike_rate": 118.8,
                     "fours": 2,
                     "sixes": 0,
-                    "dismissals": 0
+                    "dismissals": 1
                   }
                 ]
               }
             ],
             "top_powerplay_bowlers": [
               {
-                "player": "OEG Baartman",
-                "matches": 2,
-                "runs_conceded": 13,
-                "balls": 24,
-                "overs": 4.0,
-                "wickets": 2,
-                "economy": 3.25,
-                "last5_match_records": [
-                  {
-                    "date": "2022-10-19",
-                    "runs_conceded": 11,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 1,
-                    "economy": 5.5
-                  },
-                  {
-                    "date": "2022-02-18",
-                    "runs_conceded": 2,
-                    "balls": 12,
-                    "overs": 2.0,
-                    "wickets": 1,
-                    "economy": 1.0
-                  }
-                ]
-              },
-              {
-                "player": "AL Phehlukwayo",
+                "player": "L Scott",
                 "matches": 1,
                 "runs_conceded": 4,
                 "balls": 6,
@@ -1361,7 +285,7 @@
                 "economy": 4.0,
                 "last5_match_records": [
                   {
-                    "date": "2022-02-18",
+                    "date": "2026-01-13",
                     "runs_conceded": 4,
                     "balls": 6,
                     "overs": 1.0,
@@ -1371,29 +295,237 @@
                 ]
               },
               {
-                "player": "JT Smuts",
-                "matches": 2,
-                "runs_conceded": 17,
-                "balls": 18,
-                "overs": 3.0,
+                "player": "A Wellington",
+                "matches": 1,
+                "runs_conceded": 4,
+                "balls": 6,
+                "overs": 1.0,
                 "wickets": 1,
-                "economy": 5.67,
+                "economy": 4.0,
                 "last5_match_records": [
                   {
-                    "date": "2024-10-09",
-                    "runs_conceded": 9,
-                    "balls": 12,
-                    "overs": 2.0,
+                    "date": "2025-11-10",
+                    "runs_conceded": 4,
+                    "balls": 6,
+                    "overs": 1.0,
                     "wickets": 1,
-                    "economy": 4.5
+                    "economy": 4.0
+                  }
+                ]
+              },
+              {
+                "player": "Hasan Ali",
+                "matches": 2,
+                "runs_conceded": 22,
+                "balls": 24,
+                "overs": 4.0,
+                "wickets": 1,
+                "economy": 5.5,
+                "last5_match_records": [
+                  {
+                    "date": "2026-01-13",
+                    "runs_conceded": 15,
+                    "balls": 18,
+                    "overs": 3.0,
+                    "wickets": 1,
+                    "economy": 5.0
                   },
                   {
-                    "date": "2022-10-19",
-                    "runs_conceded": 8,
+                    "date": "2025-12-23",
+                    "runs_conceded": 7,
                     "balls": 6,
                     "overs": 1.0,
                     "wickets": 0,
-                    "economy": 8.0
+                    "economy": 7.0
+                  }
+                ]
+              }
+            ]
+          },
+          "melbournestars": {
+            "team": "Melbourne Stars",
+            "sample_matches": 5,
+            "sample_match_dates": [
+              "2026-12-18",
+              "2026-10-31",
+              "2026-01-13",
+              "2025-12-23",
+              "2025-11-10"
+            ],
+            "top_powerplay_batters": [
+              {
+                "player": "PI Walter",
+                "matches": 1,
+                "runs": 15,
+                "balls": 10,
+                "strike_rate": 150.0,
+                "fours": 2,
+                "sixes": 0,
+                "dismissals": 1,
+                "average": 15.0,
+                "last5_match_records": [
+                  {
+                    "date": "2026-12-18",
+                    "runs": 15,
+                    "balls": 10,
+                    "strike_rate": 150.0,
+                    "fours": 2,
+                    "sixes": 0,
+                    "dismissals": 1
+                  }
+                ]
+              },
+              {
+                "player": "MM Lanning",
+                "matches": 2,
+                "runs": 53,
+                "balls": 36,
+                "strike_rate": 147.2,
+                "fours": 10,
+                "sixes": 0,
+                "dismissals": 0,
+                "average": null,
+                "last5_match_records": [
+                  {
+                    "date": "2026-10-31",
+                    "runs": 25,
+                    "balls": 16,
+                    "strike_rate": 156.2,
+                    "fours": 5,
+                    "sixes": 0,
+                    "dismissals": 0
+                  },
+                  {
+                    "date": "2025-11-10",
+                    "runs": 28,
+                    "balls": 20,
+                    "strike_rate": 140.0,
+                    "fours": 5,
+                    "sixes": 0,
+                    "dismissals": 0
+                  }
+                ]
+              },
+              {
+                "player": "SB Harper",
+                "matches": 3,
+                "runs": 74,
+                "balls": 51,
+                "strike_rate": 145.1,
+                "fours": 9,
+                "sixes": 2,
+                "dismissals": 1,
+                "average": 74.0,
+                "last5_match_records": [
+                  {
+                    "date": "2026-12-18",
+                    "runs": 32,
+                    "balls": 23,
+                    "strike_rate": 139.1,
+                    "fours": 4,
+                    "sixes": 1,
+                    "dismissals": 0
+                  },
+                  {
+                    "date": "2026-01-13",
+                    "runs": 9,
+                    "balls": 8,
+                    "strike_rate": 112.5,
+                    "fours": 1,
+                    "sixes": 0,
+                    "dismissals": 1
+                  },
+                  {
+                    "date": "2025-12-23",
+                    "runs": 33,
+                    "balls": 20,
+                    "strike_rate": 165.0,
+                    "fours": 4,
+                    "sixes": 1,
+                    "dismissals": 0
+                  }
+                ]
+              }
+            ],
+            "top_powerplay_bowlers": [
+              {
+                "player": "TK Curran",
+                "matches": 2,
+                "runs_conceded": 26,
+                "balls": 30,
+                "overs": 5.0,
+                "wickets": 5,
+                "economy": 5.2,
+                "last5_match_records": [
+                  {
+                    "date": "2026-01-13",
+                    "runs_conceded": 8,
+                    "balls": 18,
+                    "overs": 3.0,
+                    "wickets": 3,
+                    "economy": 2.67
+                  },
+                  {
+                    "date": "2025-12-23",
+                    "runs_conceded": 18,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 2,
+                    "economy": 9.0
+                  }
+                ]
+              },
+              {
+                "player": "PM Siddle",
+                "matches": 3,
+                "runs_conceded": 10,
+                "balls": 18,
+                "overs": 3.0,
+                "wickets": 1,
+                "economy": 3.33,
+                "last5_match_records": [
+                  {
+                    "date": "2026-12-18",
+                    "runs_conceded": 1,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 0,
+                    "economy": 1.0
+                  },
+                  {
+                    "date": "2026-01-13",
+                    "runs_conceded": 3,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 1,
+                    "economy": 3.0
+                  },
+                  {
+                    "date": "2025-12-23",
+                    "runs_conceded": 6,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 0,
+                    "economy": 6.0
+                  }
+                ]
+              },
+              {
+                "player": "M Spoors",
+                "matches": 1,
+                "runs_conceded": 4,
+                "balls": 6,
+                "overs": 1.0,
+                "wickets": 1,
+                "economy": 4.0,
+                "last5_match_records": [
+                  {
+                    "date": "2026-12-18",
+                    "runs_conceded": 4,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 1,
+                    "economy": 4.0
                   }
                 ]
               }
@@ -1402,77 +534,619 @@
         },
         "historical_batter_vs_bowler": [
           {
-            "batter": "L Senokwane",
-            "bowler": "OEG Baartman",
-            "runs": 2,
-            "balls": 4,
-            "strike_rate": 50.0,
+            "batter": "BA Stokes",
+            "bowler": "M Spoors",
+            "runs": 6,
+            "balls": 6,
+            "strike_rate": 100.0,
             "dismissals": 2,
             "matches": 2,
             "sample": "Cricsheet historical deliveries; small sample"
           },
           {
-            "batter": "WB Marshall",
-            "bowler": "OEG Baartman",
-            "runs": 18,
-            "balls": 20,
-            "strike_rate": 90.0,
-            "dismissals": 2,
-            "matches": 4,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "JN Malan",
-            "bowler": "JT Smuts",
+            "batter": "MM Lanning",
+            "bowler": "A Wellington",
             "runs": 4,
-            "balls": 8,
-            "strike_rate": 50.0,
-            "dismissals": 2,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "TA Dithole",
-            "bowler": "K Mungroo",
-            "runs": 16,
-            "balls": 10,
-            "strike_rate": 160.0,
-            "dismissals": 2,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "JT Smuts",
-            "bowler": "K Mungroo",
-            "runs": 0,
-            "balls": 4,
-            "strike_rate": 0.0,
-            "dismissals": 2,
-            "matches": 4,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "JT Smuts",
-            "bowler": "EL Hawken",
-            "runs": 18,
-            "balls": 8,
-            "strike_rate": 225.0,
+            "balls": 6,
+            "strike_rate": 66.7,
             "dismissals": 0,
             "matches": 2,
             "sample": "Cricsheet historical deliveries; small sample"
           },
           {
-            "batter": "KD Petersen",
-            "bowler": "EL Hawken",
+            "batter": "SB Harper",
+            "bowler": "L Scott",
             "runs": 4,
-            "balls": 10,
-            "strike_rate": 40.0,
+            "balls": 8,
+            "strike_rate": 50.0,
+            "dismissals": 2,
+            "matches": 2,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "SB Harper",
+            "bowler": "Hasan Ali",
+            "runs": 20,
+            "balls": 14,
+            "strike_rate": 142.9,
+            "dismissals": 0,
+            "matches": 4,
+            "sample": "Cricsheet historical deliveries; small sample"
+          }
+        ],
+        "matches_scanned": 40,
+        "source": "Cricsheet open ball-by-ball data",
+        "sample_note": "প্রতি দলের সর্বশেষ ৫টি উপলব্ধ মুখোমুখি ম্যাচ; নিশ্চিত Playing XI নয়।"
+      },
+      "odds": {
+        "status": "NOT_CONNECTED",
+        "events": [],
+        "note": "Optional ODDS_API_KEY not configured"
+      },
+      "decision": "NO BET",
+      "confidence": 0,
+      "data_quality": "LOW",
+      "analysis": "AI analysis unavailable",
+      "reason": "gemini-3.8-flash TimeoutError: The read operation timed out",
+      "missing_data": [
+        "verified player scorecard/form",
+        "confirmed toss",
+        "official pitch report",
+        "bookmaker odds"
+      ]
+    },
+    {
+      "match": "Melbourne Renegades vs Sydney Sixers",
+      "teams": [
+        "Melbourne Renegades",
+        "Sydney Sixers"
+      ],
+      "status": "Match starts at Jan 01, 05:00 GMT",
+      "venue": "Melbourne Cricket Ground, Melbourne",
+      "date": "2027-01-01T05:00:00",
+      "score": [],
+      "toss": {
+        "winner": null,
+        "decision": null
+      },
+      "data_source": "CricAPI",
+      "pitch_report": null,
+      "weather": {
+        "status": "AVAILABLE",
+        "place": "Melbourne",
+        "country": "Australia",
+        "current": {
+          "time": "2026-12-31T13:30",
+          "interval": 900,
+          "temperature_2m": 16.6,
+          "precipitation": 0.05,
+          "wind_speed_10m": 19.8,
+          "relative_humidity_2m": 56
+        },
+        "hourly": {
+          "time": [
+            "2026-12-31T00:00",
+            "2026-12-31T01:00",
+            "2026-12-31T02:00",
+            "2026-12-31T03:00",
+            "2026-12-31T04:00",
+            "2026-12-31T05:00",
+            "2026-12-31T06:00",
+            "2026-12-31T07:00",
+            "2026-12-31T08:00",
+            "2026-12-31T09:00",
+            "2026-12-31T10:00",
+            "2026-12-31T11:00",
+            "2026-12-31T12:00",
+            "2026-12-31T13:00",
+            "2026-12-31T14:00",
+            "2026-12-31T15:00",
+            "2026-12-31T16:00",
+            "2026-12-31T17:00",
+            "2026-12-31T18:00",
+            "2026-12-31T19:00",
+            "2026-12-31T20:00",
+            "2026-12-31T21:00",
+            "2026-12-31T22:00",
+            "2026-12-31T23:00",
+            "2027-01-01T00:00",
+            "2027-01-01T01:00",
+            "2027-01-01T02:00",
+            "2027-01-01T03:00",
+            "2027-01-01T04:00",
+            "2027-01-01T05:00",
+            "2027-01-01T06:00",
+            "2027-01-01T07:00",
+            "2027-01-01T08:00",
+            "2027-01-01T09:00",
+            "2027-01-01T10:00",
+            "2027-01-01T11:00",
+            "2027-01-01T12:00",
+            "2027-01-01T13:00",
+            "2027-01-01T14:00",
+            "2027-01-01T15:00",
+            "2027-01-01T16:00",
+            "2027-01-01T17:00",
+            "2027-01-01T18:00",
+            "2027-01-01T19:00",
+            "2027-01-01T20:00",
+            "2027-01-01T21:00",
+            "2027-01-01T22:00",
+            "2027-01-01T23:00"
+          ],
+          "precipitation_probability": [
+            1,
+            0,
+            0,
+            19,
+            47,
+            69,
+            80,
+            85,
+            86,
+            84,
+            78,
+            71,
+            63,
+            53,
+            43,
+            31,
+            19,
+            10,
+            7,
+            8,
+            10,
+            14,
+            20,
+            22,
+            18,
+            11,
+            6,
+            4,
+            4,
+            4,
+            3,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "timezone": "Australia/Melbourne",
+        "source": "Open-Meteo",
+        "note": "Venue-area forecast, not pitch data."
+      },
+      "player_markets": {
+        "status": "UNAVAILABLE",
+        "note": "ERR: Scorecard 9bede5f8-1d51-43bd-ab8d-a2029a9b5a8c not found"
+      },
+      "powerplay": {
+        "status": "AVAILABLE",
+        "phase": "প্রথম ৬ ওভার (Powerplay)",
+        "format": "t20",
+        "teams": {
+          "melbournerenegades": {
+            "team": "Melbourne Renegades",
+            "sample_matches": 5,
+            "sample_match_dates": [
+              "2026-11-15",
+              "2026-11-12",
+              "2026-01-01",
+              "2025-12-05",
+              "2024-12-16"
+            ],
+            "top_powerplay_batters": [
+              {
+                "player": "J Brown",
+                "matches": 2,
+                "runs": 65,
+                "balls": 29,
+                "strike_rate": 224.1,
+                "fours": 6,
+                "sixes": 5,
+                "dismissals": 2,
+                "average": 32.5,
+                "last5_match_records": [
+                  {
+                    "date": "2026-01-01",
+                    "runs": 43,
+                    "balls": 19,
+                    "strike_rate": 226.3,
+                    "fours": 3,
+                    "sixes": 4,
+                    "dismissals": 1
+                  },
+                  {
+                    "date": "2024-12-16",
+                    "runs": 22,
+                    "balls": 10,
+                    "strike_rate": 220.0,
+                    "fours": 3,
+                    "sixes": 1,
+                    "dismissals": 1
+                  }
+                ]
+              },
+              {
+                "player": "J Fraser-McGurk",
+                "matches": 2,
+                "runs": 23,
+                "balls": 15,
+                "strike_rate": 153.3,
+                "fours": 2,
+                "sixes": 1,
+                "dismissals": 1,
+                "average": 23.0,
+                "last5_match_records": [
+                  {
+                    "date": "2026-01-01",
+                    "runs": 2,
+                    "balls": 3,
+                    "strike_rate": 66.7,
+                    "fours": 0,
+                    "sixes": 0,
+                    "dismissals": 0
+                  },
+                  {
+                    "date": "2024-12-16",
+                    "runs": 21,
+                    "balls": 12,
+                    "strike_rate": 175.0,
+                    "fours": 2,
+                    "sixes": 1,
+                    "dismissals": 1
+                  }
+                ]
+              },
+              {
+                "player": "TL Seifert",
+                "matches": 2,
+                "runs": 25,
+                "balls": 20,
+                "strike_rate": 125.0,
+                "fours": 3,
+                "sixes": 0,
+                "dismissals": 1,
+                "average": 25.0,
+                "last5_match_records": [
+                  {
+                    "date": "2026-01-01",
+                    "runs": 8,
+                    "balls": 6,
+                    "strike_rate": 133.3,
+                    "fours": 1,
+                    "sixes": 0,
+                    "dismissals": 1
+                  },
+                  {
+                    "date": "2024-12-16",
+                    "runs": 17,
+                    "balls": 14,
+                    "strike_rate": 121.4,
+                    "fours": 2,
+                    "sixes": 0,
+                    "dismissals": 0
+                  }
+                ]
+              }
+            ],
+            "top_powerplay_bowlers": [
+              {
+                "player": "MH Illingworth",
+                "matches": 3,
+                "runs_conceded": 31,
+                "balls": 24,
+                "overs": 4.0,
+                "wickets": 2,
+                "economy": 7.75,
+                "last5_match_records": [
+                  {
+                    "date": "2026-11-15",
+                    "runs_conceded": 5,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 0,
+                    "economy": 5.0
+                  },
+                  {
+                    "date": "2026-11-12",
+                    "runs_conceded": 8,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 1,
+                    "economy": 8.0
+                  },
+                  {
+                    "date": "2025-12-05",
+                    "runs_conceded": 18,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 1,
+                    "economy": 9.0
+                  }
+                ]
+              },
+              {
+                "player": "S Molineux",
+                "matches": 3,
+                "runs_conceded": 28,
+                "balls": 36,
+                "overs": 6.0,
+                "wickets": 1,
+                "economy": 4.67,
+                "last5_match_records": [
+                  {
+                    "date": "2026-11-15",
+                    "runs_conceded": 8,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 1,
+                    "economy": 4.0
+                  },
+                  {
+                    "date": "2026-11-12",
+                    "runs_conceded": 12,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 0,
+                    "economy": 6.0
+                  },
+                  {
+                    "date": "2025-12-05",
+                    "runs_conceded": 8,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 0,
+                    "economy": 4.0
+                  }
+                ]
+              },
+              {
+                "player": "G Wareham",
+                "matches": 2,
+                "runs_conceded": 10,
+                "balls": 12,
+                "overs": 2.0,
+                "wickets": 1,
+                "economy": 5.0,
+                "last5_match_records": [
+                  {
+                    "date": "2026-11-15",
+                    "runs_conceded": 7,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 0,
+                    "economy": 7.0
+                  },
+                  {
+                    "date": "2025-12-05",
+                    "runs_conceded": 3,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 1,
+                    "economy": 3.0
+                  }
+                ]
+              }
+            ]
+          },
+          "sydneysixers": {
+            "team": "Sydney Sixers",
+            "sample_matches": 5,
+            "sample_match_dates": [
+              "2026-11-15",
+              "2026-11-12",
+              "2026-01-01",
+              "2025-12-05",
+              "2024-12-16"
+            ],
+            "top_powerplay_batters": [
+              {
+                "player": "JM Vince",
+                "matches": 1,
+                "runs": 26,
+                "balls": 12,
+                "strike_rate": 216.7,
+                "fours": 5,
+                "sixes": 0,
+                "dismissals": 0,
+                "average": null,
+                "last5_match_records": [
+                  {
+                    "date": "2024-12-16",
+                    "runs": 26,
+                    "balls": 12,
+                    "strike_rate": 216.7,
+                    "fours": 5,
+                    "sixes": 0,
+                    "dismissals": 0
+                  }
+                ]
+              },
+              {
+                "player": "AC Kerr",
+                "matches": 1,
+                "runs": 11,
+                "balls": 8,
+                "strike_rate": 137.5,
+                "fours": 0,
+                "sixes": 1,
+                "dismissals": 0,
+                "average": null,
+                "last5_match_records": [
+                  {
+                    "date": "2026-11-15",
+                    "runs": 11,
+                    "balls": 8,
+                    "strike_rate": 137.5,
+                    "fours": 0,
+                    "sixes": 1,
+                    "dismissals": 0
+                  }
+                ]
+              },
+              {
+                "player": "DP Hughes",
+                "matches": 1,
+                "runs": 30,
+                "balls": 22,
+                "strike_rate": 136.4,
+                "fours": 2,
+                "sixes": 1,
+                "dismissals": 0,
+                "average": null,
+                "last5_match_records": [
+                  {
+                    "date": "2026-01-01",
+                    "runs": 30,
+                    "balls": 22,
+                    "strike_rate": 136.4,
+                    "fours": 2,
+                    "sixes": 1,
+                    "dismissals": 0
+                  }
+                ]
+              }
+            ],
+            "top_powerplay_bowlers": [
+              {
+                "player": "M Brown",
+                "matches": 1,
+                "runs_conceded": 12,
+                "balls": 12,
+                "overs": 2.0,
+                "wickets": 2,
+                "economy": 6.0,
+                "last5_match_records": [
+                  {
+                    "date": "2025-12-05",
+                    "runs_conceded": 12,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 2,
+                    "economy": 6.0
+                  }
+                ]
+              },
+              {
+                "player": "A Gardner",
+                "matches": 3,
+                "runs_conceded": 13,
+                "balls": 18,
+                "overs": 3.0,
+                "wickets": 1,
+                "economy": 4.33,
+                "last5_match_records": [
+                  {
+                    "date": "2026-11-15",
+                    "runs_conceded": 6,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 1,
+                    "economy": 6.0
+                  },
+                  {
+                    "date": "2026-11-12",
+                    "runs_conceded": 3,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 0,
+                    "economy": 3.0
+                  },
+                  {
+                    "date": "2025-12-05",
+                    "runs_conceded": 4,
+                    "balls": 6,
+                    "overs": 1.0,
+                    "wickets": 0,
+                    "economy": 4.0
+                  }
+                ]
+              },
+              {
+                "player": "L Cheatle",
+                "matches": 3,
+                "runs_conceded": 27,
+                "balls": 36,
+                "overs": 6.0,
+                "wickets": 1,
+                "economy": 4.5,
+                "last5_match_records": [
+                  {
+                    "date": "2026-11-15",
+                    "runs_conceded": 15,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 0,
+                    "economy": 7.5
+                  },
+                  {
+                    "date": "2026-11-12",
+                    "runs_conceded": 8,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 1,
+                    "economy": 4.0
+                  },
+                  {
+                    "date": "2025-12-05",
+                    "runs_conceded": 4,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 0,
+                    "economy": 2.0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "historical_batter_vs_bowler": [
+          {
+            "batter": "AC Kerr",
+            "bowler": "MH Illingworth",
+            "runs": 6,
+            "balls": 6,
+            "strike_rate": 100.0,
+            "dismissals": 0,
+            "matches": 2,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "AC Kerr",
+            "bowler": "S Molineux",
+            "runs": 14,
+            "balls": 6,
+            "strike_rate": 233.3,
+            "dismissals": 0,
+            "matches": 2,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "AC Kerr",
+            "bowler": "G Wareham",
+            "runs": 2,
+            "balls": 4,
+            "strike_rate": 50.0,
             "dismissals": 0,
             "matches": 2,
             "sample": "Cricsheet historical deliveries; small sample"
           }
         ],
-        "matches_scanned": 3,
+        "matches_scanned": 39,
         "source": "Cricsheet open ball-by-ball data",
         "sample_note": "প্রতি দলের সর্বশেষ ৫টি উপলব্ধ মুখোমুখি ম্যাচ; নিশ্চিত Playing XI নয়।"
       },
@@ -1481,85 +1155,96 @@
         "phase": "সম্পূর্ণ ইনিংস (Full match)",
         "format": "t20",
         "teams": {
-          "northwest": {
-            "team": "North West",
-            "sample_matches": 3,
+          "melbournerenegades": {
+            "team": "Melbourne Renegades",
+            "sample_matches": 5,
             "sample_match_dates": [
-              "2024-10-09",
-              "2022-10-19",
-              "2022-02-18"
+              "2026-11-15",
+              "2026-11-12",
+              "2026-01-01",
+              "2025-12-05",
+              "2024-12-16"
             ],
             "top_batters": [
               {
-                "player": "D Jansen",
-                "matches": 1,
-                "runs": 20,
-                "balls": 11,
-                "strike_rate": 181.8,
-                "fours": 1,
-                "sixes": 1,
-                "dismissals": 1,
-                "average": 20.0,
+                "player": "J Brown",
+                "matches": 2,
+                "runs": 65,
+                "balls": 29,
+                "strike_rate": 224.1,
+                "fours": 6,
+                "sixes": 5,
+                "dismissals": 2,
+                "average": 32.5,
                 "last5_match_records": [
                   {
-                    "date": "2022-10-19",
-                    "runs": 20,
-                    "balls": 11,
-                    "strike_rate": 181.8,
-                    "fours": 1,
+                    "date": "2026-01-01",
+                    "runs": 43,
+                    "balls": 19,
+                    "strike_rate": 226.3,
+                    "fours": 3,
+                    "sixes": 4,
+                    "dismissals": 1
+                  },
+                  {
+                    "date": "2024-12-16",
+                    "runs": 22,
+                    "balls": 10,
+                    "strike_rate": 220.0,
+                    "fours": 3,
                     "sixes": 1,
                     "dismissals": 1
                   }
                 ]
               },
               {
-                "player": "WJ Lubbe",
-                "matches": 1,
-                "runs": 49,
-                "balls": 29,
-                "strike_rate": 169.0,
-                "fours": 4,
-                "sixes": 2,
-                "dismissals": 1,
-                "average": 49.0,
+                "player": "CL Tryon",
+                "matches": 2,
+                "runs": 43,
+                "balls": 25,
+                "strike_rate": 172.0,
+                "fours": 3,
+                "sixes": 3,
+                "dismissals": 2,
+                "average": 21.5,
                 "last5_match_records": [
                   {
-                    "date": "2024-10-09",
-                    "runs": 49,
-                    "balls": 29,
-                    "strike_rate": 169.0,
-                    "fours": 4,
-                    "sixes": 2,
+                    "date": "2026-11-15",
+                    "runs": 43,
+                    "balls": 23,
+                    "strike_rate": 187.0,
+                    "fours": 3,
+                    "sixes": 3,
+                    "dismissals": 1
+                  },
+                  {
+                    "date": "2026-11-12",
+                    "runs": 0,
+                    "balls": 2,
+                    "strike_rate": 0.0,
+                    "fours": 0,
+                    "sixes": 0,
                     "dismissals": 1
                   }
                 ]
               },
               {
-                "player": "EL Hawken",
-                "matches": 2,
-                "runs": 13,
-                "balls": 8,
-                "strike_rate": 162.5,
-                "fours": 0,
-                "sixes": 1,
+                "player": "TS Rogers",
+                "matches": 1,
+                "runs": 5,
+                "balls": 3,
+                "strike_rate": 166.7,
+                "fours": 1,
+                "sixes": 0,
                 "dismissals": 0,
                 "average": null,
                 "last5_match_records": [
                   {
-                    "date": "2022-10-19",
-                    "runs": 11,
-                    "balls": 6,
-                    "strike_rate": 183.3,
-                    "fours": 0,
-                    "sixes": 1,
-                    "dismissals": 0
-                  },
-                  {
-                    "date": "2022-02-18",
-                    "runs": 2,
-                    "balls": 2,
-                    "strike_rate": 100.0,
-                    "fours": 0,
+                    "date": "2024-12-16",
+                    "runs": 5,
+                    "balls": 3,
+                    "strike_rate": 166.7,
+                    "fours": 1,
                     "sixes": 0,
                     "dismissals": 0
                   }
@@ -1568,152 +1253,204 @@
             ],
             "top_bowlers": [
               {
-                "player": "K Mungroo",
-                "matches": 2,
+                "player": "G Wareham",
+                "matches": 3,
                 "runs_conceded": 61,
-                "balls": 48,
-                "overs": 8.0,
-                "wickets": 5,
-                "economy": 7.62,
+                "balls": 72,
+                "overs": 12.0,
+                "wickets": 7,
+                "economy": 5.08,
                 "last5_match_records": [
                   {
-                    "date": "2024-10-09",
-                    "runs_conceded": 29,
+                    "date": "2026-11-15",
+                    "runs_conceded": 19,
                     "balls": 24,
                     "overs": 4.0,
                     "wickets": 3,
-                    "economy": 7.25
+                    "economy": 4.75
                   },
                   {
-                    "date": "2022-10-19",
-                    "runs_conceded": 32,
+                    "date": "2026-11-12",
+                    "runs_conceded": 21,
                     "balls": 24,
                     "overs": 4.0,
+                    "wickets": 1,
+                    "economy": 5.25
+                  },
+                  {
+                    "date": "2025-12-05",
+                    "runs_conceded": 21,
+                    "balls": 24,
+                    "overs": 4.0,
+                    "wickets": 3,
+                    "economy": 5.25
+                  }
+                ]
+              },
+              {
+                "player": "W Sutherland",
+                "matches": 2,
+                "runs_conceded": 47,
+                "balls": 39,
+                "overs": 6.5,
+                "wickets": 3,
+                "economy": 7.23,
+                "last5_match_records": [
+                  {
+                    "date": "2026-01-01",
+                    "runs_conceded": 27,
+                    "balls": 24,
+                    "overs": 4.0,
+                    "wickets": 1,
+                    "economy": 6.75
+                  },
+                  {
+                    "date": "2024-12-16",
+                    "runs_conceded": 20,
+                    "balls": 15,
+                    "overs": 2.5,
                     "wickets": 2,
                     "economy": 8.0
                   }
                 ]
               },
               {
-                "player": "B Xenxe",
-                "matches": 1,
-                "runs_conceded": 25,
-                "balls": 24,
-                "overs": 4.0,
-                "wickets": 4,
-                "economy": 6.25,
+                "player": "MH Illingworth",
+                "matches": 3,
+                "runs_conceded": 82,
+                "balls": 48,
+                "overs": 8.0,
+                "wickets": 3,
+                "economy": 10.25,
                 "last5_match_records": [
                   {
-                    "date": "2024-10-09",
-                    "runs_conceded": 25,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 4,
-                    "economy": 6.25
-                  }
-                ]
-              },
-              {
-                "player": "M Pretorius",
-                "matches": 1,
-                "runs_conceded": 10,
-                "balls": 23,
-                "overs": 3.8,
-                "wickets": 2,
-                "economy": 2.61,
-                "last5_match_records": [
+                    "date": "2026-11-15",
+                    "runs_conceded": 40,
+                    "balls": 18,
+                    "overs": 3.0,
+                    "wickets": 0,
+                    "economy": 13.33
+                  },
                   {
-                    "date": "2024-10-09",
-                    "runs_conceded": 10,
-                    "balls": 23,
-                    "overs": 3.8,
+                    "date": "2026-11-12",
+                    "runs_conceded": 24,
+                    "balls": 18,
+                    "overs": 3.0,
                     "wickets": 2,
-                    "economy": 2.61
+                    "economy": 8.0
+                  },
+                  {
+                    "date": "2025-12-05",
+                    "runs_conceded": 18,
+                    "balls": 12,
+                    "overs": 2.0,
+                    "wickets": 1,
+                    "economy": 9.0
                   }
                 ]
               }
             ]
           },
-          "dolphins": {
-            "team": "Dolphins",
-            "sample_matches": 3,
+          "sydneysixers": {
+            "team": "Sydney Sixers",
+            "sample_matches": 5,
             "sample_match_dates": [
-              "2024-10-09",
-              "2022-10-19",
-              "2022-02-18"
+              "2026-11-15",
+              "2026-11-12",
+              "2026-01-01",
+              "2025-12-05",
+              "2024-12-16"
             ],
             "top_batters": [
               {
-                "player": "A Simelane",
+                "player": "JD Davies",
                 "matches": 2,
-                "runs": 22,
-                "balls": 13,
-                "strike_rate": 169.2,
-                "fours": 1,
+                "runs": 44,
+                "balls": 20,
+                "strike_rate": 220.0,
+                "fours": 5,
                 "sixes": 2,
                 "dismissals": 1,
-                "average": 22.0,
+                "average": 44.0,
                 "last5_match_records": [
                   {
-                    "date": "2024-10-09",
-                    "runs": 9,
-                    "balls": 9,
-                    "strike_rate": 100.0,
-                    "fours": 1,
+                    "date": "2026-01-01",
+                    "runs": 34,
+                    "balls": 15,
+                    "strike_rate": 226.7,
+                    "fours": 3,
+                    "sixes": 2,
+                    "dismissals": 0
+                  },
+                  {
+                    "date": "2024-12-16",
+                    "runs": 10,
+                    "balls": 5,
+                    "strike_rate": 200.0,
+                    "fours": 2,
+                    "sixes": 0,
+                    "dismissals": 1
+                  }
+                ]
+              },
+              {
+                "player": "BJ Dwarshuis",
+                "matches": 2,
+                "runs": 14,
+                "balls": 7,
+                "strike_rate": 200.0,
+                "fours": 1,
+                "sixes": 1,
+                "dismissals": 1,
+                "average": 14.0,
+                "last5_match_records": [
+                  {
+                    "date": "2026-01-01",
+                    "runs": 0,
+                    "balls": 1,
+                    "strike_rate": 0.0,
+                    "fours": 0,
                     "sixes": 0,
                     "dismissals": 1
                   },
                   {
-                    "date": "2022-10-19",
-                    "runs": 13,
-                    "balls": 4,
-                    "strike_rate": 325.0,
-                    "fours": 0,
-                    "sixes": 2,
+                    "date": "2024-12-16",
+                    "runs": 14,
+                    "balls": 6,
+                    "strike_rate": 233.3,
+                    "fours": 1,
+                    "sixes": 1,
                     "dismissals": 0
                   }
                 ]
               },
               {
-                "player": "TA Dithole",
-                "matches": 1,
-                "runs": 8,
-                "balls": 5,
-                "strike_rate": 160.0,
-                "fours": 2,
-                "sixes": 0,
+                "player": "MC Henriques",
+                "matches": 2,
+                "runs": 76,
+                "balls": 45,
+                "strike_rate": 168.9,
+                "fours": 5,
+                "sixes": 5,
                 "dismissals": 1,
-                "average": 8.0,
+                "average": 76.0,
                 "last5_match_records": [
                   {
-                    "date": "2024-10-09",
-                    "runs": 8,
-                    "balls": 5,
-                    "strike_rate": 160.0,
-                    "fours": 2,
-                    "sixes": 0,
+                    "date": "2026-01-01",
+                    "runs": 23,
+                    "balls": 18,
+                    "strike_rate": 127.8,
+                    "fours": 1,
+                    "sixes": 2,
                     "dismissals": 1
-                  }
-                ]
-              },
-              {
-                "player": "DA Miller",
-                "matches": 1,
-                "runs": 35,
-                "balls": 26,
-                "strike_rate": 134.6,
-                "fours": 2,
-                "sixes": 1,
-                "dismissals": 0,
-                "average": null,
-                "last5_match_records": [
+                  },
                   {
-                    "date": "2022-02-18",
-                    "runs": 35,
-                    "balls": 26,
-                    "strike_rate": 134.6,
-                    "fours": 2,
-                    "sixes": 1,
+                    "date": "2024-12-16",
+                    "runs": 53,
+                    "balls": 27,
+                    "strike_rate": 196.3,
+                    "fours": 4,
+                    "sixes": 3,
                     "dismissals": 0
                   }
                 ]
@@ -1721,75 +1458,99 @@
             ],
             "top_bowlers": [
               {
-                "player": "E Bosch",
-                "matches": 2,
-                "runs_conceded": 40,
-                "balls": 48,
-                "overs": 8.0,
-                "wickets": 5,
-                "economy": 5.0,
+                "player": "A Gardner",
+                "matches": 3,
+                "runs_conceded": 74,
+                "balls": 60,
+                "overs": 10.0,
+                "wickets": 7,
+                "economy": 7.4,
                 "last5_match_records": [
                   {
-                    "date": "2022-10-19",
-                    "runs_conceded": 20,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 2,
-                    "economy": 5.0
-                  },
-                  {
-                    "date": "2022-02-18",
-                    "runs_conceded": 20,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 3,
-                    "economy": 5.0
-                  }
-                ]
-              },
-              {
-                "player": "OEG Baartman",
-                "matches": 2,
-                "runs_conceded": 42,
-                "balls": 48,
-                "overs": 8.0,
-                "wickets": 5,
-                "economy": 5.25,
-                "last5_match_records": [
-                  {
-                    "date": "2022-10-19",
-                    "runs_conceded": 30,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 3,
-                    "economy": 7.5
-                  },
-                  {
-                    "date": "2022-02-18",
-                    "runs_conceded": 12,
-                    "balls": 24,
-                    "overs": 4.0,
-                    "wickets": 2,
-                    "economy": 3.0
-                  }
-                ]
-              },
-              {
-                "player": "A Simelane",
-                "matches": 1,
-                "runs_conceded": 20,
-                "balls": 24,
-                "overs": 4.0,
-                "wickets": 4,
-                "economy": 5.0,
-                "last5_match_records": [
-                  {
-                    "date": "2024-10-09",
-                    "runs_conceded": 20,
+                    "date": "2026-11-15",
+                    "runs_conceded": 33,
                     "balls": 24,
                     "overs": 4.0,
                     "wickets": 4,
-                    "economy": 5.0
+                    "economy": 8.25
+                  },
+                  {
+                    "date": "2026-11-12",
+                    "runs_conceded": 13,
+                    "balls": 18,
+                    "overs": 3.0,
+                    "wickets": 3,
+                    "economy": 4.33
+                  },
+                  {
+                    "date": "2025-12-05",
+                    "runs_conceded": 28,
+                    "balls": 18,
+                    "overs": 3.0,
+                    "wickets": 0,
+                    "economy": 9.33
+                  }
+                ]
+              },
+              {
+                "player": "SA Abbott",
+                "matches": 2,
+                "runs_conceded": 50,
+                "balls": 48,
+                "overs": 8.0,
+                "wickets": 5,
+                "economy": 6.25,
+                "last5_match_records": [
+                  {
+                    "date": "2026-01-01",
+                    "runs_conceded": 16,
+                    "balls": 24,
+                    "overs": 4.0,
+                    "wickets": 3,
+                    "economy": 4.0
+                  },
+                  {
+                    "date": "2024-12-16",
+                    "runs_conceded": 34,
+                    "balls": 24,
+                    "overs": 4.0,
+                    "wickets": 2,
+                    "economy": 8.5
+                  }
+                ]
+              },
+              {
+                "player": "AC Kerr",
+                "matches": 3,
+                "runs_conceded": 73,
+                "balls": 66,
+                "overs": 11.0,
+                "wickets": 4,
+                "economy": 6.64,
+                "last5_match_records": [
+                  {
+                    "date": "2026-11-15",
+                    "runs_conceded": 25,
+                    "balls": 24,
+                    "overs": 4.0,
+                    "wickets": 2,
+                    "economy": 6.25
+                  },
+                  {
+                    "date": "2026-11-12",
+                    "runs_conceded": 29,
+                    "balls": 24,
+                    "overs": 4.0,
+                    "wickets": 1,
+                    "economy": 7.25
+                  },
+                  {
+                    "date": "2025-12-05",
+                    "runs_conceded": 19,
+                    "balls": 18,
+                    "overs": 3.0,
+                    "wickets": 1,
+                    "economy": 6.33
                   }
                 ]
               }
@@ -1798,87 +1559,67 @@
         },
         "historical_batter_vs_bowler": [
           {
-            "batter": "D Jansen",
-            "bowler": "E Bosch",
-            "runs": 10,
-            "balls": 8,
-            "strike_rate": 125.0,
-            "dismissals": 0,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "D Jansen",
-            "bowler": "OEG Baartman",
-            "runs": 26,
-            "balls": 10,
-            "strike_rate": 260.0,
-            "dismissals": 2,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "WJ Lubbe",
-            "bowler": "A Simelane",
-            "runs": 10,
-            "balls": 6,
-            "strike_rate": 166.7,
-            "dismissals": 2,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "EL Hawken",
-            "bowler": "E Bosch",
-            "runs": 4,
-            "balls": 4,
-            "strike_rate": 100.0,
-            "dismissals": 0,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "EL Hawken",
-            "bowler": "OEG Baartman",
-            "runs": 6,
-            "balls": 6,
+            "batter": "J Brown",
+            "bowler": "SA Abbott",
+            "runs": 14,
+            "balls": 14,
             "strike_rate": 100.0,
             "dismissals": 0,
             "matches": 4,
             "sample": "Cricsheet historical deliveries; small sample"
           },
           {
-            "batter": "A Simelane",
-            "bowler": "K Mungroo",
-            "runs": 24,
-            "balls": 6,
-            "strike_rate": 400.0,
-            "dismissals": 0,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "A Simelane",
-            "bowler": "B Xenxe",
-            "runs": 14,
-            "balls": 8,
-            "strike_rate": 175.0,
-            "dismissals": 0,
-            "matches": 2,
-            "sample": "Cricsheet historical deliveries; small sample"
-          },
-          {
-            "batter": "TA Dithole",
-            "bowler": "K Mungroo",
-            "runs": 16,
+            "batter": "CL Tryon",
+            "bowler": "A Gardner",
+            "runs": 22,
             "balls": 10,
-            "strike_rate": 160.0,
+            "strike_rate": 220.0,
+            "dismissals": 4,
+            "matches": 4,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "CL Tryon",
+            "bowler": "AC Kerr",
+            "runs": 26,
+            "balls": 12,
+            "strike_rate": 216.7,
+            "dismissals": 0,
+            "matches": 2,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "JD Davies",
+            "bowler": "W Sutherland",
+            "runs": 8,
+            "balls": 4,
+            "strike_rate": 200.0,
             "dismissals": 2,
             "matches": 2,
             "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "BJ Dwarshuis",
+            "bowler": "W Sutherland",
+            "runs": 20,
+            "balls": 6,
+            "strike_rate": 333.3,
+            "dismissals": 0,
+            "matches": 2,
+            "sample": "Cricsheet historical deliveries; small sample"
+          },
+          {
+            "batter": "MC Henriques",
+            "bowler": "W Sutherland",
+            "runs": 14,
+            "balls": 12,
+            "strike_rate": 116.7,
+            "dismissals": 0,
+            "matches": 4,
+            "sample": "Cricsheet historical deliveries; small sample"
           }
         ],
-        "matches_scanned": 3,
+        "matches_scanned": 39,
         "source": "Cricsheet open ball-by-ball data",
         "sample_note": "প্রতি দলের সর্বশেষ ৫টি উপলব্ধ মুখোমুখি ম্যাচের পূর্ণ ইনিংস; নিশ্চিত Playing XI নয়।"
       },
@@ -1888,25 +1629,27 @@
         "note": "Optional ODDS_API_KEY not configured"
       },
       "decision": "NO BET",
-      "confidence": 20,
+      "confidence": 25,
       "confidence_type": "evidence completeness, not win probability",
       "data_quality": "LOW",
-      "analysis": "বর্তমান লাইভ ম্যাচের স্কোরে দেখা যাচ্ছে North West প্রথম ইনিংসে ৪৪২ রান করেছে এবং Dolphins প্রথম ইনিংসে ২০৬ রানে অলআউট হয়ে দ্বিতীয় ইনিংসে ২৫০/৬ অবস্থানে রয়েছে, যা একটি দীর্ঘ সংস্করণের ম্যাচের চিত্র। তবে সরবরাহকৃত ঐতিহাসিক হেড-টু-হেড ডেটা টি২০ ফরম্যাটের এবং মাত্র ৩টি ম্যাচের অত্যন্ত সীমিত নমুনার ওপর ভিত্তি করে তৈরি। এছাড়া লাইভ স্কোরকার্ড, ভেন্যু, পিচ এবং টসের তথ্য অনুপস্থিত। ফরম্যাটের অমিল ও তথ্যের ঘাটতির কারণে নির্ভরযোগ্য বিশ্লেষণ দেওয়া সম্ভব নয়।",
+      "analysis": "উপলব্ধ ঐতিহাসিক হেড-টু-হেড ডেটা অনুযায়ী মেলবোর্ন রেনিগেডসের পক্ষে জে ব্রাউন পাওয়ারপ্লে ও পুরো ইনিংসে দ্রুত রান তুলছেন (স্ট্রাইক রেট ২২৪.১, মোট ৬৫ রান ও ৫টি ছক্কা)। বল হাতে রেনিগেডসের জি ওয়েরহ্যাম ৩ ম্যাচে ৭ উইকেট নিয়ে সফল। সিডনি সিক্সার্সের হয়ে ব্যাটিংয়ে এমসি হেনরিকস (৭৬ রান, স্ট্রাইক রেট ১৬৮.৯) ও জেডি ডেভিস (৪৪ রান, স্ট্রাইক রেট ২২০.০) ভালো অবস্থানে আছেন। বোলিংয়ে সিক্সার্সের এ গার্ডনার ৩ ম্যাচে ৭ উইকেট এবং এসএ অ্যাবট ২ ম্যাচে ৫ উইকেট নিয়েছেন। তবে ম্যাচের কোনো লাইভ স্কোরকার্ড নেই, টস বা নিশ্চিত প্লেয়িং একাদশ অজানা, এবং ম্যাচটি এখনও শুরু হয়নি।",
       "missing_data": [
-        "লাইভ স্কোরকার্ড (Scorecard NOT_AVAILABLE)",
-        "ভেন্যু এবং আবহাওয়ার ডেটা",
-        "টসের ফলাফল ও পিচ রিপোর্ট",
-        "চলতি ম্যাচের নির্দিষ্ট ফরম্যাটের সাথে সামঞ্জস্যপূর্ণ হেড-টু-হেড ডেটা"
+        "Scorecard unavailable",
+        "Playing XI not confirmed",
+        "Toss result and decision missing",
+        "Pitch report missing",
+        "Betting odds not connected"
       ],
       "key_factors": [
-        "লাইভ স্কোর দীর্ঘ সংস্করণের ম্যাচের ইঙ্গিত দিলেও ঐতিহাসিক পরিসংখ্যান টি২০ ফরম্যাটের",
-        "খেলোয়াড়দের লাইভ ব্যক্তিগত রান ও উইকেটের হিসাব অনুপস্থিত",
-        "ঐতিহাসিক ডেটা মাত্র ৩টি ম্যাচের ক্ষুদ্র নমুনা"
+        "লাইভ স্কোরকার্ড ও নিশ্চিত প্লেয়িং একাদশ অনুপস্থিত",
+        "জে ব্রাউনের পাওয়ারপ্লেতে উচ্চ স্ট্রাইক রেট (২২৪.১) ও ৫টি ছক্কা",
+        "বল হাতে জি ওয়েরহ্যাম (৭ উইকেট) এবং এ গার্ডনারের (৭ উইকেট) পারফরম্যান্স",
+        "মেলবোর্নে ম্যাচ সময়ে বৃষ্টির সম্ভাবনা খুব কম (২-৪%)"
       ],
       "player_views": {
-        "top_batter": "Scorecard না থাকায় প্লেয়ার ভিউ unavailable।",
-        "top_bowler": "Scorecard না থাকায় প্লেয়ার ভিউ unavailable।",
-        "sixes": "Scorecard না থাকায় প্লেয়ার ভিউ unavailable।"
+        "top_batter": "Scorecard unavailable",
+        "top_bowler": "Scorecard unavailable",
+        "sixes": "Scorecard unavailable"
       },
       "ai_model": "gemini-3.8-flash"
     }
